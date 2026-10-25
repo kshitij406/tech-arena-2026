@@ -9,7 +9,7 @@ Work in progress. See `docs/notes/` for working notes.
 Requirements: Linux or macOS, `git`, [`uv`](https://docs.astral.sh/uv/), about 2 GB free disk. For local models: [Ollama](https://ollama.com).
 
 ```bash
-git clone <this repo> tech-arena-2026 && cd tech-arena-2026
+git clone https://github.com/kshitij406/tech-arena-2026.git && cd tech-arena-2026
 scripts/setup.sh          # clones pinned JiuwenSwarm, installs .venv, creates .env, inits .jw/
 ```
 
@@ -70,13 +70,9 @@ Process CLI does not attach config.yaml MCP servers by itself; `run_episode.sh` 
 - `skills/career-survival/`: main single-agent skill. Install: `scripts/install_skill.sh`.
 - `skills/career-survival-swarm/`: team-skill draft (`kind: team-skill`). Not installed by default, because team skills also appear in single-agent prompts. Install by name: `scripts/install_skill.sh career-survival-swarm`. Team mode is not available in non-interactive process CLI.
 
-## GitHub (not pushed yet)
+## GitHub
 
-```bash
-gh repo create tech-arena-2026 --private --source . --remote origin
-git push -u origin main
-gh api -X PUT repos/<owner>/tech-arena-2026/collaborators/<rutvi-github-username> -f permission=push
-```
+Private repo: https://github.com/kshitij406/tech-arena-2026 (collaborators: kshitij406, RutviPatel-ckp).
 
 ## Layout
 
