@@ -23,9 +23,11 @@ def summarise(log: Path) -> dict:
     state_path = log.with_name(f"{run_id}.state.json")
     meta_path = log.with_name(f"{run_id}.meta.json")
     seed = recs[0]["seed"] if recs else 0
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     sim = CareerSim.__new__(CareerSim)  # score() without re-initialising files
     sim.cfg, sim.s = load_config(), json.loads(state_path.read_text(encoding="utf-8"))
-    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    if meta.get("months"):
+        sim.cfg["months"] = meta["months"]
     calls = Counter(r["tool"] for r in recs)
     invalid = sum(1 for r in recs if r["tool"] == "take_action" and not r["result"].get("ok"))
     return {

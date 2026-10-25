@@ -1,6 +1,6 @@
 """Mock career simulation as an MCP server (stdio). PRACTICE HARNESS ONLY.
 
-Episode settings come from, in order: env vars MOCK_SEED / MOCK_RUN_ID / MOCK_LOG_DIR,
+Episode settings come from, in order: env vars MOCK_SEED / MOCK_RUN_ID / MOCK_LOG_DIR / MOCK_MONTHS,
 then eval/runs/.current_episode.json (written by scripts/run_episode.sh), then defaults.
 
     python mock_env/server.py            # stdio, for JiuwenSwarm
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "eval" / "runs"
 
 
-def episode_settings() -> tuple[int, str, Path]:
+def episode_settings() -> tuple[int, str, Path, int | None]:
     current = {}
     f = RUNS / ".current_episode.json"
     if f.exists():
@@ -30,11 +30,15 @@ def episode_settings() -> tuple[int, str, Path]:
     seed = int(os.getenv("MOCK_SEED") or current.get("seed", 1))
     run_id = os.getenv("MOCK_RUN_ID") or current.get("run_id", f"adhoc-seed{seed}")
     log_dir = Path(os.getenv("MOCK_LOG_DIR") or current.get("log_dir", RUNS))
-    return seed, run_id, log_dir
+    months = os.getenv("MOCK_MONTHS") or current.get("months")
+    return seed, run_id, log_dir, int(months) if months else None
 
 
-seed, run_id, log_dir = episode_settings()
-sim = CareerSim(load_config(), seed, run_id, log_dir)
+seed, run_id, log_dir, months = episode_settings()
+cfg = load_config()
+if months:
+    cfg["months"] = months  # shorter episodes for smoke runs
+sim = CareerSim(cfg, seed, run_id, log_dir)
 mcp = FastMCP("career-sim")
 
 

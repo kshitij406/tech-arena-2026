@@ -1,0 +1,8 @@
+skills:
+  - name: career-survival
+    required: true
+    reason: Month loop and decision rules used by the coordinator.
+tools:
+  - name: environment status / actions / end month tools (MCP, deferred, found via tool_search)
+    required: true
+    reason: The simulation itself. Names differ between the mock and the real environment.

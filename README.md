@@ -13,7 +13,7 @@ git clone <this repo> tech-arena-2026 && cd tech-arena-2026
 scripts/setup.sh          # clones pinned JiuwenSwarm, installs .venv, creates .env, inits .jw/
 ```
 
-Smoke test (slow on CPU, see notes):
+Then edit `.env` (model settings below). Smoke test (slow on CPU, see notes):
 
 ```bash
 scripts/jw.sh jiuwenswarm-process "Reply with exactly: MODEL_OK" --timeout 600
@@ -49,10 +49,40 @@ ollama pull qwen3:8b      # 5.2 GB, supports tool calling
 
 Ollama's default context (4096) is too small for JiuwenSwarm's prompt. Set `OLLAMA_CONTEXT_LENGTH=32768` in the Ollama server environment (systemd override on Linux). `num_ctx` cannot be set through the OpenAI-compatible endpoint.
 
+## Mock environment (practice only)
+
+`mock_env/` is our stand-in career simulation for testing the loop. It is **not** the real Tech Arena environment (released 26 October). Seeded, 48 months, six metrics, 9 actions, random events, floor-penalised score (`mock_env/config.yaml`).
+
+```bash
+.venv/bin/python mock_env/baselines.py --seeds 1 2 3      # scripted reference scores, no model
+.venv/bin/python mock_env/smoke_test.py                   # MCP server over stdio, no model
+scripts/run_episode.sh --seed 1 --months 2                # short agent run through JiuwenSwarm
+scripts/run_episode.sh --seed 1                           # full 48-month episode
+.venv/bin/python eval/summarise.py eval/runs/<run_id>.jsonl
+```
+
+`run_episode.sh` writes `eval/runs/<run_id>.{jsonl,state.json,jiuwen.jsonl,meta.json}`. For a final check use `JW_PROFILE_OVERRIDE=default scripts/run_episode.sh ...`.
+
+Process CLI does not attach config.yaml MCP servers by itself; `run_episode.sh` names them in the `--run-json` request. MCP tools reach the model as deferred tools (`mcp_career-sim_*`, found via `tool_search`). See `docs/notes/jiuwenswarm.md`.
+
+## Skills
+
+- `skills/career-survival/`: main single-agent skill. Install: `scripts/install_skill.sh`.
+- `skills/career-survival-swarm/`: team-skill draft (`kind: team-skill`). Not installed by default, because team skills also appear in single-agent prompts. Install by name: `scripts/install_skill.sh career-survival-swarm`. Team mode is not available in non-interactive process CLI.
+
+## GitHub (not pushed yet)
+
+```bash
+gh repo create tech-arena-2026 --private --source . --remote origin
+git push -u origin main
+gh api -X PUT repos/<owner>/tech-arena-2026/collaborators/<rutvi-github-username> -f permission=push
+```
+
 ## Layout
 
 ```
-scripts/        setup.sh, jw.sh (run JiuwenSwarm commands), install_skill.sh
+scripts/        setup.sh, jw.sh (run JiuwenSwarm), install_skill.sh, run_episode.sh, profile/request helpers
+config/         profiles/ (lean) and mcp/ (mock) overlays for JiuwenSwarm's config.yaml
 skills/         our JiuwenSwarm skills
 mock_env/       mock MCP career simulation (practice only)
 eval/           run logs and summaries
