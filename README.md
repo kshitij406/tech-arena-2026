@@ -30,6 +30,16 @@ Edit `.env` only. JiuwenSwarm reads these names directly.
 | `API_BASE` | Base URL, without `/chat/completions` | `http://localhost:11434/v1` |
 | `API_KEY` | API key. Any non-empty value for Ollama | `ollama` |
 | `MODEL_NAME` | Model id at the provider | `qwen3:8b` |
+| `JW_PROFILE` | `default` or `lean` (see below). Our variable, applied by `scripts/jw.sh` | `default` |
+
+Always run JiuwenSwarm through `scripts/jw.sh`. It points JiuwenSwarm at the project workspace (`.jw/`) and rebuilds `config.yaml` for `JW_PROFILE`.
+
+### Profiles
+
+- `default`: JiuwenSwarm's config exactly as `jiuwenswarm-init` wrote it. About 21k prompt tokens before the task. Use for all final checks before a submission.
+- `lean`: `config/profiles/lean.yaml` merged on top. Drops subagent and memory tools. About 16k prompt tokens. For slow local models only.
+
+Measure with `eval/measure_prompt.sh <profile>` (no model needed).
 
 ### Local model with Ollama
 

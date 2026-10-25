@@ -42,6 +42,8 @@ if [ ! -f "$CFG/config.yaml" ]; then
   # Non-interactive init defaults to zh; interactive init would ask.
   sed -i.bak 's/^preferred_language: zh$/preferred_language: en/' "$CFG/config.yaml" && rm -f "$CFG/config.yaml.bak"
 fi
+# Pristine copy; scripts/jw.sh rebuilds config.yaml from it per JW_PROFILE.
+[ -f "$CFG/config.default.yaml" ] || cp "$CFG/config.yaml" "$CFG/config.default.yaml"
 # JiuwenSwarm loads <config>/.env; point it at the project .env.
 ln -sf "$ROOT/.env" "$CFG/.env"
 

@@ -1,0 +1,9 @@
+# Attach the mock career simulation (PRACTICE HARNESS ONLY). {{ROOT}} = repo root.
+mcp:
+  servers:
+    - name: career-sim
+      enabled: true
+      transport: stdio
+      command: "{{ROOT}}/.venv/bin/python"
+      args: ["{{ROOT}}/mock_env/server.py"]
+      cwd: "{{ROOT}}"
