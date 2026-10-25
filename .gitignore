@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets
+.env
+
+# JiuwenSwarm (vendored source and local runtime state)
+vendor/
+.jw/
+
+# Logs and run output
+*.log
+eval/runs/*
+!eval/runs/.gitkeep
