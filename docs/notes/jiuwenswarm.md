@@ -6,6 +6,7 @@ Verified against `vendor/jiuwenswarm` @ `fd8f735c` (package `workswarm` 0.2.5b1,
 
 - Python `>=3.11,<3.14`. We use 3.12 and `uv sync --frozen` against its `uv.lock` (exact pins), into the project `.venv`.
 - State lives in `$JIUWENSWARM_HOME/.jiuwenswarm` (default `~/.jiuwenswarm`). We set `JIUWENSWARM_HOME=<repo>/.jw` so everything stays in the project. `JIUWENSWARM_DATA_DIR` does **not** work for `jiuwenswarm-init` (init only reads `JIUWENSWARM_HOME`).
+- Importing any `jiuwenswarm` module (even in a one-off Python snippet) creates `~/.jiuwenswarm/agent/.logs/` unless `JIUWENSWARM_HOME` is set. Use `scripts/jw.sh` or export `JIUWENSWARM_HOME=<repo>/.jw` first.
 - `jiuwenswarm-init` without a TTY silently picks `preferred_language: zh`. `setup.sh` switches it to `en`.
 - Headless entry point: `jiuwenswarm-process "task" --mode agent.work.normal --timeout N [--show-tools]`. It starts its own runtime, no gateway or web UI needed. Non-interactive mode supports only single-agent modes (`agent.work.normal`, `agent.code.normal`), not plan or team.
 - Web UI: `jiuwenswarm-start`, then http://localhost:5173. Not used yet.
@@ -32,6 +33,8 @@ Verified against `vendor/jiuwenswarm` @ `fd8f735c` (package `workswarm` 0.2.5b1,
 - Built-in skills are seeded there by `jiuwenswarm-init` and tracked in `skills_state.json`.
 - `react.skill_mode: all` (default): every installed skill's name and description is injected into the system prompt ("# Skills" section, ~1.5k tokens with the 14 built-ins). The model picks a skill by description and loads it with `skill_tool`. `auto_list` mode (or `symphony.skill_retrieval.enabled` / env `SYMPHONY_SKILL_RETRIEVAL_ENABLED`) switches to retrieval instead.
 - A run request can also preselect skills via the `skills` field (not tested yet).
+- A plain copy into the skills dir is enough: the skill appears in the prompt without a `skills_state.json` entry (verified with the probe).
+- Team skills: `kind: team-skill` (docs) or `swarm-skill` (canonical in `server/runtime/skill/skill_type.py`, `team-skill` is an alias). `detect_skill_type` returns `swarm_skill` for our draft. Team skills are also listed in the single-agent prompt, so `install_skill.sh` skips `*-swarm` by default. Non-interactive process CLI rejects team mode; running a team skill needs the web UI (`jiuwenswarm-start`) or the interactive TUI.
 
 ## MCP servers
 

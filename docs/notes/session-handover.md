@@ -61,6 +61,8 @@ Tested:
 - Mock sim baselines (5 seeds): balanced heuristic +71, random -598, overtime-only -1778.
 - MCP server over stdio with the official client: OK.
 
+Also committed: `skills/career-survival/` v0.1.0 (discovered in the prompt, verified with the probe), `skills/career-survival-swarm/` team-skill draft (classified `swarm_skill` by JiuwenSwarm, not run), `scripts/run_episode.sh` (pipeline verified against the stub: request, MCP attach, session continuation, meta), `docs/design.md` draft, `docs/notes/day-one-checklist.md`, `CONTRIBUTING.md`. A fresh clone + `scripts/setup.sh` was tested in a scratch dir and works.
+
 Not yet done: see "Next steps".
 
 ## Key findings a new session must know
@@ -73,10 +75,10 @@ Not yet done: see "Next steps".
 ## Next steps
 
 1. Verify the GPU chain (commands above). Record prompt eval tok/s, VRAM use, and seconds per model call in `docs/notes/jiuwenswarm.md`.
-2. Retest a JiuwenSwarm tool call with the mock: `scripts/run_episode.sh --seed 1 --months 2` (short smoke run).
-3. Run skill v0 against 3 seeds (full 48 months), `eval/summarise.py`, improve once, rerun, compare (Phase 4 steps 3-4).
-4. Load the team-skill draft once (Phase 4 step 5).
-5. Phase 5: `docs/design.md`, `docs/notes/day-one-checklist.md`, final report with Rutvi's setup commands.
+2. Short agent smoke run with the mock: `scripts/run_episode.sh --seed 1 --months 2`. Check in `eval/runs/<run_id>.jiuwen.jsonl` that the agent loaded the skill (`skill_tool`) and found the tools (`tool_search`), then `eval/summarise.py`.
+3. Time one month. If a full 48-month episode is under ~1 hour, run skill v0 on seeds 1-3, summarise, make one improvement from the logs, rerun, compare (Phase 4 steps 3-4). Compare with the scripted `balanced` baseline (+71).
+4. Load the team-skill draft once (`scripts/install_skill.sh career-survival-swarm`, web UI via `scripts/jw.sh jiuwenswarm-start`, cluster mode). Uninstall afterwards.
+5. Fill results into `docs/design.md` section 5.
 6. Create the GitHub repo and add Rutvi (commands in README; do not push without asking).
 
 ## Open questions
