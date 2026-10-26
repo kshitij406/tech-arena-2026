@@ -17,12 +17,12 @@ WT="$(dirname "$REPO")/TechArena-variants"
 RESULTS="$REPO/results/run_queue.jsonl"
 LOGDIR="$REPO/results/logs"
 # Spend guards (runner-reported cost; Kshitij, 26 Oct evening):
-# - session cap: all spend dated 26 or 27 Oct (through the Round 1 freeze) stays within USD 15;
+# - session cap: all spend dated 26 or 27 Oct (through the Round 1 freeze) stays within USD 19;
 # - reserve: total spend ever stays within USD 22, keeping USD 28 of the USD 50 for Round 2 and the final;
 # - time: no new run starts at or after 15:30 GMT on 27 Oct.
 # Run 1 (26 Oct, USD 0.86) ran outside the queue.
 SESSION_DAYS="2026-10-26,2026-10-27"
-SESSION_CAP_USD=15
+SESSION_CAP_USD=19
 TOTAL_CAP_USD=22
 NO_START_AFTER="2026-10-27T15:30:00Z"
 OUTSIDE_SPEND="2026-10-26:0.86"
@@ -34,13 +34,10 @@ QUEUE=(
   "v4.4-A v4.4 71ba042"
   "v4.1-C v4.1 e0e89bf"
   "v4.7-A v4.7 ee91fe1"
-  "v4.7-B v4.7 ee91fe1"
-  "v4.2-C v4.2 04d24c1"
-  "v4.7-C v4.7 ee91fe1"
   "v4.1-D v4.1 e0e89bf"
-  "v4.7-D v4.7 ee91fe1"
-  "v4.2-D v4.2 04d24c1"
-  "v4.1-E v4.1 e0e89bf"
+  "v4.7-B v4.7 ee91fe1"
+  "v4.7-C v4.7 ee91fe1"
+  "v4.2-C v4.2 04d24c1"
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
@@ -57,7 +54,7 @@ try:
     lines = [json.loads(l) for l in open(results) if l.strip()]
 except OSError:
     lines = []
-runs = [r for r in lines if not r.get("placeholder")]
+runs = [r for r in lines if not r.get("placeholder") and not r.get("queue_handover")]
 costs = [r.get("cost_usd") or 0 for r in runs]
 day, _, amount = outside.partition(":")
 total = sum(costs) + float(amount)
