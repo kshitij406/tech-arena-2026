@@ -1,6 +1,6 @@
 ---
 name: quarterly-plan
-description: Plans the quarter-end turns of the Career Survival Agent game: the 3 Energy points and the one main action, from the mode, review calendar, risk position and shown effects. Use when observe shows the quarterly Energy allocation or main action.
+description: Plans the quarter-end turns of the Career Survival Agent game, the 3 Energy points and the one main action, from the mode, review calendar, risk position and shown effects. Use when observe shows the quarterly Energy allocation or main action.
 ---
 
 # Quarterly plan

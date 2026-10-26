@@ -9,8 +9,8 @@ Result: one line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`. Every nu
 
 ## Step 1: risk position (first; the mode depends on it)
 
-1. **Risk signal** = the most recent remark about risk only: reassuring or silent `none`; small or passing `low`; building or serious `high`; harm close at hand `crit`. A remark more worrying than the previous one is at least `high`.
-2. **Incidents `B`**: +1 for each message that a problem has turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending.
+1. **Risk signal** = the most recent remark about risk only: reassuring or silent `none`; calm and small or passing `low`; building or serious `high`; harm close at hand `crit`. Read the tone as well as the words: a remark that sounds uneasy, frowning or angry, or that withdraws support, is at least `high`, and so is any remark more worrying than the previous one. If unsure between `low` and `high`, choose `high`.
+2. **Incidents `B`**: +1 for each message that a problem has turned into actual damage; `B` never goes down. The in-game handbook lists a second serious blow-up as a run ending.
 3. **Caution window**: after an incident, until two quarter ends have passed.
 4. **Risk total `R`** (from 0, never below 0): add each `HiddenRisk` value shown on a quarterly option you take (negative subtracts), and 1 for each story option you take with a risk cue (`event-choice`).
 5. **Current risk evidence** = signal `high` or `crit`, or an incident inside the caution window. Nothing else counts.
@@ -21,10 +21,11 @@ Result: one line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`. Every nu
 1. Health or Dignity is 4 or lower.
 2. Health or Dignity has fallen at two quarter ends in a row.
 3. Current risk evidence.
+4. A risk remark above `low` has arrived since the last quarter end, even if a later remark sounds calmer.
 
 A weak grade, low Wealth, low Network or a performance warning never triggers REC; each has its own response below or in the other Skills.
 
-**PUSH** if all are true: Health and Dignity 7 or higher and not falling; signal `none` or `low` and no incident; the next quarter end is a deadline quarter.
+**PUSH** if all are true: Health and Dignity 7 or higher and not falling; signal `none` or `low` and `B` is 0; the next quarter end is a deadline quarter.
 
 Otherwise **BAL**.
 
