@@ -16,6 +16,8 @@ Skills for the JiuwenSwarm agent (openJiuwen) in Huawei Tech Arena UK 2026. Team
 | `VIDEO_SCRIPT.md` | Script for `presentation.mp4` |
 | `docs/brief/` | Official documentation (reStructuredText sources) |
 
+**Credit is scarce and scored.** The competition key holds USD 50 for the week, and token efficiency (tokens per month survived) is 10% of the automated score. Paid runs need Kshitij's go-ahead; experiment on the bot or the `skill-tester` subagent. See `RUN_PLAN.md`.
+
 ## Submission vs development
 
 | Folders | Role |

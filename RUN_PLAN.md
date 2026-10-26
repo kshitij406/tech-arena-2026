@@ -2,6 +2,19 @@
 
 Every paid run needs Kshitij's go-ahead. Log each one in `DEV_LOG.md` (spend table and runs table) straight after it ends.
 
+## Credit and tokens: keep usage to the minimum
+
+This matters twice over:
+1. **Budget.** The competition key holds **USD 50 for the whole week**, and there is no top-up. Every paid run, retry and wasted call comes out of it. Running out means no more confirmation runs before the deadlines.
+2. **Score.** **Token efficiency is 10% of each version's automated score** (`docs/brief/competition-rules.rst`, "Token efficiency score"). It is measured as total tokens ÷ months survived: 100 at 500k tokens per month or fewer, 0 at 3M or more, linear in between. A run that ends before month 48 is capped at 50 on this term.
+
+In practice:
+- **No unapproved runs.** Never start a paid run without Kshitij's go-ahead, and never "just try" something on the key. Use the bot or the `skill-tester` subagent (free) for experiments.
+- **Abort early.** Abort a run as soon as an abort rule in `RUN_PLAN.md` §3 trips; don't let a broken run finish.
+- **Change one thing per run** and judge it on the analysis, not on hope.
+- **Count the cost of every Skill word.** Every loaded word is resent on every later call (about 460 calls per run). Keep Skills short, keep notes under 40 words and reasoning to one line, add no extra tool calls, and never read the full log.
+- **Log the cost of every run** in `DEV_LOG.md` (spend table) and compare tokens per month against the 500k target.
+
 ## Dates (UK clocks are on GMT from 25 October)
 
 | When | What |
