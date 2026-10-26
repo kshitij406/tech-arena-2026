@@ -9,7 +9,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 
 ## Steps (do every step, in order)
 
-1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next.
+1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; current risk evidence. A weak grade never triggers REC.
 2. **Read every option** and estimate its effect on each stat with the cue table below.
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
@@ -38,7 +38,7 @@ These are our own general estimates, not game rules. Correct them with what you 
 
 ## Mode rules (step 7)
 
-- **REC**: choose the option that best protects the stat behind REC (Health, Dignity, Network, Wealth or risk).
+- **REC**: choose the option that best protects the stat behind REC (Health, Dignity or risk).
 - **BAL**: choose the option that advances the weakest growth stat without pushing Health or Dignity to 5 or lower.
 - **PUSH**: choose the strongest Output or visibility gain. A small Health or Dignity cost is acceptable while both are 7 or higher.
 

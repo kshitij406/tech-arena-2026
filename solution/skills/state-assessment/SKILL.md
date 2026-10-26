@@ -26,14 +26,12 @@ Every number and time window here is **our own safety margin** on the published 
 
 ## Step 2: mode
 
-REC (recover) if **any** line is true:
+REC (recover) if **any** line is true, and only then:
 1. Health or Dignity is 4 or lower.
 2. Health or Dignity has fallen at two quarter ends in a row.
-3. Wealth is 0 or lower.
-4. Network is 2 or lower.
-5. There is current risk evidence (Step 1.5).
-6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
-7. The last grade was C or D and the next quarter end is the deadline quarter.
+3. There is current risk evidence (Step 1.5).
+
+A C or D grade, low Wealth, low Network or a performance warning never triggers REC; each has its own response (Step 5 and Step 7).
 
 PUSH if **all** are true:
 1. Health and Dignity are both 7 or higher and not falling.
@@ -62,8 +60,8 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 4. A quarter end is a **deadline quarter** when `nextRev` is 3 months or less away: push Output.
 5. Grades:
    - S, A or B: keep the plan.
-   - C: a warning. Push Output harder in the next deadline quarter.
-   - D: our policy is to treat the next review as survival-critical. Push Output and visibility and take no optional risk until it has passed.
+   - C: a warning. Make the next deadline quarter a **performance push** (`quarterly-plan` Energy rule 2).
+   - D: performance push as for C. Our policy is also to treat the next review as survival-critical: take no optional risk until it has passed.
 6. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`). Answer every weak grade at once.
 
 ## Step 6: risk response
