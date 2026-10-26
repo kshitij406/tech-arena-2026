@@ -14,7 +14,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
 5. **Money filter.** If Wealth is 1 or lower, strike out options that cost money, unless that would strike out everything.
-6. **Growth filter (until your first promotion).** Strike out options that may cost Network or Output, unless that would strike out everything.
+6. **Growth filter (until your first promotion, and in every pre-review window).** Strike out options that may cost Network or Output, unless that would strike out everything.
 7. **Mode rule.** From the options left, choose with the rule for your mode (below).
 8. **Tie-breakers**, if still tied (below).
 9. **Act** with a note in the run-loop schema. If the chosen option carries a risk cue, add 1 to R.
@@ -29,10 +29,13 @@ Story events give a situation and two to four options. Effects are not shown bef
 | Developing ability: studying, or volunteering for a stretch task | Skill +; can cost Health, or Output briefly |
 | Effortful or ambitious: giving up rest or personal time to deliver more | Output +; Health -; can cost Dignity |
 | Open delivery: making progress and problems visible to those affected | Output +, Dignity +, Network + |
+| Boundary: declining a request, protecting rest or personal time, a polite "not now" | Health + or Dignity +; likely costs Network with the person turned down, or Output for the work put off |
 | Passive: not responding, going along against your own judgement | Dignity -, little gain |
 | Hostile: attacking, embarrassing or excluding someone | Network -; can backfire later |
 | **Risk cue**: shortcut, cover-up, bending rules, blame-shifting, or "bet it won't happen" (accepting a known problem in the hope it never surfaces) | Can look good on visible stats now; carries hidden risk that can surface later |
 | Costs money | Wealth - |
+
+Our notes: taking visibility at a peer's expense likely costs Network. A low-key version of a helpful gesture can avoid a cost.
 
 These are our own general estimates, not game rules. Correct them with what you measure during the run.
 
@@ -49,6 +52,13 @@ Also, in every mode:
 4. After a D grade, until the next review: prefer options that grow Output or make your work visible.
 5. In the last year before month 48, prefer the safest option unless a stat is clearly behind.
 6. Prefer long-term standing (trust, reputation, relationships) over a one-off gain.
+
+## Pre-review window
+
+From the deadline quarter end until that review's grade arrives (`state-assessment` Step 5):
+1. The growth filter (step 6) ranks above the mode rule and the in-every-mode preferences: they never bring back an option it struck. The Health, risk and money filters still rank above it.
+2. Take on no optional new commitment and start no formal escalation.
+3. If every option costs something, prefer losing Network over losing Output (our policy).
 
 ## Tie-breakers (step 8, in order)
 
