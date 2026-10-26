@@ -418,3 +418,15 @@ Kshitij approved five paid runs, back to back and unattended: v4.2 A, v4.3 A, v4
 `tools/run_queue.sh` runs the queue detached and resumable. Each version plays from a detached worktree in `../TechArena-variants/<version>-<commit>`; the vendor `solution` symlink is pointed at it per run and restored to `../../solution` on exit. `tools/run_watchdog.py` enforces the RUN_PLAN §3 rules (plus a 10-minute no-model-call stall) and stops the runner on a trip. Each finished run appends one line to `results/run_queue.jsonl` (`tools/run_metrics.py`: score, dimensions, grades, promotions with months, tokens per month, token score, cost, mid-run turn ends, mode-slot violations, missed deadline top-ups); logs are in `results/logs/` (not tracked). Runs with status done or aborted are skipped on restart; errors are retried.
 
 Parallel runs were rejected: the runner hardcodes the instance name `career_emu`, its instance folder and the runtime, database and output folders, so a second run would need a second runner checkout, a second JiuwenSwarm instance and a second copy of the key.
+
+### Queue change in progress (2026-10-26 ~17:50 UTC; session hit its usage limit mid-task)
+
+Kshitij's decisions: drop v4.3 after v4.3-A (terse cap failed: DeepSeek's reasoning is not controllable by a Skill; v4.3-A replies averaged 367 tokens vs 299 for v4.2-A); replace v4.3-B with v4.4-A; keep v4.2-B and v4.1-C; v4.4-B overnight if time allows.
+
+Done: placeholder lines (`"placeholder": true`) for v4.3-B and v4.1-C appended to `results/run_queue.jsonl`, so the running queue process (PID 605566) runs v4.2-B and then exits. The running `run_queue.sh` must not be edited in place (bash reads it while running); replace it with a new file and `mv`.
+
+Left to do:
+1. **v4.4** (branch from main, Skills = v4.2): REC only on Health, Dignity or risk (low or falling Health or Dignity, a negative latest risk remark, an incident inside the caution window); a C grade never triggers REC; a C or D triggers a performance push in the next deadline quarter (top-up of Network and Output while below their observed limit, Prepare report materials, key project as main action); the after-a-D rule stays; when all growth stats appear capped, leftover Energy goes to Dignity and Health (our own margin, no numbers). Validate, dev-text scan, commit, pin a worktree.
+2. **New queue:** `run_queue.sh` with QUEUE v4.4-A, v4.1-C, v4.4-B, and a skip check that ignores placeholder lines. Start it after PID 605566 exits.
+3. **Analysis for DEV_LOG:** run 1 vs v4.2-A at the month-6 review (stats, Health, Dignity, risk remarks, incidents, HiddenRisk, Energy and main actions in months 1 to 6, story choice types), and what REC(C) changed in v4.2-A's quarterly actions from months 6 to 17 compared with BAL.
+4. **MORNING.md:** v4.1 (run 1, C), v4.2 (A, B), v4.4 (A, B); recommend on the mean.
