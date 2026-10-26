@@ -76,6 +76,7 @@ def analyse(folder: Path, price_in: float, price_out: float) -> None:
     tool_counts: Counter = Counter()
     usages: list[dict] = []
     finals = 0
+    prev_kind = None
     last_obs: dict | None = None
     final_obs: dict | None = None
     quarters: list[tuple[int, dict]] = []
@@ -96,10 +97,12 @@ def analyse(folder: Path, price_in: float, price_out: float) -> None:
             if "delta_kind" in (rec.get("payload") or {}):
                 continue  # the runner logs each tool event twice; skip the stream-delta copy
             kind = rec.get("kind")
+            repeat_final = kind == "frame_final" and prev_kind == "frame_final"  # each turn end is written twice
+            prev_kind = kind
             if kind == "usage":
                 usages.append(rec.get("usage") or {})
             elif kind == "frame_final":
-                finals += 1
+                finals += not repeat_final
             elif kind == "tool_call":
                 node = node_of(rec)
                 name = str((node.get("tool_call") or {}).get("name", ""))

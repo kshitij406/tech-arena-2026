@@ -87,9 +87,9 @@ Check at about month 3, month 12, then every 12 months.
 | Consecutive observe | 3 or more | Loop; the loop guard aborts at 5 identical calls twice |
 | `new_game` count | more than 1 | Rule breach of our own Skill; official server allows one |
 | Turn ends before month 12 | more than 3 | Agent keeps stopping; continuations re-read logs and inflate tokens |
-| Input per call | above 150k before month 24 | History far above estimate |
-| Projected tokens/month | above 1.5M (2x the estimate) | Token score and budget at risk |
-| Spend in one run | above USD 5 | Budget guard |
+| Input growth per call | sustained above 2,000 tokens per call (run 1 baseline: about 890) | History growing far faster than expected. Input passing 150k is normal growth; compression fires only near 838k |
+| Projected tokens/month | above 2.0M | Token score and budget at risk |
+| Projected cost of the run | above USD 5 | Budget guard |
 | Model calls per decision | above 3 on average | Reasoning or extra tools leaking |
 
 After an abort: save the folder, run `analyze_run.py`, write the finding in `DEV_LOG.md`, fix one thing, rerun.

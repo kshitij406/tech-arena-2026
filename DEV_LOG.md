@@ -7,6 +7,7 @@ Every version change, the log evidence behind it, and the result. Input for the 
 | Date | Run / activity | Tokens | Est. cost (USD) | Running total (USD) |
 | --- | --- | --- | --- | --- |
 | 2026-10-26 | Discovery: manual dev game through MCP, no model | 0 | 0.00 | 0.00 |
+| 2026-10-26 | Paid run 1 (Skills v4.1, commit e0e89bf) | 74,578,286 | 0.86 (runner-reported `total_cost`; list price without cache discount would be 3.79) | 0.86 |
 
 Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
 
@@ -14,6 +15,7 @@ Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-fla
 
 | Version | Date | Change | Survived (months) | quantitative_score | Dimensions | Failure cause | Tokens/month | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v4.1 (e0e89bf) | 2026-10-26 | paid run 1, no change | 48 (completed) | 72.29 | level 15.0, wealth 9.12, health & dignity 15.0, skill 14.5, risk 10.0, network 8.67 | none | 1,553,714 (token score 57.9) | USD 0.86 |
 
 ## Versions
 
@@ -330,3 +332,64 @@ Applied:
 - **Effect:** `tools/analyze_run.py` doubled every tool count (run 1 showed `new_game` 2 at month 1, which looked like an abort) and doubled take_action errors. `tools/gamelog/gamelog.py` also recorded every decision twice.
 - **Fix:** both skip records whose payload has `delta_kind`. Checked on run 1 mid-run: `new_game` 1, `skill_tool` 4, handbook 1.
 - **Also found:** the events file has no per-call `usage` records during a run (the runner adds `chat.usage_summary` at turn end only). Mid-run tokens per call come from the JiuwenSwarm instance stdout log (`input_tokens`, `output_tokens`, `cache_tokens` per LLM call).
+
+### Paid run 1 (2026-10-26, Skills v4.1 at e0e89bf, no change)
+
+Run folder `outputs/PHP Security/20261026T152411Z`, game log `2026-10-26_agent_434f2555a4e74f4da47d3860f742cc7d`. 50 minutes wall clock, 417 model calls, no abort rule tripped.
+
+**Result.** Completed 48 months, quantitative_score **72.29**. Grades C B B B B A A B; promoted at M6, M12, M24, M42 (L1 to L5; `gamelog` reports 5 promotions, analyze_run shows 4 notices: to check). No incidents. Final H10 D10 S116 N52 O38 W36.
+
+| Dimension | Raw | Normalised | Weighted |
+| --- | --- | --- | --- |
+| Career level | 5 | 50.0 | 15.0 |
+| Total wealth | 36.5 | 45.6 | 9.1 |
+| Health & dignity | 20 | 100 | 15.0 |
+| Professional skill | 116 | 96.7 | 14.5 |
+| Risk control | 0 | 100 | 10.0 |
+| Workplace network | 52 | 86.7 | 8.7 |
+
+**Story choices that cost Health or added risk.** 21 story choices cost Health 1, one cost 2 (M37 "take the consecutive on-call shifts", at H8). All but one came at Health 6 or higher, where the Health filter is not active. M37 to M39 took Health 8 to 4 (Hea-2 at M37, Hea-1 at M38 and M39); at M39 (H5) the only option without a likely Health cost was a coasting option (risk cue), so the choice was defensible. REC(H4) and Health recovery restored it to 8 by Q13. Risk remarks rose at M43 to M45 ("some risk", then "uneasy, you're on your own now", then "the risks have piled up"); the most likely source is M42 "speak to your manager privately" about falsified numbers, which keeps a known wrongdoing out of formal channels and was not read as a risk cue. The agent answered correctly (REC(risk), Defuse plus Lay low at Q15) and remarks were back to "doing all right" from M46. Risk control 100.
+
+**Skill adherence.**
+- Mode check: 162 of 203 notes carry REC or BAL (PUSH never used). From M36 to M43, 36 notes put the last grade (`A`, `B`) in the mode slot, so the mode check was skipped for about 8 months. Full schema match 159 of 203; mean 25 words, max 30.
+- Energy: one action per call every quarter, 0 errors.
+- **Deadline top-up missed in 3 of 5 eligible quarters.** Deadline quarters are M3, M9, M15, M21, M27, M33, M39, M45 (nextRev three months later). Top-up done at M3, M9, M39 (each followed by a promotion at the next review); REC(risk) took precedence at M21 and M45 (promotion at M24, none at M48). At M15, M27 and M33 the agent chose rule 5 "Growth default" (Skill learning plus Health recovery) although rule 5 excludes deadline quarters, with Network and Output both rising. None of those three reviews (M18 B, M30 B, M36 A) gave a promotion.
+- Risk signal: taken from the latest remark every time (`low` for "some risk", `high` for "uneasy" and "piled up").
+- Skills loaded once each; handbook read once; no evolution tool calls; `play_agent.sh` flagged no instance-copy changes.
+
+**Turn ends.** 5 frame_final events: 4 stops (M17, M31, M34, M40) plus the natural end. All 4 came straight after an `observe` that showed a story event: the model reasoned to a choice ("Let me go with option 1"), wrote a visible Chinese status summary, and ended the reply without calling `take_action`. The runner re-prompted each time (local cap `MAX_CONTINUATIONS = 20`), costing a repeat observe and, twice, `check_latest_logs`. 816 transcript lines contain Chinese: the visible summary is written on most decisions.
+
+**Tokens and cost.** 74,578,286 total (input 74,414,415, output 163,871), 1,553,714 per month, token-efficiency score **57.9**. Runner-reported cost USD 0.86 (about 95% of input was cache hits); list price without cache would be USD 3.79. The context window resolved to 1,048,576 (no compression seen; input reached 299k at the last call).
+
+Call 1 baseline, 36,735 tokens (captured with a local mock endpoint after the run, split with o200k counts scaled to the measured total):
+
+| Part | Tokens | Share | Ours? |
+| --- | --- | --- | --- |
+| Tool schemas: 40 built-in JiuwenSwarm tools (cron 23k chars, task_tool, bash, todo, ...) | 21,353 | 58% | no |
+| System prompt: JiuwenSwarm base text | 9,926 | 27% | no |
+| Tool schemas: 6 evolution tools | 2,513 | 7% | no |
+| Tool schemas: 5 game tools | 988 | 3% | no |
+| System prompt: skill evolution section | 605 | 2% | no |
+| System prompt: IDENTITY.md (runner identity plus manifest `instruction`) | 439 | 1% | partly |
+| System prompt: Skills section (4 descriptions) | 349 | 1% | yes |
+| skill_tool schema | 287 | 1% | no |
+| User messages (runner play prompt) | 274 | 1% | no |
+
+Loaded after call 1: four Skill bodies about 6.5k and the handbook about 1.8k (4.7% of the run total once resent).
+
+Added per decision (203 decisions, about 2.05 calls each), and share of the run total once resent on later calls:
+
+| Source | Avg tokens added | Share of run total |
+| --- | --- | --- |
+| take_action reply (reasoning + visible text + call with note) | 656 | 41.9% |
+| observe result | 424 | 23.6% |
+| observe reply | 136 | 7.1% |
+| take_action result | 23 | 1.3% |
+| Call-1 baseline resent on all 417 calls | | 20.5% |
+| Skill bodies, handbook, logs | | 4.7% |
+
+**Wasted calls.** 0 malformed actions; 3 extra observes and 2 `check_latest_logs` from the re-prompts; the rest is clean.
+
+**Tooling.** `analyze_run.py` also double-counted turn ends (each frame_final is written twice); fixed to count consecutive frame_final records once. The runner's `usage` records are per turn, so analyze_run's "input per call" lines are per-turn sums (ignore them; per-call figures come from the JiuwenSwarm stdout log). The abort rules in RUN_PLAN §3 were changed during the run (Kshitij): input per call above 150k is expected; abort on projected tokens/month above 2.0M, projected run cost above USD 5, or input growth sustained above 2,000 tokens per call.
+
+**Proposed for run 2 (not applied):** see the run 1 report; ranked 1) deadline-quarter test made explicit in quarterly-plan, 2) terse reply that always ends with a tool call (career-run-loop), 3) mode slot values named in the note schema.
