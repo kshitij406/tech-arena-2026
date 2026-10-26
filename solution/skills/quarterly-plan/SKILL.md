@@ -48,8 +48,9 @@ Hard rules:
 
 ## Step 4: buy the Energy actions
 
-1. Buy one action per `take_action`: observe, act, observe, act.
-2. Stop when the observed remaining Energy is 0 or you take the reserve option. The main action phase follows.
+1. Plan all 3 points from the first Energy observation; the options and costs do not change while you buy.
+2. Buy one action per `take_action`, back to back, without observing in between. Count the remaining Energy from the shown `energy_cost`.
+3. Stop at 0 or after the reserve option, then observe: the main action phase follows. After any `success: false`, observe first.
 
 ## Step 5: choose the main action (first matching line wins)
 
@@ -73,11 +74,11 @@ Notes on the main action:
 ## Across the 48 months
 
 1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, aim to be promoted early.
-2. **After a D grade**: our policy is to treat the next review as survival-critical. Push Output and visibility, and avoid optional risk until it has passed. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`).
+2. **After a D grade**: our policy is to treat the next review as survival-critical. Push Output and visibility, and avoid optional risk until it has passed. The in-game handbook lists repeated weak reviews as a run ending.
 3. **Middle years**: grow in the build quarter, top up in the deadline quarter, rebuild after each promotion.
-4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
+4. **Last year**: once the last review that can change the level is near, stop adding risk; use Defuse legacy risk, recovery and relationship repair to finish strong.
 5. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
 
 ## Reference
 
-`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if you have not seen the employee handbook in this game.
+`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if a rule is unclear.

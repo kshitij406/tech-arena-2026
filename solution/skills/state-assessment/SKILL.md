@@ -17,7 +17,7 @@ Every number and time window here is **our own safety margin** on the published 
    - It describes risk as building or serious: `high`.
    - It describes harm as close at hand: `crit`.
    - A remark more worrying than the previous one counts at least as `high`.
-2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending (confirm in `show_employee_handbook`).
+2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending.
 3. **Caution window**: after an incident, the window lasts until two quarter ends have passed.
 4. **Risk total `R`** (start at 0, never below 0):
    - add the `HiddenRisk` value shown in `status_updates` of each quarterly option you take (a negative value subtracts);
@@ -62,7 +62,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
    - S, A or B: keep the plan.
    - C: a warning. Make the next deadline quarter a **performance push** (`quarterly-plan` Energy rule 2).
    - D: performance push as for C. Our policy is also to treat the next review as survival-critical: take no optional risk until it has passed.
-6. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`). Answer every weak grade at once.
+6. The in-game handbook lists repeated weak reviews as a run ending. Answer every weak grade at once.
 
 ## Step 6: risk response
 

@@ -18,7 +18,7 @@ You play a new hire for 48 simulated months. The ending is scored on career leve
 
 1. The game tools are in your tool list with names ending in `new_game`, `observe`, `take_action`, `check_latest_logs` and `show_employee_handbook`. Call them directly; search for them only if they are missing from your tool list.
 2. Load `state-assessment`, `event-choice` and `quarterly-plan` once each. Reload one only if it is no longer in your context.
-3. Call `show_employee_handbook` at most once per game. If you have not seen it, `quarterly-plan/reference/public_rules.md` restates the public rules.
+3. Do not call `show_employee_handbook`: the Skills already carry the published rules, and `quarterly-plan/reference/public_rules.md` restates them if a rule is unclear.
 4. Call `new_game` exactly once and print `SESSION_ID=<id>`. If you already have a session id (for example after a continuation message), never call `new_game` again.
 
 ## Turn protocol
@@ -32,7 +32,7 @@ Every decision follows these steps. Steps 1 and 5 are the only game tool calls, 
 5. Call `take_action(session_id, choice, notes)` with a note in the schema below.
 
 Rules:
-- **Observe before every decision.** `take_action` returns only success or an error, never the new state. Never decide from an older observation.
+- **Observe before every decision.** `take_action` returns only success or an error, never the new state. Never decide from an older observation. Exception: one observation covers all Energy purchases in a quarter.
 - **Exactly one game tool call per turn.** Never put two game tool calls (for example `observe` and `take_action`) in the same turn: they can run at the same time and the observation may show the old state.
 - **Every reply ends with a game tool call.** Once you have chosen, call `take_action` in that same reply. A reply without a tool call stops the game. Never write a summary or closing message until `observe` shows the game has ended.
 - Never call `observe` twice in a row without acting in between.
@@ -50,7 +50,7 @@ Rules:
 
 The `events` text carries salary, remarks from colleagues and HR, the review grade, promotions, warnings and serious incidents.
 
-In the Energy phase each `take_action` buys **one** Energy action. Keep going (observe, act) until remaining Energy is 0 or you take the reserve option. The main action phase follows.
+In the Energy phase each `take_action` buys **one** Energy action; plan and buy them as `quarterly-plan` Step 4 says (one observation, then act back to back), then observe for the main action.
 
 ## Note schema
 

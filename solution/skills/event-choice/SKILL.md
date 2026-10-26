@@ -9,7 +9,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 
 ## Steps (do every step, in order)
 
-1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; current risk evidence. A weak grade never triggers REC.
+1. **Mode check.** Take the mode from `state-assessment` Step 2 (REC only for low or falling Health or Dignity, or current risk evidence).
 2. **Read every option** and estimate its effect on each stat with the cue table below.
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
