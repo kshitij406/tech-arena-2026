@@ -94,7 +94,8 @@ def metrics(folder: Path) -> dict:
         "promotions": promos,
         "tokens": total,
         "tokens_per_month": round(total / months) if months else None,
-        "token_score": round(max(0.0, min(100.0, (3_000_000 - total / months) / 25_000)), 1) if months else 0.0,
+        # competition rule: a run that ends before month 48 is capped at 50 on this term
+        "token_score": round(min(max(0.0, min(100.0, (3_000_000 - total / months) / 25_000)), 100.0 if months >= 48 else 50.0), 1) if months else 0.0,
         "cost_usd": round(tu.get("total_cost") or 0, 2),
         "turn_ends_mid_run": finals - (1 if completed else 0),
         "notes": len(notes),
