@@ -5,8 +5,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Secrets
+# Secrets (any .env at any depth; the example file is tracked)
 .env
+.env.*
+!.env.example
 
 # JiuwenSwarm (vendored source and local runtime state)
 vendor/
@@ -14,5 +16,23 @@ vendor/
 
 # Logs and run output
 *.log
+logs/
 eval/runs/*
 !eval/runs/.gitkeep
+.career_sim_runner/
+
+# Built submission archives
+dist/
+
+# Bot output: server state, raw per-game logs and dev dataset text, never published.
+# Curated summaries (tools/bot/results/*_summary.md) are tracked; regenerated raw outputs are not.
+tools/bot/runs/
+tools/bot/results/*.csv
+tools/bot/results/mechanics_draft.md
+tools/bot/results/progress.md
+
+# Video is recorded separately and kept out of git (size)
+solution/presentation.mp4
+
+# Game logs contain dev dataset text: local only
+gamelogs/

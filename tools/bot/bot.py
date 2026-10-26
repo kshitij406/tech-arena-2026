@@ -1,0 +1,556 @@
+"""Rule-based test bot for the career emulator (dev only, no model calls).
+
+Plays dev games through the official MCP tools with simple fixed policies so we
+can compare strategies cheaply. Results go to a JSONL file, one game per line.
+
+    uv run python tools/bot/bot.py --out runs/bot --games 10 --policy safe --events first
+
+Never part of solution/. Nothing it observes goes into a Skill.
+"""
+
+import argparse
+import asyncio
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from mcp_game import Game  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "gamelog"))
+import gamelog  # noqa: E402
+
+GRADE_RE = re.compile(r"performance bonus \((\w)\)", re.I)
+PROMO_RE = re.compile(r"Promotion notice[^\n]*", re.I)
+
+HIW, SKILL, NET, DEFUSE, MENTAL, HEALTH, REPORT, RESERVE = (
+    "High-intensity work",
+    "Skill learning",
+    "Network maintenance",
+    "Defuse legacy risk",
+    "Mental recovery",
+    "Health recovery",
+    "Prepare report materials",
+    "Reserve energy",
+)
+KEY, REPORT_MGR, FIGHT, ROTATE, SHOWCASE, MENTOR, REPAIR, LAYLOW, NOMAIN = (
+    "Apply for a key project",
+    "Report results to your manager",
+    "Fight for resources",
+    "Apply for rotation",
+    "Showcase results",
+    "Build a mentorship",
+    "Repair a key relationship",
+    "Lay low",
+    "No action",
+)
+
+
+def before_review(month: int) -> bool:
+    """Quarter end whose actions are the last ones before a 6-month review."""
+    return month % 6 == 3 or month % 6 == 0
+
+
+def safe_points(s: dict) -> list[str]:
+    """Three 1-point actions aimed at the lowest needs."""
+    picks = []
+    h, d = s["health"], s["dignity"]
+    for _ in range(3):
+        if h < 6:
+            picks.append(HEALTH)
+            h += 2
+        elif d < 6:
+            picks.append(MENTAL)
+            d += 2
+        elif s["network"] <= s["output"] and NET not in picks:
+            picks.append(NET)
+        elif h < 8:
+            picks.append(HEALTH)
+            h += 2
+        else:
+            picks.append(REPORT)
+    return picks
+
+
+# Each policy: energy(state, month, ctx) -> list of action names, main(state, month, ctx) -> name
+def p_safe(s, m, ctx):
+    return safe_points(s), KEY
+
+
+def p_mentor(s, m, ctx):
+    return safe_points(s), MENTOR
+
+
+def p_skill(s, m, ctx):
+    if s["health"] >= 6:
+        return [SKILL, HEALTH], KEY
+    return safe_points(s), KEY
+
+
+def p_push(s, m, ctx):
+    if before_review(m) and s["health"] >= 6 and s["dignity"] >= 5:
+        return [HIW, REPORT], REPORT_MGR
+    return safe_points(s), KEY
+
+
+def p_report(s, m, ctx):
+    """Output push using only 1-point actions before reviews."""
+    if before_review(m):
+        e = [REPORT, REPORT, REPORT] if min(s["health"], s["dignity"]) >= 6 else safe_points(s)
+        return e, REPORT_MGR
+    return safe_points(s), KEY
+
+
+def p_defuse(s, m, ctx):
+    q = m // 3
+    if q % 2 == 0:
+        return [DEFUSE, NET if s["health"] >= 6 else HEALTH], KEY
+    return safe_points(s), KEY
+
+
+def p_greedy(s, m, ctx):
+    return [HIW, REPORT], FIGHT
+
+
+def p_laylow(s, m, ctx):
+    return safe_points(s), LAYLOW
+
+
+def p_adaptive(s, m, ctx):
+    """Closest to our Skill strategy: modes, review deadlines, risk control."""
+    h, d = s["health"], s["dignity"]
+    risk = ctx["risk"]
+    last = ctx["grades"][-1] if ctx["grades"] else None
+    if min(h, d) <= 3:
+        e = [HEALTH if h <= d else MENTAL, HEALTH if h <= d else MENTAL, NET]
+        return e, LAYLOW if h <= 4 else REPAIR
+    if risk >= 2:
+        return [DEFUSE, HEALTH if h < 8 else NET], LAYLOW if risk >= 3 else KEY
+    if ctx["just_promoted"]:
+        return [REPORT, NET, HEALTH if h < 8 else REPORT], KEY
+    if before_review(m) or last in ("C", "D"):
+        e = [REPORT, NET, HEALTH if h < 7 else REPORT]
+        return e, REPORT_MGR
+    if m >= 37:
+        e = [DEFUSE, HEALTH if h < 8 else MENTAL] if risk > 0 else safe_points(s)
+        return e, REPAIR if s["network"] < s["output"] else KEY
+    if s["skill"] < min(s["network"], s["output"]) and h >= 7 and m > 6:
+        return [SKILL, HEALTH], MENTOR
+    return safe_points(s), KEY
+
+
+def p_skillv1(s, m, ctx):
+    """Mirror of solution/skills/quarterly-plan rules (v1), for testing them."""
+    h, d, n, o, sk = s["health"], s["dignity"], s["network"], s["output"], s["skill"]
+    sig = ctx["signal"]
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    last = ctx["grades"][-1] if ctx["grades"] else None
+    deadline = m % 6 == 3
+    risk = ctx["risk"]
+    # energy
+    if min(h, d) <= 4:
+        e, hh, dd = [], h, d
+        while len(e) < 3 and min(hh, dd) <= 5:
+            if hh <= dd:
+                e.append(HEALTH); hh += 2
+            else:
+                e.append(MENTAL); dd += 2
+        e += [NET] * (3 - len(e))
+    elif risk >= 2 or sig >= 2 or inc_recent:
+        e = [DEFUSE, HEALTH if h < 8 else NET]
+    elif ctx["just_promoted"]:
+        e = [REPORT, NET, HEALTH if h < 8 else REPORT]
+    elif deadline:
+        e = [REPORT, NET, REPORT if min(h, d) >= 7 else (HEALTH if h <= d else MENTAL)]
+    elif m > 12 and sk < min(n, o) and h >= 7:
+        e = [SKILL, HEALTH]
+    else:
+        e = []
+        lows = sorted((("n", n), ("o", o)), key=lambda x: x[1])
+        for _ in range(3):
+            if h < 8 and HEALTH not in e:
+                e.append(HEALTH)
+            elif d < 8 and MENTAL not in e:
+                e.append(MENTAL)
+            elif lows[0][0] == "n" and e.count(NET) < 2:
+                e.append(NET)
+            else:
+                e.append(REPORT)
+    # main
+    if risk >= 3 or sig >= 3 or h <= 4:
+        main = LAYLOW
+    elif deadline or last in ("C", "D"):
+        main = SHOWCASE if n > d + 10 else REPORT_MGR
+    elif n <= 4 or d <= 4:
+        main = REPAIR
+    elif sk < 0.5 * min(n, o):
+        main = ROTATE
+    else:
+        main = KEY
+    return e, main
+
+
+def p_skill_laylow(s, m, ctx):
+    e, _ = p_skill(s, m, ctx)
+    return e, LAYLOW
+
+
+def p_alt(s, m, ctx):
+    """Skill-style energy; main action alternates key project (build) and lay low (deadline quarter)."""
+    e, _ = p_skill(s, m, ctx)
+    return e, LAYLOW if m % 6 == 3 else KEY
+
+
+def p_alt2(s, m, ctx):
+    """As alt, but lay low in the build quarter and key project before the review."""
+    e, _ = p_skill(s, m, ctx)
+    return e, KEY if m % 6 == 3 else LAYLOW
+
+
+def _v2(s, m, ctx, deadline_push: bool):
+    """Skill rules v2 candidates: Skill learning + Health recovery as the default from month 9, key project main."""
+    h, d, n = s["health"], s["dignity"], s["network"]
+    sig = ctx["signal"]
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    risk = ctx["risk"]
+    if min(h, d) <= 4:
+        e, hh, dd = [], h, d
+        while len(e) < 3 and min(hh, dd) <= 5:
+            if hh <= dd:
+                e.append(HEALTH); hh += 2
+            else:
+                e.append(MENTAL); dd += 2
+        e += [NET] * (3 - len(e))
+    elif risk >= 2 or sig >= 2 or inc_recent:
+        e = [DEFUSE, HEALTH if h < 8 else NET]
+    elif ctx["just_promoted"]:
+        e = [REPORT, NET, HEALTH if h < 8 else REPORT]
+    elif deadline_push and m % 6 == 3:
+        e = [REPORT, NET, REPORT if min(h, d) >= 7 else (HEALTH if h <= d else MENTAL)]
+    elif m >= 9 and h >= 6:
+        e = [SKILL, HEALTH]
+    else:
+        e = safe_points(s)
+    if risk >= 3 or sig >= 3 or h <= 4:
+        main = LAYLOW
+    elif n <= 4 or d <= 4:
+        main = REPAIR
+    else:
+        main = KEY
+    return e, main
+
+
+def p_skillv4(s, m, ctx):
+    """v2 with proactive risk control: Lay low as soon as any risk shows."""
+    e, main = _v2(s, m, ctx, deadline_push=True)
+    if main == KEY and (ctx["signal"] >= 1 or ctx["risk"] >= 1):
+        main = LAYLOW
+    return e, main
+
+
+def p_skillv6(s, m, ctx):
+    """v2 with a middle risk trigger for Lay low: R 2+, signal high or an incident in the last 6 months."""
+    e, main = _v2(s, m, ctx, deadline_push=True)
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    if main == KEY and (ctx["risk"] >= 2 or ctx["signal"] >= 2 or inc_recent):
+        main = LAYLOW
+    return e, main
+
+
+def p_skillv5(s, m, ctx):
+    """v2 with endgame protection from month 39: defuse, recover, lay low."""
+    e, main = _v2(s, m, ctx, deadline_push=True)
+    if m >= 39 and min(s["health"], s["dignity"]) > 4:
+        h, d = s["health"], s["dignity"]
+        e = [DEFUSE, HEALTH if h <= d and h < 10 else (MENTAL if d < 10 else NET)]
+        main = LAYLOW
+    return e, main
+
+
+def p_skillv7(s, m, ctx):
+    """v6 with the state-based Skill-learning gate (Skills v3): after the opening quarters, Health 6+ and not
+    lower than at the last quarter end, and no performance warning since then (risk warnings are handled above)."""
+    e, main = p_skillv6(s, m, ctx)
+    if e == [SKILL, HEALTH]:
+        prev = ctx["quarters"][-1]["status"]["health"] if ctx["quarters"] else s["health"]
+        if s["health"] < prev or ctx["perf_warning"]:
+            e = safe_points(s)
+    return e, main
+
+
+def p_skillv2(s, m, ctx):
+    return _v2(s, m, ctx, deadline_push=True)
+
+
+def p_skillv3(s, m, ctx):
+    return _v2(s, m, ctx, deadline_push=False)
+
+
+POLICIES = {
+    "skillv7": p_skillv7,
+    "skillv6": p_skillv6,
+    "skillv4": p_skillv4,
+    "skillv5": p_skillv5,
+    "skillv2": p_skillv2,
+    "skillv3": p_skillv3,
+    "skill_laylow": p_skill_laylow,
+    "alt": p_alt,
+    "alt2": p_alt2,
+    "skillv1": p_skillv1,
+    "safe": p_safe,
+    "mentor": p_mentor,
+    "skill": p_skill,
+    "push": p_push,
+    "report": p_report,
+    "defuse": p_defuse,
+    "greedy": p_greedy,
+    "laylow": p_laylow,
+    "adaptive": p_adaptive,
+}
+
+
+RISKY = ("quiet", "hide", "hiding", "cover", "sign it", "skip", "ignore", "later", "bury", "blame", "praise on thick",
+         "flatter", "gossip", "shortcut", "without telling", "pretend", "fudge", "inflate", "patch", "workaround",
+         "sneak", "take the credit", "vague", "good news", "nod", "delay", "put off", "leave it", "let it slide",
+         "favour", "off the record", "just ship", "hit back", "cold shoulder", "lock", "story round", "entertainment")
+SOUND = ("honest", "transparent", "flag", "escalate", "document", "raise", "clarify", "fix", "root cause", "plan",
+         "timeline", "facts", "test", "check", "openly", "joint", "invite", "help", "learn", "truth", "fair",
+         "conclusion", "risk and", "directly but politely", "steer", "support", "limit", "only those")
+TIRING = ("weekend", "overnight", "all night", "late", "extra hours", "push through", "evening")
+PASSIVE = ("silent", "freeze", "say nothing", "almost nothing", "keep sharing", "give in")
+
+
+def heuristic_score(c: dict, status: dict) -> float:
+    t = c["action"].lower()
+    s = 2 * sum(w in t for w in SOUND) - 3 * sum(w in t for w in RISKY) - sum(w in t for w in PASSIVE)
+    if status["health"] <= 5:
+        s -= 2 * sum(w in t for w in TIRING)
+    return s
+
+
+def heuristic_choice(choices: list[dict], status: dict) -> dict:
+    """Crude stand-in for an LLM reading option cues (dev bot only)."""
+    return max(choices, key=lambda c: heuristic_score(c, status))
+
+
+# Dev-only proxy for "a warning about performance" in the monthly messages (bot only, never in solution/).
+PERF_WARN = ("output is thin", "dropped a few balls", "fell short")
+HR_LEVELS = (("doing all right", 0), ("some risk lately", 1), ("piled up", 2), ("on your own", 2),
+             ("about to go off", 3))
+DELTA_RE = re.compile(r"\b(Health|Dignity|Skill|Network|Output|Wealth) ([+-]\d+(?:\.\d+)?)")
+KB: dict[str, dict] = {}
+
+
+def hr_level(text: str) -> int | None:
+    for key, lvl in HR_LEVELS:
+        if key in text:
+            return lvl
+    return None
+
+
+def value(delta: dict, s: dict) -> float:
+    """State-dependent worth of a stat change (bot only)."""
+    w = {"Health": 3 if s["health"] <= 4 else 1.2, "Dignity": 3 if s["dignity"] <= 3 else 0.8,
+         "Skill": 1.0, "Network": 3 if s["network"] <= 2 else 1.0, "Output": 1.5,
+         "Wealth": 4 if s["wealth"] <= 1 else 1.0}
+    v = sum(w[k] * x for k, x in delta.items() if k in w)
+    if s["health"] + delta.get("Health", 0) <= 1:
+        v -= 50
+    return v
+
+
+def learned_choice(choices: list[dict], status: dict) -> dict:
+    def score(c):
+        k = KB.get(c["action"])
+        if not k or not k["n"]:
+            return heuristic_score(c, status)
+        mean = {s: v / k["n"] for s, v in k["delta"].items()}
+        risk = k["risk"] / k["rn"] if k["rn"] else 0
+        return value(mean, status) - 6 * risk
+    return max(choices, key=score)
+
+
+def find_choice(choices: list[dict], name: str) -> dict | None:
+    for c in choices:
+        if c["action"].lower().startswith(name.lower()):
+            return c
+    return None
+
+
+def phase_of(o: dict) -> str:
+    ev = o.get("current_event") or {}
+    if "remaining_energy" in ev:
+        return "energy"
+    if ev.get("max_selections") == 1 and any("status_updates" in c for c in o.get("choices", [])):
+        return "main"
+    return "story"
+
+
+async def play(g: Game, policy: str, events: str, rng: random.Random, learn: bool = False) -> dict:
+    sid = await g.new_game()
+    pol = POLICIES[policy]
+    rec = {"policy": policy, "events": events, "session_id": sid, "quarters": [], "grades": [], "promotions": [],
+           "event_texts": [], "risk_from_actions": 0, "story_decisions": 0, "errors": 0}
+    ctx = {"risk": 0, "grades": rec["grades"], "just_promoted": False, "plan": None, "signal": 0,
+           "incident_months": [], "quarters": rec["quarters"], "perf_warning": False}
+    last_obs = None
+    month_choices: list[str] = []
+    cur_month, prev_level = 1, 0
+    rec["hr_levels"] = []
+    for _ in range(3000):
+        o = await g.observe(sid)
+        cs = o.get("current_state") or {}
+        flags = cs.get("simulation_flags") or {}
+        if o.get("events"):
+            txt = o["events"]
+            m = cs.get("time", {}).get("current_month")
+            before = ((last_obs or {}).get("current_state") or {}).get("status")
+            for gr in GRADE_RE.findall(txt):
+                rec["grades"].append(gr)
+                rec.setdefault("reviews", []).append({"month": m, "grade": gr, "before": before,
+                                                      "after": cs.get("status"), "risk": ctx["risk"],
+                                                      "hr": rec["hr_levels"][-3:]})
+            for p in PROMO_RE.findall(txt):
+                rec["promotions"].append({"month": m, "text": p, "before": before, "after": cs.get("status")})
+                ctx["just_promoted"] = True
+            lvl_now = hr_level(txt)
+            if lvl_now is not None:
+                ctx["signal"] = lvl_now
+            if any(k in txt.lower() for k in PERF_WARN):
+                ctx["perf_warning"] = True
+            if "landmines" in txt.lower():
+                ctx["incident_months"].append(m)
+            for line in [ln.strip() for ln in txt.split("\n") if ln.strip()]:
+                if not line.startswith("Monthly base salary") and "doing all right" not in line:
+                    rec["event_texts"].append({"month": m, "text": line[:300]})
+        m_now = (cs.get("time") or {}).get("current_month", cur_month)
+        if m_now != cur_month:
+            lvl = hr_level(o.get("events") or "")
+            if lvl is not None:
+                rec["hr_levels"].append((m_now, lvl))
+                if learn and month_choices:
+                    share = (lvl - prev_level) / len(month_choices)
+                    for a in month_choices:
+                        k = KB.setdefault(a, {"n": 0, "delta": {}, "risk": 0.0, "rn": 0})
+                        k["risk"] += share
+                        k["rn"] += 1
+                prev_level = lvl
+            month_choices, cur_month = [], m_now
+        if flags.get("alive") is False or flags.get("failed"):
+            rec["end_observe"] = o
+            break
+        last_obs = o
+        status, month = cs["status"], cs["time"]["current_month"]
+        ph = phase_of(o)
+        choices = o["choices"]
+        if ph == "energy":
+            if ctx["plan"] is None:
+                energy, main = pol(status, month, ctx)
+                ctx["plan"] = {"energy": list(energy), "main": main}
+                rec["quarters"].append({"month": month, "status": dict(status), "energy": list(energy), "main": main})
+            plan = ctx["plan"]["energy"]
+            want = plan.pop(0) if plan else RESERVE
+            c = find_choice(choices, want)
+            if c is None or c.get("energy_cost", 0) > (o["current_event"].get("remaining_energy") or 0):
+                c = find_choice(choices, RESERVE)
+        elif ph == "main":
+            want = ctx["plan"]["main"] if ctx["plan"] else KEY
+            c = find_choice(choices, want) or find_choice(choices, NOMAIN)
+            ctx["plan"] = None
+            ctx["just_promoted"] = False
+            ctx["perf_warning"] = False
+        else:
+            rec["story_decisions"] += 1
+            if events == "first":
+                c = choices[0]
+            elif events == "heuristic":
+                c = heuristic_choice(choices, status)
+            elif events == "learned":
+                c = learned_choice(choices, status)
+            else:
+                c = rng.choice(choices)
+        if ph in ("energy", "main"):
+            delta = (c.get("status_updates") or {}).get("HiddenRisk", 0)
+            ctx["risk"] = max(0, ctx["risk"] + delta)
+            rec["risk_from_actions"] += delta
+        r = await g.act(sid, c["choice"], f"bot {policy}")
+        if r.get("success") and ph == "story" and learn:
+            month_choices.append(c["action"])
+            for e in (await g.logs(sid, 3)).get("entries", [])[::-1]:
+                msg = e.get("message", "")
+                if e.get("entry_type") == "action" and c["action"][:60] in msg:
+                    k = KB.setdefault(c["action"], {"n": 0, "delta": {}, "risk": 0.0, "rn": 0})
+                    k["n"] += 1
+                    after = msg.split(c["action"][:60], 1)[1]
+                    for stat, x in DELTA_RE.findall(after.split("Notes:")[0]):
+                        k["delta"][stat] = k["delta"].get(stat, 0) + float(x)
+                    break
+        if not r.get("success"):
+            err = str(r.get("error") or "")
+            if err.startswith("GAME OVER"):
+                rec["game_over_error"] = err
+                rec["end_observe"] = await g.observe(sid)
+                break
+            rec["errors"] += 1
+    end = rec.get("end_observe") or last_obs or {}
+    cs = end.get("current_state") or {}
+    rec["final_time"] = cs.get("time")
+    rec["final_status"] = cs.get("status")
+    rec["flags"] = cs.get("simulation_flags")
+    rec["months"] = (cs.get("time") or {}).get("current_month")
+    rec["end_payload_keys"] = sorted(k for k in end if k not in ("current_state",))
+    return rec
+
+
+async def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--games", type=int, default=5)
+    ap.add_argument("--policy", choices=sorted(POLICIES), default="safe")
+    ap.add_argument("--events", choices=["first", "random", "heuristic", "learned"], default="first")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--kb", type=Path, help="option knowledge base (JSON); loaded, updated and saved")
+    ap.add_argument("--freeze", action="store_true", help="load --kb but do not update or save it")
+    ap.add_argument("--one", metavar="GAME_ID",
+                    help="play a single game in --out and print its record as one JSON line (used by experiments.py)")
+    args = ap.parse_args()
+    rng = random.Random(args.seed)
+    args.out.mkdir(parents=True, exist_ok=True)
+    if args.one:
+        if args.kb and args.kb.is_file():
+            KB.update(json.loads(args.kb.read_text()))
+        async with Game(args.out / "server") as g:
+            rec = await play(g, args.policy, args.events, rng, learn=False)
+        rec["game_id"] = args.one
+        print(json.dumps(rec), flush=True)
+        return
+    results = args.out / "games.jsonl"
+    if args.kb and args.kb.is_file():
+        KB.update(json.loads(args.kb.read_text()))
+    learn = bool(args.kb) and not args.freeze
+    for i in range(args.games):
+        try:
+            async with Game(args.out / "server") as g:
+                rec = await play(g, args.policy, args.events, rng, learn=learn)
+        except (asyncio.TimeoutError, TimeoutError) as exc:
+            print(f"game {i}: tool call timed out ({exc!r}), skipped", flush=True)
+            continue
+        if learn:
+            args.kb.write_text(json.dumps(KB))
+        with results.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        log = args.out / "server" / "server_logs" / f"{rec['session_id']}.log"
+        if log.is_file():
+            gamelog.ingest_log(log, "bot", label=args.out.name, extra={
+                "bot": {"run": args.out.name, "policy": args.policy, "events": args.events},
+                "failure_reason_reported": (rec.get("flags") or {}).get("failure_reason"),
+                "final_status": rec.get("final_status")})
+        print(f"{args.policy}/{args.events} #{i}: months={rec['months']} flags={rec['flags']} "
+              f"grades={''.join(rec['grades'])} promos={len(rec['promotions'])} risk={rec['risk_from_actions']} "
+              f"final={rec['final_status']}", flush=True)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

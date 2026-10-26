@@ -29,8 +29,8 @@
 
 ## 5. Submission plan (max 3, at most one per day, last valid one counts)
 
-- [ ] **Submission 1, around day 2 (27-28 Oct)**: current skill adapted to the real tools. Purpose: check the format and see the leaderboard. Only after one full test run passes.
+- [ ] **Submission 1, by 22:00 on Tue 27 Oct (cutoff 24:00, 00:00 GMT 28 Oct)**: current skill adapted to the real tools. Purpose: check the format and see the leaderboard. Only after one full test run passes.
 - [ ] **Submission 2, mid-week**: main strategy, tuned on the real environment, compared on fixed seeds/scenarios against submission 1.
-- [ ] **Submission 3, final (by 2 Nov)**: best version plus the design document. Both review the diff and the design doc.
+- [ ] **Submission 3, final (before 00:00 GMT 2 Nov, i.e. by 24:00 on 1 Nov)**: best version plus the design document. Both review the diff and the design doc.
 - [ ] Never use a slot without a full test run on `JW_PROFILE=default` and the competition model first.
 - [ ] Each submission: Skill implementation (`skills/career-survival/`) plus design documentation (`docs/design.md`), in the format the brief asks for. Tag the commit (`git tag submission-1`).

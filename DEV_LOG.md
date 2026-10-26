@@ -1,0 +1,173 @@
+# Development log
+
+Every version change, the log evidence behind it, and the result. Input for the video (question 2) and the design docs.
+
+## Spend
+
+| Date | Run / activity | Tokens | Est. cost (USD) | Running total (USD) |
+| --- | --- | --- | --- | --- |
+| 2026-10-26 | Discovery: manual dev game through MCP, no model | 0 | 0.00 | 0.00 |
+
+Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
+
+## Runs
+
+| Version | Date | Change | Survived (months) | quantitative_score | Dimensions | Failure cause | Tokens/month | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Versions
+
+### v0 (preliminary, 2026-10-26)
+
+Four Skills: `career-run-loop`, `state-assessment`, `event-choice`, `quarterly-plan` (+ `reference/public_rules.md`). No scripts. Built from the public docs and Phase 0 discovery (`DISCOVERY.md`), not yet run with a model.
+
+Design decisions taken from discovery evidence:
+- `take_action` returns no state, so two calls per decision; one game call per turn because JiuwenSwarm runs same-turn tool calls in parallel.
+- No history compression at the model's 1M context, so terse reasoning, short notes, no full-log reads, Skills loaded once.
+- Quarterly phases show exact effects in `observe`, so the Skills carry no magnitudes and tell the agent to read them.
+- Notes return through `check_latest_logs`, so they double as recovery memory.
+- First review in the manual game gave a weak grade together with a promotion, and promotion lowered visible stats: added the weak-grade alarm and the re-baseline rule.
+
+### Overnight 2026-10-26 (no paid runs, USD 0 spent)
+
+Decisions taken without the user (asleep), with reasons:
+
+1. **Team name `PHP Security`** in `solution/manifest.json`. The overnight brief said "team PHP", but the user's latest explicit correction was "PHP Security". Change it in one place if wrong.
+2. **Test bot** (`tools/bot/`): plays dev games through the official MCP server only. Random story choices died within about 7 months in every policy (mostly trust crises), which hid any difference between quarterly policies. So the bot got (a) a keyword heuristic for story options and then (b) a learned option table: visible effects read from `check_latest_logs`, risk credit from changes in the monthly risk remark. The learned table memorises the dev dataset. That is acceptable **only** inside the bot, whose job is to isolate quarterly strategy. It never goes near `solution/`. Policy experiments use a frozen copy (`kb_snapshot1.json`) so every policy faces the same story choices.
+3. **Game logging system** (`tools/gamelog/`, user request): one record schema for agent, bot and manual games, built from the engine's session log (same content as `logs://`) plus runner outputs. `gamelogs/` is gitignored because it holds dev text. Wrappers: `tools/play_manual.sh`, `tools/play_agent.sh`. Subagent `.claude/agents/game-analyst.md` for future analysis.
+4. **Run analyser** `tools/analyze_run.py`, tested on a synthetic runner-format folder (`tools/bot/fake_run.py`), since no real agent run exists yet.
+5. **`make setup` run** and the official install step checked without starting a game: all four Skills install, and the manifest instruction lands in `IDENTITY.md`.
+6. **Skills v1** (see "v1" below), validated with the official command. The only failure is the empty `presentation.mp4`.
+
+### v1 (solution/, 2026-10-26)
+
+Changes from v0, with the evidence behind each (details in `MECHANICS.md`):
+
+| Change | Evidence |
+| --- | --- |
+| Hidden-risk ledger in every note (`R`, signal, incidents `B`); much more caution after the first incident | Trust crisis (second serious incident) was the most common ending in bot games; risk builds mainly through story choices; the monthly remarks track it but not always in time |
+| Opening year: no 2-point Health or Dignity costs; protect Health in story choices before the first quarter end | Many early deaths were Health collapses in the first quarter, before any recovery action exists |
+| Reviews as deadlines: build quarter then deadline quarter; leave the entry level by the 1st or 2nd review | Every entry-level review grade was weak; dismissals came from weak grades in a row while stuck at the entry level |
+| Rebuild Output and Network straight after a promotion | Promotions coincided with drops in visible stats (Network most often) |
+| Apply for a key project as the default main action; mentorship only when Skill lags | Mentorship-default policy had more D grades and dismissals |
+| High-intensity work narrowed to PUSH, after month 12, zero risk, not twice running | Output-push policy had the most trust crises among sensible policies |
+| Fixed note schema with `nextRev` and risk fields | Needed for recovery after context loss and for the run analyser |
+| Fixed a logic bug: "review within two quarter ends" was true every quarter; replaced with build and deadline quarters | Found while encoding the Skill rules as a bot policy (`skillv1`) |
+
+### v2 (solution/, 2026-10-26 night, bot evidence)
+
+Evidence: experiment 1, about 1,100 bot games, 15 quarterly policies, all with the same frozen story-choice table (`tools/bot/results/exp1_summary.md`). Our v1 rules, encoded as the bot policy `skillv1`, finished about 45% of games; the simple "Skill learning + Health recovery, key project" policy about 56 to 59%.
+
+| Change | Evidence |
+| --- | --- |
+| Main action: Apply for a key project in almost every quarter, including the deadline quarter and after a weak grade (was: Report results before reviews and after C/D) | Policies swapping the key project before reviews (`report`, `alt`, `alt2`, `adaptive`, `skill_laylow`) promoted less by month 12 and had more D grades and dismissals |
+| Energy from month 9 with Health 6+: Skill learning + Health recovery as the default (was: only when Skill lags, after month 12, Health 7+) | `skill` and `skillv2` best completion and fewest D grades |
+| 2-point Health/Dignity ban narrowed to the opening quarters (months 1 to 6, was 1 to 12) | Same; the ban still covers the period of early blackouts |
+| Kept the 1-point Output push in the deadline quarter | `skillv2` (with push) ahead of `skillv3` (without), 59% vs 52% |
+| Event cue table: cooperative options "sometimes" (was "often") cost Health | Measured effects of about 30,000 bot story choices by cue keyword |
+
+Tested and **not** adopted: Lay low as soon as any risk shows (`skillv4`, worse), endgame defuse-and-recover from month 39 (`skillv5`, no gain at about 50 games; final numbers in `tools/bot/results/exp1_summary.md`).
+
+Bot policy `skillv2` mirrors the v2 quarterly rules. Design docs and `VIDEO_SCRIPT.md` (question 2) updated to match.
+
+### v2.1 (solution/, 2026-10-26 night)
+
+| Change | Evidence |
+| --- | --- |
+| Lay low and reduce risk as the main action on moderate risk evidence: R 2+, a high risk signal, or an incident in the last 6 months (was: R 3+ or crit) | Experiment 1 (100 games each): `skillv6` 63% completion vs `skillv2` 61%, fewer event-caused endings. Experiment 2 (keyword story choices, 80 each): `skillv6` 9% vs `skillv2` 1%, best score excluding event-caused endings. Same in the good regime, clearly better in the risky one |
+| After a first incident: Defuse and Lay low at every quarter end for 6 months and until the signal is none | Same policy |
+
+Not adopted, with evidence: Lay low on any risk (`skillv4`: more dismissals), endgame protection from month 39 (`skillv5`: no score gain).
+Bot `skillv6` mirrors the v2.1 quarterly rules.
+
+### v3 (solution/, 2026-10-26 morning): hard-coding audit, state-based rules
+
+Review by Kshitij before merging the overnight work. No paid runs (key not yet received). Validation against dev runs is recorded here only, never in a `SKILL.md`.
+
+#### Cue table (`event-choice`): before and after, every row changed
+
+Checked against the keyword lists in `tools/bot/bot.py` (`RISKY`, `SOUND`, `TIRING`, `PASSIVE`, `HR_LEVELS`) and the story text of 2,367 dev game logs (`tools/devtext_scan.py`). Frequency words measured from bot games ("often", "sometimes") are replaced by "can"; "small" and "months later" are dropped.
+
+| Before | After | Why |
+| --- | --- | --- |
+| Clear, honest, professional; facts, calm boundaries → Dignity +, often Network + or Output +; sometimes a Network cost with someone who loses out | Principled: factual, respectful, holding a position politely → Dignity +; can raise Network or Output; can cost Network with a person who loses out | "honest", "facts" are bot keywords; "often/sometimes" were measured frequencies |
+| Cooperative: helping, sharing credit, inviting others in → Network +, Dignity +; sometimes a small Health or Output cost | Cooperative: supporting colleagues, sharing work and recognition → Network +, Dignity +; can cost Health or Output | "help", "invite" are bot keywords; "sometimes" came from about 30,000 measured choices (v2 change) |
+| Learning, training, taking on a stretch → Skill +; Health - or a short Output dip | Developing ability: studying, or volunteering for a stretch task → Skill +; can cost Health, or Output briefly | "learn" is a bot keyword |
+| Extra hours, weekends, late nights, pushing through → Output +; Health -, often Dignity - | Effortful or ambitious: giving up rest or personal time to deliver more → Output +; Health -; can cost Dignity | "late nights", "pushing through" occur in dev option text; "extra hours", "weekend", "late" are bot keywords |
+| Visible delivery: sharing results and risks openly → Output +, Dignity +, Network + | Open delivery: making progress and problems visible to those affected → unchanged | "openly", "risk and" are bot keywords |
+| Silence, freezing, avoiding, giving in → Dignity -, little gain | Passive: not responding, going along against your own judgement → unchanged | close paraphrase of `PASSIVE` ("silent", "freeze", "give in") |
+| Aggression, public blame, gossip, cold-shouldering → Network -, possible later fallout | Hostile: attacking, embarrassing or excluding someone → Network -; can backfire later | "blame", "gossip", "cold shoulder" are bot keywords |
+| Risk cue: shortcut, hiding or delaying a problem, flattery, taking credit not earned, bending rules, leaving old issues, "fix it later" → short-term gain, hidden risk that surfaces months later | Risk cue: shortcut, cover-up, bending rules, blame-shifting, or "bet it won't happen" (accepting a known problem in the hope it never surfaces) → can look good on visible stats now; carries hidden risk that can surface later | "taking credit" occurs in dev text; "flatter", "delay", "later", "leave it" are bot keywords; "months later" was a dev timing |
+| Spending or lending money → Wealth - | Costs money → Wealth - | wording generalised |
+
+Remaining overlaps, accepted: "shortcut", "cover", "blame" (single generic words that name the categories Kshitij specified), "risk and" (two common words).
+
+Other text changes from the same audit:
+- `state-assessment` risk signal: "risk described as minor = low; growing, serious or yours alone to handle = high; trouble described as imminent = crit" → "judge severity, not wording: no risk mentioned = none; small or passing = low; building or serious = high; harm close at hand = crit". "Yours alone to handle" paraphrased a dev HR remark.
+- `state-assessment` risk-ledger story rule and the design docs now use the new risk-cue wording.
+
+#### Fixed schedules replaced by state conditions
+
+| Before | After | Kind |
+| --- | --- | --- |
+| Energy rule 5: "Growth default, from month 9, with Health 6+" | "after the opening quarters, while Health is 6+ and no lower than at the last quarter end, and no risk or performance warning has arrived since then" | behaviour change, benchmarked below |
+| Energy rule 6: "Opening default (months 1 to 6, or Health below 6)" | "Steady default (the opening quarters, or when no rule above applies)" | follows from rule 5 |
+| Hard rule: "Opening quarters (months 1 to 6)" | "the first two quarter ends, months 3 and 6" | published quarter calendar, kept |
+| High-intensity work "after month 12" | "after you have left the entry level", and not when its shown effects add HiddenRisk | state; the bot policies never use it |
+| "Just promoted (promotion in the last 3 months)" | "a promotion since the last quarter end" | calendar phrasing, same meaning |
+| REC: "warning … in the last 3 months" | "since the last quarter end" | same meaning |
+| After first incident: "for the next 6 months and until the signal is none" | "until at least two quarter ends have passed and the signal is none" | same meaning, framed as our margin |
+| Weak reviews: "still at the same level after two windows" | "no promotion while `duration_in_level` passes a year" | state |
+| 48-month plan: "Months 1 to 12 … from month 9 … leave the entry level at the first or second review. Staying at a level makes weak grades likely" | "First year … whenever the growth default applies … aim to leave the entry level early … answer the first weak grade at once" | removes review-count key and a (d) claim |
+| "If `duration_in_level` keeps growing with no promotion" | "If a promotion window passes with no promotion and `duration_in_level` keeps growing" | state |
+| `event-choice`: "Opening months (1 to 3)", "from month 37" | "Before the first quarter end", "the last year before month 48" | published calendar |
+
+Kept, framed as our margins: R 2+ / R 3+, Health and Dignity bands, "incident in the last 6 months", "a year" at level. Each Skill now says numbers **and time windows** are our margins.
+
+#### Where each game rule in the Skills comes from
+
+(a) public docs (`docs/brief/`); (b) in-game handbook from `show_employee_handbook`; (c) values or text the game returns live in a run; (d) observed only in dev runs.
+
+| Statement in the Skills | Source | Action |
+| --- | --- | --- |
+| 48 months; quarter ends at 3, 6 … 48; 3 Energy, no carry-over; one optional main action | (a) handbook.rst | kept |
+| Up to three story events a month | (a) handbook.rst | was "about three"; now "up to three" |
+| Review and promotion window every 6 months; grades S to D with bonuses; promotion weighs Skill, Network, Output; requirements rise with level | (a) rules.rst | kept |
+| Salary by level | (a) rules.rst | kept |
+| Ending dimensions; early exit scored from the state at exit | (a) failure-and-ending.rst | "loses most of its value" → "gives up every remaining month of salary and growth" |
+| Published action effects, scales 0 to 10, caps | (a) rules.rst, handbook.rst | kept |
+| Repeated weak half-year reviews end the run | (b) handbook ("two weak half-year reviews") | Skill cites the handbook and tells the agent to confirm it |
+| A second serious blow-up ends the run (trust crisis) | (b) handbook ("after a second blow-up") | Skill cites the handbook and tells the agent to confirm it |
+| "Two **D** grades mean dismissal" | (d) | never in a Skill; dev notes only (`MECHANICS.md`) |
+| "Grades follow level"; "staying at a level makes weak grades likely"; "first review of a new hire is often weak" | (d) | removed from `quarterly-plan` and `state-assessment`; decision report reworded to a general argument (requirements and salary rise with level) |
+| Story choices are where most stat change and most hidden risk come from | (d) | removed (`event-choice`, `skills_design.md`) |
+| Visible stats may drop at a promotion | (d) | now conditional: "if visible stats drop around a promotion, re-baseline" |
+| Events can come back with a follow-up step | (c) visible as later steps; frequency (d) | now conditional: "if an event comes back with another step" |
+| Fight for resources as a source of friction | (d) | replaced by "check every main action's shown effects for HiddenRisk" |
+| High-intensity work adds hidden risk | (c) `status_updates` | now "if its shown effects include a HiddenRisk increase" |
+| Effects and HiddenRisk shown on quarterly options; `take_action` returns no state; `events` text carries grades, promotions, warnings, remarks; `check_latest_logs` shows exact deltas and echoes notes; `GAME OVER` error prefix; phase fields | (c) | kept (interface behaviour) |
+| Health and Dignity start mid-scale | (c) | Skill now says to read the starting values in the first observation |
+| Risk signal from remarks | (c) remarks are live text; how well they track risk is (d) | severity-based reading, no wording; no claim about reliability |
+| Cue table effects | our general estimates; directions validated against dev bot games (`MECHANICS.md`) | stated in the Skill as estimates to be corrected by measurement |
+
+#### Benchmark: v2.1 rules (`skillv6`) vs v3 rules (`skillv7`)
+
+Experiment 3 (`tools/bot/experiments.py --exp exp3`): same frozen story table, seed indices 1000+i as in exp1, both policies interleaved in one batch. `skillv7` differs from `skillv6` only in the Skill-learning gate: Health not lower than at the last quarter end, and no performance warning since then (bot proxy: three dev warning phrases in `PERF_WARN`, bot only). The other rewrites keep the same behaviour.
+
+| Policy (200 games each, run together) | Completed | Mean score | Score excl. event-caused | Dismissed | Trust crisis | Promotions/game | Skill-learning quarters/game |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v2.1 `skillv6` | 52% ±4 | 44.7 | 48.7 | 56 | 39 | 2.30 | 1.96 |
+| **v3 `skillv7`** | **52% ±4** | **44.9** | **50.1** | 49 | 45 | 2.32 | 1.04 |
+
+Verdict: **no loss**. Same completion and promotions, slightly higher score (within noise), half as much Skill learning, fewer dismissals, a few more trust crises (within noise). Adopted.
+
+Noise caveat: the same `skillv6` completed 63% in exp1 and 50% on the first 100 games here (pooled 300: 56% ±3). So 100-game batches differ by more than the ±5 points quoted overnight, and the earlier v2-vs-v2.1 margins (2 to 4 points) are not significant. Five v7 games first failed because a `git stash` during the run hid the new policy; they were rerun. Table: `tools/bot/results/exp3_summary.md`.
+
+#### Process note
+
+While searching the repo for an existing scan script, a `grep -ri secret tools …` without a file filter walked `tools/bot/runs/`, which holds the engine's per-game `server_state.sqlite3`. No content from those files was printed (only "cannot read" warnings for journal files) and nothing was used. Later searches exclude `tools/bot/runs/`; the bot runner already deletes each finished game's state DB unread.
+
+#### Pre-publication tasks (not done; repo stays private)
+
+- Scrub `tools/bot/bot.py` keyword lists (`RISKY`, `SOUND`, `TIRING`, `PASSIVE`, `HR_LEVELS`, `PERF_WARN`), which contain short phrases from dev text.
+- Remove or replace `docs/brief/` (copy of the organisers' docs).

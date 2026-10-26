@@ -1,8 +1,52 @@
 # Tech Arena UK 2026: Career Survival Agent
 
-Skills for the JiuwenSwarm agent (openJiuwen) in Huawei Tech Arena UK 2026. Team: Kshitij, Rutvi.
+Skills for the JiuwenSwarm agent (openJiuwen) in Huawei Tech Arena UK 2026. Team **PHP Security**: Kshitij, Rutvi. MIT licensed.
 
-Work in progress. See `docs/notes/` for working notes.
+## Start here
+
+| File | What it is |
+| --- | --- |
+| `MORNING.md` | Latest status summary and open decisions |
+| `solution/` | The final submission working copy (Skills, design docs, manifest). `presentation.mp4` is not in git |
+| `preliminary/` | The preliminary package sent for the API key |
+| `DISCOVERY.md` | Interface formats, runner and JiuwenSwarm 0.2.4b3 behaviour, model and budget |
+| `MECHANICS.md` | What the dev game does, from bot games (development notes only, never copied into Skills) |
+| `DEV_LOG.md` | Every change, the evidence behind it, every run and its cost |
+| `RUN_PLAN.md` | Commands, measurements and abort rules for paid runs; weekly budget |
+| `VIDEO_SCRIPT.md` | Script for `presentation.mp4` |
+| `docs/brief/` | Official documentation (reStructuredText sources) |
+
+## Submission vs development
+
+| Folders | Role |
+| --- | --- |
+| `solution/` | **Submission.** The only folder that is packaged and uploaded (Skills, `manifest.json`, `design/`, `presentation.mp4`). Must contain no development-dataset text: check with `python3 tools/devtext_scan.py solution`. |
+| `preliminary/` | Submission record: the preliminary package already sent. Not changed. |
+| `tools/`, `docs/`, `eval/`, `mock_env/`, `skills/`, `scripts/`, `config/` and the root notes (`DEV_LOG.md`, `MECHANICS.md`, ...) | **Development only.** Bot experiments, logging, analysis, notes and drafts. Never copied into `solution/`. |
+| `gamelogs/`, `tools/bot/runs/`, `vendor/`, `dist/`, `.env` | Local only (gitignored): dev game text, raw run output, the official repo, built archives, secrets. |
+
+## Competition setup (official repo)
+
+```bash
+git clone https://github.com/RAI-Internal/techarena-career-sim.git vendor/techarena-career-sim
+cd vendor/techarena-career-sim && make sync && cp .env.example .env   # key values: see RUN_PLAN.md
+ln -sfn ../../solution solution
+uv run python -m career_sim_runner validate --submission solution
+```
+
+## Tools (development only, never in a submission)
+
+- `tools/bot/bot.py`: rule-based player for the dev game through the official MCP server (no model). `summarize.py` and `mechanics.py` read its results.
+- `tools/gamelog/`: one record per game played by the agent, the bot or by hand. See `tools/gamelog/README.md`.
+- `tools/play_manual.sh`: play by hand in the official CLI; the game is logged on exit.
+- `tools/play_agent.sh`: one paid agent run, then log and analyse it.
+- `tools/analyze_run.py`: months, stats per quarter, grades, promotions, warnings, risk, tokens and cost for one agent run.
+
+Fair-play rule for all tools: interact with the simulation only through the CLI and the five MCP tools; never read the engine or data packages, `.data` files or the simulation database.
+
+## Earlier setup (before the official repo was released)
+
+The sections below describe our pre-release setup with a mock environment and a local Ollama model. Kept for reference; the official repo above replaces it.
 
 ## Setup
 
