@@ -108,7 +108,7 @@ def check(folder: Path, log: Path, slope_strikes: list[int]) -> str | None:
         slope_strikes[0] = slope_strikes[0] + 1 if slope > 2000 else 0
         if slope_strikes[0] >= 3:
             return f"input growth {slope:.0f} tokens per call, sustained"
-        if month >= 6:  # projections are noisy while setup calls dominate
+        if month >= 12:  # earlier projections are inflated by setup calls and quarter-end bursts (v4.2-C was cut at M6 by a false 2.05M)
             left = max(int(n / month * (48 - month)), 0)
             proj_in = sum(ins) + left * ins[-1] + slope * left * (left + 1) / 2
             proj_out = sum(outs) + left * sum(outs) / n

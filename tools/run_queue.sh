@@ -40,6 +40,7 @@ QUEUE=(
   "v4.2-C v4.2 04d24c1"
   "v4.1-E v4.1 e0e89bf"
   "v4.2-D v4.2 04d24c1"
+  "v4.2-E v4.2 04d24c1"   # replaces v4.2-C (false projection abort at M6)
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
