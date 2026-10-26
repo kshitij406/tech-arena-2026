@@ -189,6 +189,8 @@ def enrich_from_runner(rec: dict, folder: Path) -> None:
             if not line.strip():
                 continue
             ev = json.loads(line)
+            if "delta_kind" in (ev.get("payload") or {}):
+                continue  # the runner logs each tool event twice; skip the stream-delta copy
             if ev.get("kind") == "usage":
                 usage_inputs.append(int((ev.get("usage") or {}).get("input_tokens", 0) or 0))
             elif ev.get("kind") == "tool_call":

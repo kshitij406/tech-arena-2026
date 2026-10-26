@@ -93,6 +93,8 @@ def analyse(folder: Path, price_in: float, price_out: float) -> None:
             if not line.strip():
                 continue
             rec = json.loads(line)
+            if "delta_kind" in (rec.get("payload") or {}):
+                continue  # the runner logs each tool event twice; skip the stream-delta copy
             kind = rec.get("kind")
             if kind == "usage":
                 usages.append(rec.get("usage") or {})

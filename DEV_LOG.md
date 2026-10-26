@@ -314,10 +314,10 @@ Applied:
 | Game | Months | Ending | Score | Grades | Promoted | Network / Output vs observed level limit at each review |
 | --- | --- | --- | --- | --- | --- | --- |
 | v41-g1 | 21 | trust crisis (incidents at months 17 and 21) | 23.2 | C C C | L2 at the 2nd review (M11) | M5 N0/3 O3/3; **M11 N3/3 O3/3**; M17 N6/7 O5/6 |
-| v41-g2 | 21+ (stopped alive) | not finished | – | C C C | L2 at the 2nd review (M11) | M5 N3/3 O3/3; M11 N2/3 O2/3; M17 N7/7 O3/6 |
+| v41-g2 | **48, completed** (paused at month 21 when the key arrived, resumed with the runner's continuation message) | completed, 1 incident | **52.2** | C C C B B B B B | L2 at M11, L3 at M23, L4 at M35 | M5 N3/3 O3/3; M11 N2/3 O2/3; M17 N7/7 O3/6; M23 N7/7 O6/6; M29 N17/21 O10/16; M35 N21/21 O15/16; M41 N32/36 O26/26; M47 N36/36 O26/26 |
 
 - **Promotion target met in both games:** promoted before the third review. On v3 and v4, all four haiku games had stayed at the entry level.
-- **No-dismissal target:** neither game was dismissed; g2 was stopped at month 21.
+- **No-dismissal target:** met. Neither game was dismissed. **g2 completed all 48 months at L4 with 52.2.** That is the first completed haiku game, close to the earlier sonnet game (53.7). Dimension contributions: level 12.0, wealth 5.6, health and dignity 15.0, skill 9.6, risk 4.0, network 6.0.
 - **New failure mode in g1:** trust crisis.
   - Risk remarks turned high from month 12, and the agent followed the rules: Defuse plus Lay low at Q12, Q15 and Q18, and no risk-cue options.
   - Hidden risk still built up through story options the cue table did not flag, so two incidents came at months 17 and 21.

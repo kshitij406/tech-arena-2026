@@ -43,7 +43,7 @@ Bot evidence and every change are in DEV_LOG v4 and v4.1; mechanics are in MECHA
 
 ## Known weakness to watch in run 1
 
-Claude-haiku test games on v4.1 were promoted before the third review (a first), but one died of a **trust crisis**. Hidden risk built up through story options the cue table did not flag as risky, even though the agent followed the risk rules. Look for this in run 1's story choices.
+Claude-haiku test games on v4.1 were promoted before the third review (a first). One **completed all 48 months at L4 (52.2)**, but the other died of a **trust crisis** at month 21. Hidden risk built up through story options the cue table did not flag as risky, even though the agent followed the risk rules. Look for this in run 1's story choices.
 
 ## Run 1: exact steps (from RUN_PLAN.md §0, §1, §4)
 
