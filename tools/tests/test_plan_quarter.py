@@ -23,6 +23,7 @@ def run(**kw):
     base.update(kw)
     line = pq.plan(pq.parse([f"{k}={v}" for k, v in base.items()]))
     head, why = line.split(" WHY=")
+    why = why.split(" IGNORED=")[0]
     out = dict(part.split("=", 1) for part in head.split())
     out["WHY"] = why
     out["E"] = out["ENERGY"].split(",") if out["ENERGY"] != "-" else []
@@ -221,7 +222,9 @@ class Energy(unittest.TestCase):
 
 class Main(unittest.TestCase):
     def test_low_health_lays_low(self):
+        """Health as observed before the Energy phase (a variant judged after recovery lost in exp_s5b)."""
         self.assertEqual(run(H=4)["MAIN"], "LayLow")
+        self.assertEqual(run(H=3, hg=2, M=3, q1="")["MAIN"], "LayLow")
 
     def test_key_project_before_first_promotion_even_at_risk(self):
         self.assertEqual(run(sig="crit", L=1)["MAIN"], "KeyProject")
@@ -255,11 +258,20 @@ class Interface(unittest.TestCase):
 
     def test_cli_errors(self):
         for args in ((), ("M=3",), ("M=x", "H=1", "D=1", "S=1", "N=1", "O=1"), ("M3",),
-                     ("M=3", "H=8", "D=9", "S=5", "N=3", "O=2", "sig=angry"), ("M=3", "H=8", "D=9", "S=5", "N=3",
-                                                                            "O=2", "q1=Hx")):
+                     ("M=3", "H=8", "D=9", "S=5", "N=3", "O=2", "sig=angry"), ("M=3", "H=x", "D=9", "S=5", "N=3",
+                                                                            "O=2")):
             code, out = self.cli(*args)
             self.assertEqual(code, 2, args)
             self.assertTrue(out.startswith("ERROR="), args)
+
+    def test_absent_and_unreadable_optional_values(self):
+        """lim=none ended planner use in a Haiku game; optional keys never cause an error."""
+        for v in ("none", "-", "n/a", ""):
+            self.assertEqual(run(lim=v, GM=v, inc=v, q1=v, lastE=v, warn=v)["E"], run()["E"], v)
+        line = pq.plan(pq.parse("M=9 H=8 D=8 S=5 N=3 O=3 GM=six lim=Nx,O3 G=Z".split()))
+        self.assertIn("IGNORED=G,GM", line)
+        self.assertIn("TOPUP=Network", line)
+        self.assertEqual(pq.stats("Nx,O3"), {"O": 3})
 
     def test_safe_code(self):
         """Standard library sys only; no file, network, subprocess, environment or dynamic code."""

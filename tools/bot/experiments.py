@@ -192,6 +192,8 @@ async def main() -> None:
         PLAN = {"skillv8": 200, "skillv8d": 200, "skillv8e": 200}
     if a.exp == "exp_s5":  # scripts-v5: quarterly plan from plan_quarter.py vs the v4.1 rules (v8d)
         PLAN = {"skillv8d": 200, "script": 200}
+    if a.exp == "exp_s5b":  # rerun of the script policy after the main-action Health fix (same seeds)
+        PLAN = {"script": 200}
 
     PIDFILE.write_text(str(os.getpid()))
     print(f"killed {kill_orphans()} orphaned processes", flush=True)

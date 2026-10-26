@@ -60,7 +60,7 @@ def analyse(game_id: str) -> dict:
         acts = " ".join(q.get("energy") or [])
         if not hd_rec and ("Skill learning" in acts or not ("Network maintenance" in acts or "Prepare report" in acts)):
             missed.append(m)
-    promos = [p["month"] for p in rec.get("promotions") or []]
+    promos = sorted(p["month"] for p in rec.get("promotions") or [] if p.get("to"))  # skip duplicate entries without a level
     return {"game": rec.get("label") or game_id, "months": rec.get("months_survived"),
             "score": (rec.get("quantitative_score") or {}).get("total") if isinstance(rec.get("quantitative_score"), dict)
             else rec.get("quantitative_score"),

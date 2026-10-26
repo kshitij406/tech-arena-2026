@@ -46,3 +46,5 @@ Difference in mean score +4.4 (about 2.3 standard errors of the difference). Ear
 ## 5. Token cost of the planner call (estimate)
 
 Each quarter end adds one model round trip (the `bash` call) plus about 170 tokens (call and one-line result) that stay in the history. With v4.1-C's 1,423,904 tokens/month and about 460 calls per run (about 150k tokens per call on average): about 150k + 170 × ~230 later calls ≈ 190k tokens per quarter end, about 3.0M per run, **+62k tokens per month (+4.4%)**. Token score 63.0 → about 60.6, i.e. about −0.24 on the version score (10% weight). Skill text changed by about +30 words in total (≈20k tokens per run). Not measured on the real platform; a paid run will show it.
+
+**Rejected variant (`exp_s5b`, 200 games, same seeds):** judging "Health 4 or lower → Lay low" after the quarter's planned recovery instead of at the first Energy observation (prompted by Haiku game 2 taking the key project at M3 and M12 after recovery). Completed 54%, mean 47.3 ±1.4, trust crises 56 (vs 62%, 50.6, 28). Reverted; the script is the exp_s5 version, and the Skill now says to take MAIN as printed and to read Health before recovery in the fallback.

@@ -5,7 +5,7 @@ description: Plans the quarter-end turns of the Career Survival Agent game. It r
 
 # Quarterly plan
 
-At each quarter end you get 3 Energy (unused Energy is lost), then one optional main action. Plan both as one package. All bands and time windows here are our own safety margins on the published scales, not simulation thresholds.
+At each quarter end you get 3 Energy (unused Energy is lost), then one optional main action. All bands and time windows here are our own safety margins on the published scales, not simulation thresholds.
 
 ## Step 1: run the planner (once per quarter end)
 
@@ -17,10 +17,10 @@ At the first Energy observation of the quarter end, call the `bash` tool once:
 - It prints one line: `MODE= nextRev= DEADLINE= TOPUP= ENERGY= MAIN= WHY=`.
 - Codes: NM Network maintenance, PR Prepare report materials, HR Health recovery, MR Mental recovery, SL Skill learning, DF Defuse legacy risk; KeyProject = Apply for a key project, LayLow = Lay low and reduce risk, Repair = Repair a key relationship.
 - Write MODE and `nextRev` into your notes. Buy the ENERGY codes in order (Step 3), then take MAIN.
-- Replace a planned action with Health recovery only if its shown effects add HiddenRisk, or it is a 2-point action costing Health or Dignity in the opening quarters (months 3 and 6).
-- Never run anything else, and run it only once per quarter end.
+- Take MAIN as printed, even if recovery has since raised Health. Replace a planned action with Health recovery only if its shown effects add HiddenRisk, or it is a 2-point action costing Health or Dignity in the opening quarters (months 3 and 6).
+- Never run anything else; run it once per quarter end.
 
-If the call fails or prints `ERROR=`, use the fallback rules below instead.
+If the call fails or prints `ERROR=`, use the fallback rules for this quarter end only; run the planner again at the next one. Write a missing value as `-`.
 
 ## Step 2: read the options
 
@@ -65,13 +65,13 @@ Hard rules:
 4. The reserve option only when every remaining action would hurt you.
 
 **Main action** (first match wins):
-1. Health 4 or lower: Lay low and reduce risk.
+1. Health 4 or lower at the first Energy observation (before recovery): Lay low and reduce risk.
 2. Not yet promoted: Apply for a key project, whatever the risk position.
 3. Current risk evidence (signal `high` or `crit`, or an incident inside the caution window): Lay low. R alone never counts.
 4. Last quarter end with no review left: Lay low if R is above 0, otherwise Repair a key relationship.
 5. Network 4 or lower, or Dignity is the REC reason, except in a deadline quarter after a C or D: Repair a key relationship.
-6. Otherwise: Apply for a key project. It adds to all three growth stats; do the Output push with 1-point actions, not by swapping the main action.
+6. Otherwise: Apply for a key project; push Output with 1-point actions, not by swapping the main action.
 
 ## Reference
 
-`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if you have not seen the employee handbook in this game.
+`reference/public_rules.md` restates the published tables. Read it only if you have not seen the employee handbook in this game.

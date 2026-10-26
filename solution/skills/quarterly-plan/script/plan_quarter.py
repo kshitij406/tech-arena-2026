@@ -35,12 +35,19 @@ def num(text):
     return int(str(text).strip().lstrip("LMlm") or "x")
 
 
+ABSENT = ("", "-", "none", "n/a", "na", "?")
+
+
 def stats(text):
-    """'H8,D9,S5,N3,O2,L1' -> {'H': 8, ...}; empty or '-' -> {}."""
+    """'H8,D9,S5,N3,O2,L1' -> {'H': 8, ...}; absent -> {}; unreadable parts are skipped."""
     out = {}
-    for part in (text or "").replace(" ", "").split(","):
-        if part and part != "-":
+    if str(text or "").strip().lower() in ABSENT:
+        return out
+    for part in str(text).replace(" ", "").split(","):
+        try:
             out[part[0].upper()] = num(part[1:])
+        except (ValueError, IndexError):
+            continue
     return out
 
 
@@ -55,23 +62,35 @@ def parse(argv):
         if k not in a:
             raise ValueError(f"missing {k}")
     s = {k: num(a[k]) for k in ("M", "H", "D", "S", "N", "O")}
-    s["L"] = num(a.get("L", 1))
-    s["E"] = num(a.get("E", 3))
-    s["G"] = a.get("G", "-").upper()[:1] or "-"
-    s["GM"] = num(a["GM"]) if a.get("GM", "-") not in ("", "-") else None
-    s["R"] = max(0, num(a.get("R", 0)))
-    s["sig"] = a.get("sig", "none").lower()
+    s["ignored"] = []
+
+    def opt(key, read, default):
+        """An optional key: absent or unreadable values fall back to the default (unreadable ones are reported)."""
+        raw = a.get(key, "")
+        if raw.lower() in ABSENT:
+            return default
+        try:
+            return read(raw)
+        except (ValueError, IndexError):
+            s["ignored"].append(key)
+            return default
+
+    s["L"] = opt("L", num, 1)
+    s["E"] = opt("E", num, 3)
+    s["G"] = opt("G", lambda v: v.upper()[0] if v.upper()[0] in "SABCD" else num("x"), "-")
+    s["GM"] = opt("GM", num, None)
+    s["R"] = max(0, opt("R", num, 0))
+    s["sig"] = a.get("sig", "none").lower() or "none"
     if s["sig"] not in SIGNALS:
         raise ValueError(f"sig must be one of {SIGNALS}")
-    s["B"] = num(a.get("B", 0))
-    s["inc"] = num(a["inc"]) if a.get("inc", "-") not in ("", "-") else None
-    s["warn"] = {w for w in a.get("warn", "").lower().split(",") if w and w != "none"}
-    s["promos"] = num(a.get("promos", s["L"] - 1))
+    s["B"] = opt("B", num, 0)
+    s["inc"] = opt("inc", num, None)
+    s["warn"] = {w for w in a.get("warn", "").lower().split(",") if w not in ABSENT}
+    s["promos"] = opt("promos", num, s["L"] - 1)
     s["q1"], s["q2"] = stats(a.get("q1")), stats(a.get("q2"))
-    s["lastE"] = {c for c in a.get("lastE", "").upper().split(",") if c}
-    lim_level = num(a.get("limL", s["L"]))
-    s["lim"] = stats(a.get("lim")) if lim_level == s["L"] else {}
-    s["hg"], s["dg"] = max(1, num(a.get("hg", 1))), max(1, num(a.get("dg", 1)))
+    s["lastE"] = {c for c in a.get("lastE", "").upper().split(",") if c.lower() not in ABSENT}
+    s["lim"] = stats(a.get("lim")) if opt("limL", num, s["L"]) == s["L"] else {}
+    s["hg"], s["dg"] = max(1, opt("hg", num, 1)), max(1, opt("dg", num, 1))
     return s
 
 
@@ -221,7 +240,7 @@ def plan(s):
                 why.append("NM rule")
                 break
 
-    # Main action (first match wins).
+    # Main action (first match wins); Health as observed before this quarter's Energy.
     if h <= LOW_BAND:
         main = "LayLow"
     elif s["promos"] == 0:
@@ -237,7 +256,8 @@ def plan(s):
 
     return (f"MODE={mode} nextRev=M{next_rev} DEADLINE={'yes' if deadline else 'no'} "
             f"TOPUP={','.join('Network' if k == 'N' else 'Output' for k in topup) if deadline or after_d else '-'} "
-            f"ENERGY={','.join(out) or '-'} MAIN={main} WHY={'; '.join(why)[:80]}")
+            f"ENERGY={','.join(out) or '-'} MAIN={main} WHY={'; '.join(why)[:80]}"
+            + (f" IGNORED={','.join(s['ignored'])}" if s["ignored"] else ""))
 
 
 def main(argv):
@@ -245,7 +265,7 @@ def main(argv):
         print(plan(parse(argv)))
         return 0
     except (ValueError, KeyError, IndexError) as exc:
-        print(f"ERROR={exc} (apply the written rules)")
+        print(f"ERROR={exc} (use the fallback rules this quarter end; run the planner again at the next one)")
         return 2
 
 
