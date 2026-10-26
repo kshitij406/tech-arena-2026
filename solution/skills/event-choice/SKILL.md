@@ -31,7 +31,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 | Open delivery: making progress and problems visible to those affected | Output +, Dignity +, Network + |
 | Passive: not responding, going along against your own judgement | Dignity -, little gain |
 | Hostile: attacking, embarrassing or excluding someone | Network -; can backfire later |
-| **Risk cue**: shortcut, cover-up, bending rules, blame-shifting, dealing with known wrongdoing privately or informally instead of through the proper channel, or "bet it won't happen" (accepting a known problem in the hope it never surfaces) | Can look good on visible stats now; carries hidden risk that can surface later |
+| **Risk cue**: shortcut, cover-up, bending rules, blame-shifting, or "bet it won't happen" (accepting a known problem in the hope it never surfaces) | Can look good on visible stats now; carries hidden risk that can surface later |
 | Costs money | Wealth - |
 
 These are our own general estimates, not game rules. Correct them with what you measure during the run.

@@ -34,7 +34,6 @@ Every decision follows these steps. Steps 1 and 5 are the only game tool calls, 
 Rules:
 - **Observe before every decision.** `take_action` returns only success or an error, never the new state. Never decide from an older observation.
 - **Exactly one game tool call per turn.** Never put two game tool calls (for example `observe` and `take_action`) in the same turn: they can run at the same time and the observation may show the old state.
-- **Every reply ends with a game tool call.** Once you have chosen, call `take_action` in that same reply. A reply without a tool call stops the game. Never write a summary or closing message until `observe` shows the game has ended.
 - Never call `observe` twice in a row without acting in between.
 - `choice` is the integer `choice` shown in this observation's `choices` list.
 
@@ -58,7 +57,7 @@ Every note, story or quarterly, uses this one form, at most 40 words:
 
 `M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> | <reason, 3 to 8 words>`
 
-- MODE is only REC, BAL or PUSH (from `state-assessment`), never a grade; for REC add the reason, for example `REC(H4)`.
+- MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
 - At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
 - Risk total, risk signal and incidents are defined in `state-assessment`.
 - Add ` | L: <option or action type> <effects>` only when you have just measured something new.

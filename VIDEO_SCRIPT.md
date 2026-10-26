@@ -2,16 +2,16 @@
 
 Two separately recorded parts, stitched in this order. **Part 1: Kshitij** (opening, questions 1 and 2). **Part 2: Rutvi** (questions 3 to 5, close). Each part stands alone: its own short greeting, its own hand-off.
 
-- **Length:** at most 10 minutes in total. As written: Part 1 about 4.5 minutes (about 580 spoken words), Part 2 about 4 minutes (about 530 words), about 8.5 minutes together, leaving room for a title card and the stitch.
+- **Length:** at most 10 minutes in total. As written: Part 1 about 4.7 minutes (about 620 spoken words), Part 2 about 4 minutes (about 530 words), about 8.8 minutes together, leaving room for a title card and the stitch.
 - **Order:** the five questions must be answered in order, so Part 1 must not touch questions 3 to 5, and Part 2 must not go back to 1 or 2.
 - **Rules for what we say:** English only. Never say event titles, story text, or numbers taken from the development game (stat values, months of specific events, scores of dev runs). Talk about what we observed, in general terms.
-- **Must match the submission:** the video is judged together with `solution/design/`, so it has to describe the version we actually submit. Lines marked **[FREEZE]** depend on which version is frozen at 17:00 on 27 October: keep the line for the frozen version and delete the others.
+- **Must match the submission:** the video is judged together with `solution/design/`, so it describes the submitted version: Skills v4.1 (commit `e0e89bf`), frozen for Round 1.
 - **Recording:** same framing and background for both parts if possible, landscape, 1080p, clear audio. A person on camera is enough; slides are optional.
 - [Stage notes in square brackets are not spoken.]
 
 ---
 
-## Part 1: Kshitij (about 4.5 minutes)
+## Part 1: Kshitij (about 4.7 minutes)
 
 ### Opening (about 15 s)
 
@@ -27,8 +27,7 @@ That gave us the split into four Skills. One runs the game loop. One makes that 
 
 We also designed for cost from day one. JiuwenSwarm resends the whole conversation on every call, about four hundred times a game, so every Skill word has to earn its place.
 
-[FREEZE: v4.7] We cut the Skills by about a third, following published Skill-writing guidance: each rule lives in one place, and there's no explanation the model doesn't need.
-[FREEZE: v4.1 or v4.2] Every Skill stays around a thousand words, with each rule written once as a numbered step.
+Each Skill stays around a thousand words, written as numbered steps, and every rule we added had to come from evidence in the logs.
 
 ### Question 2: What the logs showed, and what we changed (about 120 s)
 
@@ -36,13 +35,13 @@ Logs drove every change. Before spending credit, a rule-based bot playing throug
 
 The paid runs taught us four more things.
 
-First, the agent sometimes stopped in the middle of the game. Every time, the log showed the same pattern: it had decided on an option and written a summary, but never made the action call. So the loop Skill now says that every reply ends with a game tool call.
+First, the agent sometimes stopped in the middle of the game. Every time, the log showed the same pattern: it had decided on an option and written a summary, but never made the action call. Our loop Skill tells it to observe instead of ending a turn, and after the runner continues it, to rebuild its state from its last note. That's why those stops never broke a run. A stricter rule in a later version reduced the stops but didn't remove them.
 
 Second, the same Skills scored very differently from run to run, and the difference was almost always the first promotion. One missed point before a review, often from a single story choice, could cost a year.
 
-Third, we found two traps in our own rules. A weak grade put the agent into recover mode for months. And when we removed that trigger, we also removed a safety net: an agent that misread an escalating risk remark had nothing to catch it, and it failed. [FREEZE: v4.7] So the final rules recover only on Health, Dignity or risk, read risk remarks by tone, and keep any worrying risk remark as a trigger. [FREEZE: v4.1 or v4.2] We tested those changes on paid runs, and they didn't beat our earlier version on the average, so we kept the version with the most consistent results.
+Third, we suspected our own rules. After a weak grade the agent spent months in recover mode, so a later version removed that trigger. Those runs failed earlier, not later. The logs showed why: the missed first promotion came before any grade existed, from losing Output to story choices before the first review, and removing triggers had also removed a safety net for risk. So we tested those changes on paid runs. None beat this version on the average, so we submitted the version that finished every run.
 
-Fourth, tokens. We tried to cap the model's reasoning, and it didn't work: the reasoning of this model isn't something a Skill can shorten. [FREEZE: v4.7] But the logs showed that the quarter-end Energy options never change while the agent buys, so one observation now covers all three purchases. That saves about a tenth of all tokens. [FREEZE: v4.1 or v4.2] So we kept our token savings in what we control: short notes, no extra calls, and no files read during the game.
+Fourth, tokens. We tried to cap the model's reasoning, and it didn't work: the reasoning of this model isn't something a Skill can shorten. So we kept our savings in what we control: short notes, two calls per decision, and no extra reads.
 
 We only kept a change when the average over several runs said it helped, never on one good run.
 
@@ -90,6 +89,6 @@ Thanks for watching. The design documents describe each Skill in detail.
 
 ## Before recording
 
-1. After the freeze, keep only the frozen version's **[FREEZE]** lines, and check every claim against `solution/design/skills_design.md` and the frozen Skills.
+1. Every claim was checked against the v4.1 Skills and `solution/design/` on 26 October; re-check only if the Skills change.
 2. Read each part aloud with a timer: Part 1 at most about 4 minutes 45, Part 2 at most about 4 minutes 30. If over, trim the fourth point of question 2 first, then the last paragraph of question 3.
 3. Stitch Part 1 then Part 2, check the total is under 10 minutes, export as `presentation.mp4`, and replace the placeholder in `solution/`.

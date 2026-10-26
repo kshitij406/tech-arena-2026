@@ -20,14 +20,14 @@ Take the result of `state-assessment`. The mode is REC if any is true: Health or
 ## Step 3: plan the 3 Energy points (first matching rule wins)
 
 1. **Health or Dignity in REC**: Health recovery and Mental recovery on whichever is lower, until both are above 5; any point left goes to Network maintenance.
-2. **Deadline quarter top-up**. A quarter end is a deadline quarter when `nextRev` is 3 months or less away. Top up first:
+2. **Deadline quarter top-up** (the last quarter end before `nextRev`). Top up first:
    - Network maintenance if Network is still rising;
    - Prepare report materials if Output is still rising;
    - "still rising" means it went up since the last quarter end, or the last action spent on it raised it (at the first quarter end, count both as rising);
    - then the points left: Defuse legacy risk if 2 remain and there is current risk evidence or R is 2+; otherwise the recovery action for the lower of Health and Dignity.
 3. **Risk** (current risk evidence, inside the caution window, or R 2+): Defuse legacy risk (2) plus Health recovery or Network maintenance (1).
 4. **Just promoted** (a promotion since the last quarter end): Prepare report materials, Network maintenance, then Health recovery if Health is below 8, otherwise Prepare report materials.
-5. **Growth default** (never in a deadline quarter): use it only if all are true:
+5. **Growth default** (not in a deadline quarter): use it only if all are true:
    - the opening quarters are over;
    - Health is 6+ and no lower than at the last quarter end;
    - no risk or performance warning since the last quarter end.
@@ -47,7 +47,8 @@ Hard rules:
 ## Step 4: buy the Energy actions
 
 1. Buy one action per `take_action`: observe, act, observe, act.
-2. Stop when the observed remaining Energy is 0 or you take the reserve option. The main action phase follows.
+2. Check the remaining Energy in each observation.
+3. Stop when Energy is 0 or you take the reserve option. The main action phase follows.
 
 ## Step 5: choose the main action (first matching line wins)
 
