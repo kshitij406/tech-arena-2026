@@ -47,7 +47,7 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 | Review calendar | Quarter ends every 3 months, reviews every 6. Each half-year has a **build quarter** (right after a review: grow Skill and Network, recover) and a **deadline quarter** (the last quarter end before the next expected review: push Output). C is a warning, D an emergency. |
 | Hidden-risk position | **Risk total R** from the HiddenRisk values the game shows on quarterly options taken, plus 1 per story option taken with a risk cue. **Risk signal** (none, low, high, crit) from the monthly remarks. **Incident count B.** After the first incident the rest of the run is played with much more caution. |
 
-It also holds the near-limit response for each published failure direction (health, dignity, hidden risk, weak reviews, network, wealth, skill), the post-promotion rule (re-baseline, then rebuild Output and Network straight away) and the opening rule (no 2-point Health or Dignity costs in the first year).
+It also holds the near-limit response for each published failure direction (health, dignity, hidden risk, weak reviews, network, wealth, skill), the post-promotion rule (re-baseline, then rebuild Output and Network straight away) and the opening rule (no 2-point Health or Dignity costs in the first two quarters).
 
 Every numeric band in it is stated as our own safety margin on the published scales.
 
@@ -69,11 +69,11 @@ Every numeric band in it is stated as our own safety margin on the published sca
 
 **Purpose.** Spend the 3 Energy points and choose the main action as one package.
 
-**Procedure.** Read the shown costs and effects (including HiddenRisk) from the observation. Plan Energy with the first matching rule: recover wellbeing; defuse risk; rebuild after a promotion; deadline-quarter Output push; Skill learning when Skill lags and Health allows; otherwise three 1-point actions on the weakest areas. Buy one action per call. Then choose the main action with the first matching row: lay low under high risk or low Health; report results (or showcase) in the deadline quarter or after a weak grade; repair a relationship when Network or Dignity is the problem; rotation or mentorship when Skill lags; otherwise apply for a key project.
+**Procedure.** Read the shown costs and effects (including HiddenRisk) from the observation. Plan Energy with the first matching rule: recover wellbeing; defuse risk; rebuild after a promotion; deadline-quarter Output push with 1-point actions; from month 9 with comfortable Health, Skill learning paired with Health recovery; in the opening quarters, three 1-point actions on the weakest areas. Buy one action per call. Then choose the main action with the first matching row: lay low under high risk or low Health; repair a relationship when Network or Dignity is the problem; otherwise apply for a key project, including in the deadline quarter and after a weak grade.
 
-**Hard rules.** No 2-point Health or Dignity costs in months 1 to 12. High-intensity work only in PUSH, after month 12, with zero risk and no incident, never twice running. Network maintenance at least every other quarter. Reserve only if every action would hurt.
+**Hard rules.** No 2-point Health or Dignity costs in months 1 to 6. High-intensity work only in PUSH, after month 12, with zero risk and no incident, never twice running. Network maintenance at least every other quarter. Reserve only if every action would hurt.
 
-**48-month plan.** Opening year: protect wellbeing, grow Skill and Network, leave the entry level at the first or second review. Middle two years: alternate build and deadline quarters, rebuild after each promotion. Last year: stop adding risk; defuse, recover and repair so the ending dimensions finish strong.
+**48-month plan.** First year: protect wellbeing in the opening quarters, start Skill learning with recovery from month 9, leave the entry level at the first or second review. Middle two years: build quarters grow Skill, deadline quarters push Output, key projects throughout, rebuild after each promotion. Last year: stop adding risk; defuse, recover and repair so the ending dimensions finish strong.
 
 **Reference.** `reference/public_rules.md` restates the published tables with a source line, for use only when the handbook has not been read in the run.
 

@@ -209,7 +209,70 @@ def p_alt2(s, m, ctx):
     return e, KEY if m % 6 == 3 else LAYLOW
 
 
+def _v2(s, m, ctx, deadline_push: bool):
+    """Skill rules v2 candidates: Skill learning + Health recovery as the default from month 9, key project main."""
+    h, d, n = s["health"], s["dignity"], s["network"]
+    sig = ctx["signal"]
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    risk = ctx["risk"]
+    if min(h, d) <= 4:
+        e, hh, dd = [], h, d
+        while len(e) < 3 and min(hh, dd) <= 5:
+            if hh <= dd:
+                e.append(HEALTH); hh += 2
+            else:
+                e.append(MENTAL); dd += 2
+        e += [NET] * (3 - len(e))
+    elif risk >= 2 or sig >= 2 or inc_recent:
+        e = [DEFUSE, HEALTH if h < 8 else NET]
+    elif ctx["just_promoted"]:
+        e = [REPORT, NET, HEALTH if h < 8 else REPORT]
+    elif deadline_push and m % 6 == 3:
+        e = [REPORT, NET, REPORT if min(h, d) >= 7 else (HEALTH if h <= d else MENTAL)]
+    elif m >= 9 and h >= 6:
+        e = [SKILL, HEALTH]
+    else:
+        e = safe_points(s)
+    if risk >= 3 or sig >= 3 or h <= 4:
+        main = LAYLOW
+    elif n <= 4 or d <= 4:
+        main = REPAIR
+    else:
+        main = KEY
+    return e, main
+
+
+def p_skillv4(s, m, ctx):
+    """v2 with proactive risk control: Lay low as soon as any risk shows."""
+    e, main = _v2(s, m, ctx, deadline_push=True)
+    if main == KEY and (ctx["signal"] >= 1 or ctx["risk"] >= 1):
+        main = LAYLOW
+    return e, main
+
+
+def p_skillv5(s, m, ctx):
+    """v2 with endgame protection from month 39: defuse, recover, lay low."""
+    e, main = _v2(s, m, ctx, deadline_push=True)
+    if m >= 39 and min(s["health"], s["dignity"]) > 4:
+        h, d = s["health"], s["dignity"]
+        e = [DEFUSE, HEALTH if h <= d and h < 10 else (MENTAL if d < 10 else NET)]
+        main = LAYLOW
+    return e, main
+
+
+def p_skillv2(s, m, ctx):
+    return _v2(s, m, ctx, deadline_push=True)
+
+
+def p_skillv3(s, m, ctx):
+    return _v2(s, m, ctx, deadline_push=False)
+
+
 POLICIES = {
+    "skillv4": p_skillv4,
+    "skillv5": p_skillv5,
+    "skillv2": p_skillv2,
+    "skillv3": p_skillv3,
     "skill_laylow": p_skill_laylow,
     "alt": p_alt,
     "alt2": p_alt2,

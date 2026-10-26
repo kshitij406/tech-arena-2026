@@ -23,15 +23,15 @@ The published failure directions are all "something stays bad for too long": hea
 
 ### Why a review calendar
 
-Reviews every six months decide the bonus, promotion and, if weak grades repeat, dismissal. We treat each review as a deadline. The half-year has a build quarter (grow Skill and Network, recover) and a deadline quarter (push Output). A C grade is a warning that puts Output first for the next half-year. A D is an emergency. The opening year has its own goal: leave the entry level at the first or second review, because staying there makes weak grades likely.
+Reviews every six months decide the bonus, promotion and, if weak grades repeat, dismissal. We treat each review as a deadline. The half-year has a build quarter (grow Skill and Network, recover) and a deadline quarter (push Output). The main action stays Apply for a key project in both quarters, because promotion weighs Skill, Network and Output together; the Output push is done with 1-point Energy actions. A C grade is a warning that makes the next deadline-quarter push harder. A D is an emergency. The first year has its own goal: leave the entry level at the first or second review, because staying there makes weak grades likely.
 
 ### Why a hidden-risk ledger
 
 Risk control is a scored dimension, and accumulated risk is a failure direction. The handbook says a second serious incident ends the run. The risk measure itself is never shown in the stats. The agent therefore keeps its own ledger from what the game does show. It adds the HiddenRisk value printed on each quarterly option it takes. It counts story options it took that read as shortcuts, hiding problems or shifting blame. It reads the risk level implied by the monthly remarks, and it counts incidents. Rising risk triggers Defuse legacy risk and Lay low. After a first incident the rest of the run is played with much more caution.
 
-### Why mostly 1-point Energy actions
+### Why 1-point actions first, then Skill learning with recovery
 
-The 1-point actions have only positive published effects. The 2-point actions trade Health or Dignity for growth. Health and Dignity start mid-scale, story events can cost them several times a month, and recovery comes only at quarter ends, so the opening has the least margin. The Skills therefore ban 2-point Health or Dignity costs in the first year, gate Skill learning on comfortable Health later, and allow High-intensity work only in narrow conditions.
+The 1-point actions have only positive published effects. The 2-point actions trade Health or Dignity for growth. Health and Dignity start mid-scale, story events can cost them several times a month, and recovery comes only at quarter ends, so the opening has the least margin. The Skills therefore ban 2-point Health or Dignity costs in the first two quarters. From month 9, when Health is comfortable, the default is Skill learning paired with Health recovery: the recovery cancels the Health cost and Skill compounds into reviews and promotions. High-intensity work is allowed only in narrow conditions, because it also adds hidden risk.
 
 ## 2. Information the approach relies on
 
@@ -50,7 +50,7 @@ The Skills contain no event names, quoted situations, dataset outcomes, unpublis
 ## 3. How we developed it
 
 - Read the official documentation and the participation repository. Played the development game through the official MCP tools to learn the interface formats.
-- Built a rule-based test bot that plays the development game through the same five MCP tools, with no model calls. We compared simple quarterly policies (only safe actions, adding Skill learning, key project versus mentorship, pushing Output before reviews, defusing regularly or never) over many games. The conclusions shaped the general rules: protect wellbeing early, treat reviews as deadlines, rebuild after promotion, keep a risk ledger and tighten after an incident, prefer key projects as the default main action. Dataset-specific details from those games stay in our development notes and are not in the Skills.
+- Built a rule-based test bot that plays the development game through the same five MCP tools, with no model calls. We compared simple quarterly policies (only safe actions, adding Skill learning, key project versus mentorship, pushing Output before reviews, defusing regularly or never) over many games. We also encoded our own Skill rules as a bot policy and revised them where a simpler policy did better. The conclusions shaped the general rules: protect wellbeing in the opening quarters, then pair Skill learning with recovery; keep key projects as the main action even before reviews; push Output with 1-point actions in the deadline quarter; rebuild after promotion; keep a risk ledger and tighten after an incident; avoid High-intensity work. Dataset-specific details from those games stay in our development notes and are not in the Skills.
 - Built a run analyser and a game log that record every game the same way (agent, bot or manual): survival, stat trajectory per quarter, grades, promotions, warnings, the risk ledger, failure cause, tokens per month and cost. Each Skill change is recorded with the log evidence behind it.
 
 ## 4. Principal risks and mitigations
@@ -62,7 +62,7 @@ The Skills contain no event names, quoted situations, dataset outcomes, unpublis
 | Stale state or malformed actions | Observe before every decision; one game call per turn; choice numbers only from the current observation; retry once, then the safest valid option. |
 | Hidden risk building silently | Risk ledger in every note; risk cues rejected; Defuse and Lay low on rising risk; much more caution after a first incident. |
 | Early collapse of Health or Dignity | Opening-year ban on 2-point Health or Dignity costs; Health-protective story choices before the first quarter end; recover mode on trends, not only on values. |
-| Repeated weak reviews | Build and deadline quarters; C triggers an Output-first half-year; leaving the entry level early is a stated goal. |
+| Repeated weak reviews | Build and deadline quarters; key projects every quarter; Skill learning with recovery; a C makes the next Output push harder; leaving the entry level early is a stated goal. |
 | Overfitting to the development dataset | No event recognition; cue types instead of event knowledge; numbers read from the run; our bands stated as margins. |
 | Design documents drifting from the Skills | Both documents describe the Skills as submitted and are checked against them before every submission. |
 

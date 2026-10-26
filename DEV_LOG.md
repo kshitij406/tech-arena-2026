@@ -53,3 +53,19 @@ Changes from v0, with the evidence behind each (details in `MECHANICS.md`):
 | High-intensity work narrowed to PUSH, after month 12, zero risk, not twice running | Output-push policy had the most trust crises among sensible policies |
 | Fixed note schema with `nextRev` and risk fields | Needed for recovery after context loss and for the run analyser |
 | Fixed a logic bug: "review within two quarter ends" was true every quarter; replaced with build and deadline quarters | Found while encoding the Skill rules as a bot policy (`skillv1`) |
+
+### v2 (solution/, 2026-10-26 night, bot evidence)
+
+Evidence: experiment 1, about 1,100 bot games, 15 quarterly policies, all with the same frozen story-choice table (`tools/bot/results/exp1_summary.md`). Our v1 rules, encoded as the bot policy `skillv1`, finished about 45% of games; the simple "Skill learning + Health recovery, key project" policy about 56 to 59%.
+
+| Change | Evidence |
+| --- | --- |
+| Main action: Apply for a key project in almost every quarter, including the deadline quarter and after a weak grade (was: Report results before reviews and after C/D) | Policies swapping the key project before reviews (`report`, `alt`, `alt2`, `adaptive`, `skill_laylow`) promoted less by month 12 and had more D grades and dismissals |
+| Energy from month 9 with Health 6+: Skill learning + Health recovery as the default (was: only when Skill lags, after month 12, Health 7+) | `skill` and `skillv2` best completion and fewest D grades |
+| 2-point Health/Dignity ban narrowed to the opening quarters (months 1 to 6, was 1 to 12) | Same; the ban still covers the period of early blackouts |
+| Kept the 1-point Output push in the deadline quarter | `skillv2` (with push) ahead of `skillv3` (without), 59% vs 52% |
+| Event cue table: cooperative options "sometimes" (was "often") cost Health | Measured effects of about 30,000 bot story choices by cue keyword |
+
+Tested and **not** adopted: Lay low as soon as any risk shows (`skillv4`, worse), endgame defuse-and-recover from month 39 (`skillv5`, no gain at about 50 games; see MECHANICS_DRAFT for the final numbers).
+
+Bot policy `skillv2` mirrors the v2 quarterly rules. Design docs and `VIDEO_SCRIPT.md` (question 2) updated to match.

@@ -23,7 +23,7 @@ Story choices are where most stat changes and most hidden risk come from. They h
 | Option reads as | Likely effects |
 | --- | --- |
 | Clear, honest, professional; facts, calm boundaries | Dignity +, often Network + or Output +; sometimes a Network cost with someone who loses out |
-| Cooperative: helping, sharing credit, inviting others in | Network +, Dignity +; often a Health or Output cost |
+| Cooperative: helping, sharing credit, inviting others in | Network +, Dignity +; sometimes a small Health or Output cost |
 | Learning, training, taking on a stretch | Skill +; Health - or a short Output dip |
 | Extra hours, weekends, late nights, pushing through | Output +; Health -, often Dignity - |
 | Visible delivery: sharing results and risks openly | Output +, Dignity +, Network + |

@@ -59,6 +59,19 @@ Rank by completion and score excluding event-caused endings (see `tools/bot/resu
 
 In order of frequency in bot games with sensible story choices: **trust crisis** (second serious incident, months 15 to 30), **dismissal** (two D grades while stuck at the entry level, around month 24), **blackout** (Health at zero, mostly in the first two quarters, or later under High-intensity work), and rarely **broke** (story options that cost money while Wealth is near zero). With random story choices, nearly every run died within the first year, mostly from trust crises: story choices matter most.
 
+## Story option cues vs measured effects
+
+Story choices taken by the bot (about 30,000, effects as reported in the log), grouped by keywords in the chosen option. Biased toward options the bot's table preferred, so read as direction only. (medium)
+
+- Extra hours, weekends, late nights: Health down, small gains elsewhere.
+- Learning and training: the largest Skill gain, Health down.
+- Helping, covering for others: Network up, Health roughly neutral on average (but often negative in manual play when Health was already low).
+- Honest, factual, flagging problems: the largest Dignity gain.
+- Shortcuts, hiding, delaying: **visible effects look good**, sometimes even Health up. The cost is hidden risk, which is why the risk cue matters more than the visible effect.
+- Blame, confrontation, gossip: Dignity and Network down.
+- Silence and giving in: Dignity slightly down.
+The Skill's cue table matches these directions; one row was softened (cooperative options only sometimes cost Health).
+
 ## Scoring (from the ending report)
 
 - The ending report lists six dimensions with weights; level and wealth carry the largest weights, then health and dignity, and skill; risk control and network the smallest. (high; exact weights are dev values, not for the Skills)

@@ -27,11 +27,7 @@ Inputs: `status` and `time` from `observe`, the `events` text, and your last not
 
 ## Output 2: weakest growth stat
 
-Compare Skill, Network and Output. Reviews and promotions weigh all three, so the weakest is the growth target. Judge by:
-- which grew least over the last two quarters;
-- which one the latest feedback or review text points at;
-- which is lowest relative to the other two.
-In the six months before a review, prefer Output when they are close.
+Of Skill, Network and Output (reviews and promotions weigh all three), the one that grew least over the last two quarters, that feedback points at, or that is lowest relative to the others. Prefer Output when close and a review is next.
 
 ## Output 3: wellbeing trend
 
@@ -41,7 +37,7 @@ For Health and Dignity, mark rising, flat or falling over the last two quarter e
 
 - Quarter ends: months 3, 6, 9 ... 48. A formal review and promotion window follow every 6 months. The grade and any promotion appear in `events`; note the month they arrive and expect the next one 6 months later.
 - **Treat each review as a deadline.** Each half-year has two quarter ends. The **build quarter** comes right after a review: grow Skill and Network, recover. The **deadline quarter** is the last quarter end before the next expected review (about 3 months before it): push Output. Story choices in between should keep Output growing.
-- Grades: S, A or B keep the plan. **C is a warning**: the next half-year puts Output first. **D is an emergency**: everything goes to performance and no new risk. The handbook says two weak reviews end the run, so never let a weak grade be followed by another.
+- Grades: S, A or B keep the plan. **C is a warning**: push Output harder in the next deadline quarter. **D is an emergency**: everything goes to performance and no new risk. The handbook says two weak reviews end the run, so never let a weak grade be followed by another.
 - `nextRev` in the note is the month you expect the next review.
 
 ## Output 5: hidden risk
@@ -64,18 +60,18 @@ Response:
 | Health reaching zero | Health 4 or lower, or falling | REC: Health recovery first; refuse Health-costing options; Lay low if Health is 3 or lower |
 | Dignity critically low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; options that keep self-respect; Repair a key relationship |
 | Hidden-risk incident | R 2+, signal high or crit, first incident | Risk responses above |
-| Repeated weak reviews | One C or D | Output-first half-year; Report results to your manager before the next review |
-| Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options; Repair or mentorship |
+| Repeated weak reviews | One C or D, or still at the same level after two windows | Output push with 1-point actions in the deadline quarter, key projects every quarter, Skill learning with recovery, no new risk |
+| Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options; Repair a key relationship |
 | Wealth below zero for long | Wealth 1 or lower, or any money worry in remarks | Refuse options that cost money; protect the level, salary is the steady income |
-| Skill behind expectations | Skill lagging, feedback about capability | Skill learning (if Health allows), rotation or mentorship |
+| Skill behind expectations | Skill lagging, feedback about capability | Skill learning with Health recovery; rotation if Skill is far behind |
 
 ## After a promotion
 
 Expectations rise with the level and some visible stats may fall at the same time. Record the new values as the baseline, do not treat the drop as a mistake, and **rebuild Output and Network straight away**: the next quarter end follows the post-promotion plan in `quarterly-plan`.
 
-## Opening phase (months 1 to 12)
+## Opening phase (months 1 to 6)
 
-Health and Dignity start mid-scale and recovery only arrives at quarter ends. In the opening year protect wellbeing in story choices, and take no 2-point action that costs Health or Dignity.
+Health and Dignity start mid-scale and recovery only arrives at quarter ends. In the first two quarters protect wellbeing in story choices, and take no 2-point action that costs Health or Dignity. The first review of a new hire is often weak; what matters is moving up a level by the first or second window.
 
 ## Output format
 

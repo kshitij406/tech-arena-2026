@@ -32,7 +32,7 @@ sys.path.insert(0, str(REPO / "tools" / "gamelog"))
 
 # Policy -> number of games wanted. All use the same frozen story-choice table.
 PLAN = {p: 100 for p in ("safe", "mentor", "skill", "push", "report", "defuse", "laylow", "adaptive",
-                        "skillv1", "skill_laylow", "alt", "alt2")}
+                        "skillv1", "skill_laylow", "alt", "alt2", "skillv2", "skillv3", "skillv4", "skillv5")}
 PLAN["greedy"] = 45
 GAME_TIMEOUT_S = 1800
 CHECKPOINT_EVERY_S = 1800

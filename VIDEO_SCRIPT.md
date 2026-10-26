@@ -30,6 +30,8 @@ K: Second, players who stayed at the entry level got weak review grades, and rep
 
 R: Third, Health collapsed early in many runs, because story events cost Health before the first quarterly recovery is even available. So the opening year bans 2-point actions that cost Health or Dignity, and story choices protect Health first.
 
+R: Then we tested our own rules. We wrote the quarterly part of our Skills as a bot policy and ran it next to the simple ones. It came out in the middle, and the logs showed why. We had swapped the key project for a reporting action before every review, and banned Skill learning for the whole first year. The policies that kept key projects and paired Skill learning with Health recovery got promoted earlier and were dismissed less. So we changed both rules, kept a small Output push with one-point actions before reviews, and the revised rules went to the top of the table.
+
 K: UPDATE after the paid runs: one finding from the agent's own logs, for example a token or behaviour problem: "In our first paid run we saw ___ in the logs, so we changed ___, and the next runs showed ___."
 
 ## 3. Why we did or did not use scripts and reference files (about 50 s)
@@ -62,4 +64,4 @@ K: Thanks for watching. The design documents describe each Skill in detail.
 
 ---
 
-Word count of spoken text: about 950 before the UPDATE line is filled in. Read at a normal pace this is about 6.5 minutes.
+Word count of spoken text: about 1,050 before the UPDATE line is filled in. Read at a normal pace this is about 7 minutes; trim section 5 if the paid-run story makes it longer.
