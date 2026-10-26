@@ -1,0 +1,48 @@
+# DEV_LOG_scripts: scripts-v5 (quarterly plan computed by a script)
+
+Branch `scripts-v5`, worktree `~/TechArena-wt/scripts-v5`, from v4.1 (`e0e89bf`). Parallel session, 26 Oct 2026 evening. No paid calls; queue, `career_emu` instance, `results/` and main untouched.
+
+## 1. Feasibility (jiuwenswarm 0.2.4b3 source, competition install)
+
+Paths relative to `vendor/techarena-career-sim/.venv/lib/python3.14/site-packages/` unless they start with `career_sim_runner/`.
+
+| Question | Finding | Source |
+| --- | --- | --- |
+| Does the single agent have a shell tool? | **Yes: `bash`.** The adapter adds `SysOperationRail` for every profile unless an instance override sets `enable_filesystem_rail: false` (the runner sets none). The rail registers `read_file`, `write_file`, `edit_file`, `glob`, `list_dir`, `grep` and **`bash`** (`code` only with `with_code_tool=True`, which the adapter does not pass). The ACP block list that removes `bash` applies only to the ACP channel. | `jiuwenswarm/server/runtime/agent_adapter/interface_deep.py:1936-1938, 3884-3893, 4727-4730, 429-437`; `openjiuwen/harness/rails/sys_operation_rail.py:35-93` |
+| Permission prompts? | `permissions.enabled: false` in the default config, so the `bash: ask` rule is not applied. | `jiuwenswarm/resources/config.yaml:809-817` |
+| Invocation | `bash` with `command` (string), optional `workdir`, `timeout` (default 300 s), `run_in_background`, `max_output_chars`, `shell_type`. Runs through the local `SysOperation` shell (no sandbox section in the default config, so `create_local_sysop_card()`). | `openjiuwen/harness/tools/shell/bash/_tool.py:100-145, 163-255`; `interface_deep.py:3693-3711` |
+| Working directory | `workdir` if given, else the runtime cwd seeded per request: the request cwd, else `project_dir`, else the agent workspace (`<instance>/agent/workspace`). Not guaranteed, so the Skill uses an absolute path. | `_tool.py:174-178`; `interface_deep.py:6145-6164, 5326-5329`; `jiuwenswarm/common/utils.py:1430-1440` |
+| Return value | stdout and stderr merged; on a non-zero exit, `Exit code N` plus output as an error; output over 20,000 chars is persisted to a file with a preview. A one-line print comes back as is. | `openjiuwen/harness/tools/shell/bash/_output.py:158-191`; `_tool.py:229-252` |
+| Python | The JiuwenSwarm process is started with `uv run jiuwenswarm-start` (`Makefile:29-30`), so `python3` resolves to the project venv first: Python 3.14.8 here. The script needs only 3.8+ and `sys`. | `vendor/techarena-career-sim/Makefile:29-30` |
+| Installed Skill path | The runner copies `solution/skills/<name>` to `<instance>/agent/workspace/skills/<name>` (`~/.jiuwenswarm-instances/career_emu/agent/workspace/skills/quarterly-plan/script/plan_quarter.py` locally). `skill_tool` returns `skill_directory` (absolute) in every result, so the Skill writes `python3 <skill_directory>/script/plan_quarter.py`. | `career_sim_runner/install.py:131-136`; `career_sim_runner/paths.py:113-115`; `openjiuwen/harness/tools/skills/skill_tool.py:371-385`; `openjiuwen/core/single_agent/ability_manager.py:145-163` |
+| Rules on scripts | Allowed: a Skill may contain `script/` (`docs/brief/submission.rst:34-45`). Must not damage the environment, read secrets or env files, access paths outside the submission and run outputs, download or make network requests, or modify engine data (`docs/brief/competition-rules.rst:501-523`). "If a design has no need to execute code, do not include scripts." Decision report question 3 asks why scripts were used (`competition-rules.rst:278`). | as cited |
+
+**Conclusion: feasible.** The script is stdlib (`sys` only), reads only its arguments, prints one line, no file, network, environment or subprocess access (enforced by a unit test on its AST).
+
+## 2. What was built
+
+- `solution/skills/quarterly-plan/script/plan_quarter.py`: key=value arguments → `MODE= nextRev= DEADLINE= TOPUP= ENERGY= MAIN= WHY=`. Logic = v4.1's quarterly rules plus the fixes: REC only on Health, Dignity or risk (never a grade, Wealth, Network or a performance warning); deadline quarter = next review 3 months or less away; top-up of whichever of Network and Output is below its observed limit (`lim`, tracked in notes); spare Energy to Health and Dignity when the growth stats are capped; after a D both quarters before the next review are top-up quarters; risk ledger, caution window and latest signal drive Defuse and Lay low; a health, dignity or risk warning triggers REC; last quarter end with no review left: Defuse and recovery. Recovery counts use the gain shown on the option (`hg`, `dg`; default 1). All bands labelled as our margins; no dev numbers.
+- `quarterly-plan` SKILL.md (1,080 words): Step 1 runs the planner once at the first Energy observation; buy the codes in order; override only on shown HiddenRisk or an opening-quarter 2-point Health or Dignity cost; written fallback rules if the call fails or prints `ERROR=`. The "Stuck" rule was folded into the steady default.
+- `state-assessment` and `event-choice`: REC lines match the script (no grade, Wealth, Network or general-warning triggers); deadline quarter defined as next review 3 months or less away; mode slot only REC, BAL or PUSH.
+- `career-run-loop`: the planner call in the phase table and turn protocol; `lim` in the quarterly reason field.
+- README and design docs describe the script (decision report question 3).
+- Checks: runner `validate_submission` passes except the missing `presentation.mp4` (worktree); pre-play mode (`require_presentation=False`) passes all four checks; dev-text scan clean.
+
+## 3. Unit tests
+
+`python3 tools/tests/test_plan_quarter.py`: 44 tests, all pass (calendar, REC/BAL/PUSH incl. never-REC-on-grade and the caution window, every Energy rule, limits, capped, after C and D, Network rule, final quarter, smaller budgets, main-action lines, CLI errors, and the safety AST check).
+
+## 4. Bot benchmark (`exp_s5`, 200 games each, frozen story table, seeds 1000+i, same run)
+
+The bot policy `script` calls `plan_quarter.py` at every quarter end with only what the agent would have: stats, grade and its month, risk total, signal, incidents and last incident month, performance warning, the last two quarter-end snapshots, last quarter's Energy codes, observed limits (`lim`, tracked by the bot from its own spends) and the recovery gains shown on the options. `skillv8d` is v4.1's quarterly rules as benchmarked for v4.1 (exp7). Command: `PATH=<venv>/bin:$PATH BOT_KB=~/TechArena/tools/bot/runs/kb_snapshot1.json <venv>/bin/python tools/bot/experiments.py --exp exp_s5 --workers 24 --no-checkpoint` (the frozen table is loaded by the bot; not read by us).
+
+| Policy | Games | Completed | Mean score (±SE) | Promoted by M12 | Promoted by M24 | Promotions/game | Dismissed | Trust crisis | Script errors |
+|---|---|---|---|---|---|---|---|---|---|
+| script (scripts-v5) | 200 | **62%** | **50.6 ±1.4** | 70% | 76% | 2.74 | 46 | **28** | 0 |
+| skillv8d (v4.1 rules) | 200 | 56% | 46.2 ±1.3 | 66% | 74% | 2.41 | 46 | 40 | 0 |
+
+Difference in mean score +4.4 (about 2.3 standard errors of the difference). Earlier batches showed ±5 points of completion between identical policies, so the completion gap is suggestive, the score and trust-crisis gaps more so. Branch use over 3,200 quarter ends: deadline top-up 1,113, rebuild after promotion 366, defuse 228, Skill build 223, steady 183, final quarter 123, Health/Dignity recovery 243, after-D 65, capped 21. Main actions: key project 1,859, lay low 545, repair 161. Table: `tools/bot/results/exp_s5_summary.md`.
+
+## 5. Token cost of the planner call (estimate)
+
+Each quarter end adds one model round trip (the `bash` call) plus about 170 tokens (call and one-line result) that stay in the history. With v4.1-C's 1,423,904 tokens/month and about 460 calls per run (about 150k tokens per call on average): about 150k + 170 × ~230 later calls ≈ 190k tokens per quarter end, about 3.0M per run, **+62k tokens per month (+4.4%)**. Token score 63.0 → about 60.6, i.e. about −0.24 on the version score (10% weight). Skill text changed by about +30 words in total (≈20k tokens per run). Not measured on the real platform; a paid run will show it.

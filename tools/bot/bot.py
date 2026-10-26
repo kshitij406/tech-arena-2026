@@ -397,7 +397,71 @@ def p_skillv3(s, m, ctx):
     return _v2(s, m, ctx, deadline_push=False)
 
 
+PLANNER = Path(__file__).resolve().parents[2] / "solution/skills/quarterly-plan/script/plan_quarter.py"
+CODES = {"NM": NET, "PR": REPORT, "HR": HEALTH, "MR": MENTAL, "SL": SKILL, "DF": DEFUSE}
+MAINS = {"KeyProject": KEY, "LayLow": LAYLOW, "Repair": REPAIR}
+SIGNAL_NAMES = ("none", "low", "high", "crit")
+
+
+def p_script(s, m, ctx):
+    """scripts-v5: the quarterly plan comes from the Skill's plan_quarter.py, fed only what the agent would
+    have (stats, notes of the last two quarter ends, grade and its month, risk ledger, observed limits)."""
+    import subprocess  # noqa: PLC0415
+    qs = ctx["quarters"]
+    prev = qs[-1] if qs else None
+    lvl = s.get("level")
+    if ctx.get("limL") != lvl:
+        ctx["lim"], ctx["limL"] = {}, lvl
+    elif prev and prev["status"].get("level") == lvl:
+        bought = {k for a, k in ((NET, "network"), (REPORT, "output"), (SKILL, "skill")) if a in prev["energy"]}
+        if prev["main"] == KEY:
+            bought |= {"skill", "network", "output"}
+        for k in bought:
+            if s[k] <= prev["status"][k]:
+                ctx["lim"][k] = max(ctx["lim"].get(k, 0), prev["status"][k], s[k])
+    for k in list(ctx["lim"]):
+        if s[k] > ctx["lim"][k]:
+            del ctx["lim"][k]
+
+    def note(q):
+        st = q["status"]
+        return (f"H{st['health']},D{st['dignity']},S{st['skill']},N{st['network']},O{st['output']},"
+                f"L{str(st.get('level', 1)).lstrip('L')}")
+
+    inv = {v: k for k, v in CODES.items()}
+    args = [f"M={m}", f"L={lvl}", f"H={s['health']}", f"D={s['dignity']}", f"S={s['skill']}",
+            f"N={s['network']}", f"O={s['output']}", f"R={ctx['risk']}",
+            f"sig={SIGNAL_NAMES[min(ctx['signal'], 3)]}", f"B={len(ctx['incident_months'])}",
+            f"promos={len(ctx['promotions'])}"]
+    if ctx["reviews"]:
+        args += [f"G={ctx['reviews'][-1]['grade']}", f"GM={ctx['reviews'][-1]['month']}"]
+    if ctx["incident_months"]:
+        args.append(f"inc={ctx['incident_months'][-1]}")
+    if ctx["perf_warning"]:
+        args.append("warn=perf")
+    if prev:
+        args += [f"q1={note(prev)}", f"lastE={','.join(inv[a] for a in prev['energy'] if a in inv)}"]
+    if len(qs) > 1:
+        args.append(f"q2={note(qs[-2])}")
+    for name, key, stat in ((HEALTH, "hg", "Health"), (MENTAL, "dg", "Dignity")):
+        c = find_choice(ctx.get("energy_choices") or [], name)
+        gain = ((c or {}).get("status_updates") or {}).get(stat)
+        if gain:
+            args.append(f"{key}={int(gain)}")
+    if ctx["lim"]:
+        short = {"skill": "S", "network": "N", "output": "O"}
+        args += [f"lim={','.join(short[k] + str(v) for k, v in ctx['lim'].items())}", f"limL={lvl}"]
+    out = subprocess.run([sys.executable, str(PLANNER), *args], capture_output=True, text=True, timeout=10).stdout
+    ctx.setdefault("script_lines", []).append({"month": m, "args": args, "out": out.strip()})
+    fields = dict(p.split("=", 1) for p in out.split(" WHY=")[0].split() if "=" in p)
+    if "ENERGY" not in fields:  # script error: fall back to the v4.1 rules
+        return p_skillv8d(s, m, ctx)
+    energy = [CODES[c] for c in fields["ENERGY"].split(",") if c in CODES]
+    return energy, MAINS.get(fields.get("MAIN"), KEY)
+
+
 POLICIES = {
+    "script": p_script,
     "skillv8": p_skillv8,
     "skillv8a": p_skillv8a,
     "skillv8a2": p_skillv8a2,
@@ -531,10 +595,10 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
     sid = await g.new_game()
     pol = POLICIES[policy]
     rec = {"policy": policy, "events": events, "session_id": sid, "quarters": [], "grades": [], "promotions": [],
-           "event_texts": [], "risk_from_actions": 0, "story_decisions": 0, "errors": 0}
+           "event_texts": [], "risk_from_actions": 0, "story_decisions": 0, "errors": 0, "reviews": []}
     ctx = {"risk": 0, "grades": rec["grades"], "just_promoted": False, "plan": None, "signal": 0,
            "incident_months": [], "quarters": rec["quarters"], "perf_warning": False,
-           "promotions": rec["promotions"]}
+           "promotions": rec["promotions"], "reviews": rec["reviews"]}
     last_obs = None
     month_choices: list[str] = []
     cur_month, prev_level = 1, 0
@@ -587,6 +651,7 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
         choices = o["choices"]
         if ph == "energy":
             if ctx["plan"] is None:
+                ctx["energy_choices"] = choices
                 energy, main = pol(status, month, ctx)
                 ctx["plan"] = {"energy": list(energy), "main": main}
                 rec["quarters"].append({"month": month, "status": dict(status), "energy": list(energy), "main": main})
@@ -643,6 +708,7 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
     rec["final_status"] = cs.get("status")
     rec["flags"] = cs.get("simulation_flags")
     rec["months"] = (cs.get("time") or {}).get("current_month")
+    rec["script_lines"] = ctx.get("script_lines", [])
     rec["end_payload_keys"] = sorted(k for k in end if k not in ("current_state",))
     return rec
 

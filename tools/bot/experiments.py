@@ -28,7 +28,7 @@ EXP = HERE / "runs" / "exp1"
 RESULTS = EXP / "results.jsonl"
 PIDFILE = EXP / "supervisor.pid"
 EVENTS = "learned"
-KB = HERE / "runs" / "kb_snapshot1.json"
+KB = Path(os.environ.get("BOT_KB") or HERE / "runs" / "kb_snapshot1.json")
 sys.path.insert(0, str(REPO / "tools" / "gamelog"))
 
 # Policy -> number of games wanted. All use the same frozen story-choice table.
@@ -190,6 +190,8 @@ async def main() -> None:
         PLAN = {"skillv8": 200, "skillv8b2": 200}
     if a.exp == "exp7":  # candidate d (deadline top-up) and e (active Dignity protection), each vs v8
         PLAN = {"skillv8": 200, "skillv8d": 200, "skillv8e": 200}
+    if a.exp == "exp_s5":  # scripts-v5: quarterly plan from plan_quarter.py vs the v4.1 rules (v8d)
+        PLAN = {"skillv8d": 200, "script": 200}
 
     PIDFILE.write_text(str(os.getpid()))
     print(f"killed {kill_orphans()} orphaned processes", flush=True)

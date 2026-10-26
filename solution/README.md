@@ -13,9 +13,9 @@ One agent plays the full 48 months through the five official MCP tools, guided b
 | `career-run-loop` | Entry point: turn protocol (observe before every decision, one game call per turn), phase routing, note schema, measuring, errors, end detection. |
 | `state-assessment` | Mode, weakest growth stat, wellbeing trend, review calendar (build and deadline quarters), hidden-risk total and signal, near-limit responses for every failure direction. |
 | `event-choice` | Picks a story option from text cues, rejecting risk cues, by mode and tie-breakers; measures effects when unsure. |
-| `quarterly-plan` | Spends the 3 Energy points one per call and picks the main action from an ordered rule list; plans across the 48 months. Includes `reference/public_rules.md` (published tables). |
+| `quarterly-plan` | Runs the planner script once per quarter end, then spends the 3 Energy points one per call and takes the planned main action; written fallback rules if the script fails. Includes `script/plan_quarter.py` and `reference/public_rules.md` (published tables). |
 
-No scripts: the state is a handful of numbers the model can compare, and scripts would add tool calls and risk without a gain.
+One script: `quarterly-plan/script/plan_quarter.py` turns the quarter-end state (stats, grade and its month, risk ledger, observed limits, the last two quarter notes) into one plan line. The quarterly rules are many small conditions, and in our runs the model misapplied them (missed deadline top-ups, a grade written as the mode). The script is standard-library Python, reads only its command-line arguments, prints one line, and touches no files, network, environment or other processes. If it fails, the Skill's written fallback rules apply.
 
 ## Documents
 

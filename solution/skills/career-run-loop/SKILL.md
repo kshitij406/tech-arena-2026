@@ -23,7 +23,7 @@ You play a new hire for 48 simulated months. The ending is scored on career leve
 
 ## Turn protocol
 
-Every decision follows these steps. Steps 1 and 5 are the only game tool calls, each in its own turn:
+Every decision follows these steps. Steps 1 and 5 are the only game tool calls, each in its own turn (the planner `bash` call at a quarter end is the one other tool call):
 
 1. Call `observe(session_id)`.
 2. Read the `events` text. If it shows anything new (grade, promotion, warning, risk remark, incident), update your state with `state-assessment`.
@@ -42,7 +42,7 @@ Rules:
 | What `observe` shows | Phase | Use |
 | --- | --- | --- |
 | `simulation_flags.alive` is false or `failed` is true | Game over | "Ending" |
-| Event shows `remaining_energy` / `energy_budget`; choices list `energy_cost` | Quarterly Energy phase | `quarterly-plan` |
+| Event shows `remaining_energy` / `energy_budget`; choices list `energy_cost` | Quarterly Energy phase | `quarterly-plan`: at the first Energy observation, run its planner script once with `bash` |
 | Choices list `status_updates`, `max_selections` is 1, no `remaining_energy` | Quarterly main action | `quarterly-plan` |
 | Any other event with choices (including a follow-up step of an earlier event) | Story event | `event-choice` |
 | A single choice that only continues | Acknowledgement | Take it |
@@ -57,8 +57,8 @@ Every note, story or quarterly, uses this one form, at most 40 words:
 
 `M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> | <reason, 3 to 8 words>`
 
-- MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
-- At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
+- MODE is REC, BAL or PUSH (from `state-assessment`, or the planner at a quarter end), never a grade; for REC add the reason, for example `REC(H4)`.
+- At a quarter end, the reason field also carries the plan and `lim`, for example `E:PR,NM,HR main:KeyProj lim:N3`.
 - Risk total, risk signal and incidents are defined in `state-assessment`.
 - Add ` | L: <option or action type> <effects>` only when you have just measured something new.
 

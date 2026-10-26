@@ -29,11 +29,10 @@ Every number and time window here is **our own safety margin** on the published 
 REC (recover) if **any** line is true:
 1. Health or Dignity is 4 or lower.
 2. Health or Dignity has fallen at two quarter ends in a row.
-3. Wealth is 0 or lower.
-4. Network is 2 or lower.
-5. There is current risk evidence (Step 1.5).
-6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
-7. The last grade was C or D and the next quarter end is the deadline quarter.
+3. There is current risk evidence (Step 1.5).
+4. A warning about health, dignity or risk has arrived since the last quarter end.
+
+A grade, low Wealth, low Network or a performance warning never triggers REC; Step 5 and Step 7 handle them.
 
 PUSH if **all** are true:
 1. Health and Dignity are both 7 or higher and not falling.
@@ -42,7 +41,7 @@ PUSH if **all** are true:
 
 Otherwise BAL (balanced), the normal mode.
 
-Write which REC line fired in the reason, for example `REC(H4)` or `REC(risk)`.
+Write which REC line fired, for example `REC(H4)` or `REC(risk)`. The mode slot holds only REC, BAL or PUSH, never a grade. At a quarter end the planner script in `quarterly-plan` prints the mode.
 
 ## Step 3: weakest growth stat
 
@@ -59,7 +58,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 1. Quarter ends are months 3, 6, 9 … 48. A review and promotion window follow every 6 months.
 2. Before any grade has arrived, expect the first review 6 months after the start (the published six-monthly review calendar). After that, note the month each grade actually arrives in `events`; the next review is expected 6 months later. Write it as `nextRev`.
 3. The **build quarter** is the first quarter end after a review: grow and recover.
-4. The **deadline quarter** is the last quarter end before `nextRev`: push Output.
+4. A **deadline quarter** is a quarter end with `nextRev` 3 months or less away: top up Output and Network.
 5. Grades:
    - S, A or B: keep the plan.
    - C: a warning. Push Output harder in the next deadline quarter.
