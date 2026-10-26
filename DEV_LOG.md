@@ -487,3 +487,19 @@ Free tests (claude-haiku `skill-tester`, dev server, no key) are running for v4.
 | v4.6 (`d7206d3`) | 48, completed | 71.22 | L5 | 0 | 393 |
 
 Earlier haiku games scored 20.0 and 30.3 (v3) and 23.2 and 52.2 (v4.1). The back-to-back Energy purchases worked in both games, and the shortened v4.6 Skills lost no rule that the game needed. Haiku is a mechanics gate, not a predictor of the DeepSeek score.
+
+### Tonight's results so far, and v4.7 (2026-10-26, about 20:00 UTC)
+
+| Run | Months | Score | Promotions | Tokens/month | Cost | Turn ends | Mode-slot violations | Missed top-ups | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v4.2-A | 48 | 47.43 | M18, M24, M48 | 1,303,950 | 1.85 | 0 | 0 | 0 | REC(C) trap; stuck at L1 to M18 |
+| v4.3-A | 48 | 55.12 | M12, M24, M36 | 1,431,288 | 2.02 | 0 | 0 | 0 | terse cap had no effect (replies longer) |
+| v4.2-B | 48 | 66.62 | M6, M18, M24, M42 | 1,643,516 | 1.21 | 4 | 6 | 0 | the 4 stops follow observe of a story event, as in run 1 |
+| v4.4-A | **24** | **22.25** | M12 | 904,342 | 0.25 | 2 | 59 | 0 | **trust crisis** (second incident) |
+| v4.6-A | – | – | – | – | 0.00 | – | – | – | never started: invalid front matter |
+
+**v4.4-A failure.** Risk remarks escalated from M13 ("uneasy", then "angry … about to go off"); the agent recorded the first as `low`, although a remark more worrying than the previous one is at least `high`. v4.4 had removed v4.2's "warning since the last quarter end" REC line together with the C-grade trigger, so nothing caught the misreading: no Defuse at M18 or M21 and PUSH at M21. The agent also reset B to 0 after the M14 incident. Incidents at M14 and M24 ended the run. The note schema broke too ("C-grade" in the mode slot in 59 notes).
+
+**v4.6-A never started.** quarterly-plan's description had an unquoted colon, so the front matter was invalid YAML and `make play` refused the submission; the queue moved on to v4.1-C. My earlier validate stopped at the missing video in the worktree and never reached the front-matter check; from now on the runner's `validate_submission(..., require_presentation=False)` is run on every candidate (it passed for v4.7).
+
+**v4.7** (branch `v4.7`, `ee91fe1`) = v4.6 plus: valid front matter; the risk signal reads tone as well as words (uneasy, frowning or angry, or withdrawn support is at least `high`; if unsure, `high`); REC line 4: any risk remark above `low` since the last quarter end (restores the risk part of v4.2's safety net, not the grade or Network triggers); B never goes down and PUSH needs B 0. 2,773 words. Kshitij chose to stop v4.6 and fix it; v4.4-B is dropped (recorded as aborted, `dropped: true`), and the queue now runs v4.1-C, then v4.7-A tonight (cap USD 12), then v4.7-B on resume.

@@ -18,7 +18,7 @@ RESULTS="$REPO/results/run_queue.jsonl"
 LOGDIR="$REPO/results/logs"
 # Daily spend cap (UTC day, runner-reported cost). Run 1 (2026-10-26, USD 0.86) ran outside the queue.
 DAY_CAP_USD=10
-CAP_OVERRIDE="2026-10-26:12"   # one approved extra run on 26 Oct (v4.6-A)
+CAP_OVERRIDE="2026-10-26:12"   # one approved extra run on 26 Oct (v4.7-A; v4.6-A never started)
 OUTSIDE_SPEND="2026-10-26:0.86"
 # run_id version commit
 QUEUE=(
@@ -26,9 +26,9 @@ QUEUE=(
   "v4.3-A v4.3 e334fa0"
   "v4.2-B v4.2 04d24c1"
   "v4.4-A v4.4 71ba042"
-  "v4.6-A v4.6 d7206d3"
   "v4.1-C v4.1 e0e89bf"
-  "v4.4-B v4.4 71ba042"
+  "v4.7-A v4.7 ee91fe1"
+  "v4.7-B v4.7 ee91fe1"
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
