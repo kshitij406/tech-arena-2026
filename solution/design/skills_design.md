@@ -14,7 +14,7 @@ The game asks for three kinds of decision, which differ in information and in th
 
 Behind all three sits one shared judgement: how healthy, how exposed and how close to a review the career is right now. We split the Skills along those lines. One Skill runs the loop, one makes the shared judgement, and one handles each decision type (Energy and main action share a Skill because they are planned together).
 
-Each Skill is under about 1,100 words. A loaded Skill body stays in the conversation and is resent on every later model call, so length has a direct token cost across about 460 calls. The split also lets each Skill be judged on its own: it says what it decides and when to use it, and gives ordered, executable rules.
+Each Skill is 600 to 800 words (about 2,700 in total). A loaded Skill body stays in the conversation and is resent on every later model call, so length has a direct token cost across about 400 calls. Following the published Skill-authoring guidance, each rule lives in exactly one Skill and the others point to it, the text keeps decision rules and drops explanation the model does not need, and descriptions say only what the Skill does and when to use it. We kept everything in the bodies rather than in on-demand reference files: on this platform each file read is an extra model call that resends the whole history, which costs more than the text it would move unless the file is almost never read. The split also lets each Skill be judged on its own: it says what it decides and when to use it, and gives ordered, executable rules.
 
 ## 2. The Skills
 
@@ -28,16 +28,16 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 - Phase detection from the observation's structure (game over, Energy phase, main action phase, story event, acknowledgement) and routing to the right Skill.
 - Reading the `events` text each turn (salary, remarks, grades, promotions, warnings, incidents) and passing it to `state-assessment`.
 - One note schema for every action, story or quarterly: `M<month> L<level> <MODE> H D S N O W | R<risk> <signal> B<incidents> | G<grade> nextRev M<month> | <reason>`, under 40 words. MODE takes only REC, BAL or PUSH, never a grade. REC carries its reason (`REC(H4)`); at a quarter end the reason field also carries the plan (`E:PR,NM,HR main:KeyProj`).
-- When to measure (`check_latest_logs` with a small count) and when not to (never the full log resource).
+- When to measure (`check_latest_logs` with a small count, after a close call or an unexplained stat move) and when not to (never the full log resource).
 - Error recovery: observe, retry once, then the safest valid option; never `new_game`.
 - End detection from the game's own flags; never stop before it.
-- Token discipline: one line of reasoning per decision.
+- One short line of reasoning per decision.
 
 **Uses.** The observation structure, tool results, the other Skills' outputs.
 
 ### `state-assessment`
 
-**Purpose.** Turn the current state and recent history into the outputs every decision uses. It is written as seven numbered steps so a smaller model cannot skip one. The risk position comes first because the mode depends on it.
+**Purpose.** Turn the current state and recent history into the outputs every decision uses. It is written as six numbered steps so a smaller model cannot skip one. The risk position comes first because the mode depends on it.
 
 | Output | How it is decided |
 | --- | --- |
@@ -47,9 +47,9 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 | Review calendar | Quarter ends every 3 months, reviews every 6, with the first review expected six months after the start (the published calendar) and each later `nextRev` counted from the month the grade actually arrived. Each half-year has a **build quarter** and a **deadline quarter** (a quarter end with `nextRev` 3 months or less away: push Output; the growth default never applies there). C is a warning. After a D, our policy is to treat the next review as survival-critical: push Output and visibility and take no optional risk. |
 | Hidden-risk position | **Risk total R** from the HiddenRisk values the game shows on quarterly options taken, plus 1 per story option taken with a risk cue. **Risk signal** (none, low, high, crit) from the **most recent** risk remark only; older remarks never count. **Incident count B** and a **caution window** that lasts until two quarter ends have passed after an incident. **Current risk evidence** = signal high or crit, or an incident inside the window; R alone triggers Defuse, never Lay low. |
 
-It also holds the near-limit response for each published failure direction (health, dignity, hidden risk, weak reviews, network, wealth, skill), the post-promotion rule (re-baseline, then rebuild Output and Network straight away) and the opening rule (no 2-point Health or Dignity costs in the first two quarters).
+Most published failure directions are answered where the decision is made (Health and Dignity through REC, risk through Step 6, weak reviews through the performance push, Network through the Energy and main-action rules); this Skill adds the remaining responses for wealth and skill, the post-promotion rule (re-baseline, then rebuild Output and Network straight away) and the opening rule (no 2-point Health or Dignity costs in the first two quarters).
 
-Every numeric band and time window in it is stated as our own safety margin on the published scales. Rules that come from the in-game handbook (repeated weak reviews and a second serious blow-up end the run) are attributed to it, and the agent confirms them when it reads `show_employee_handbook`.
+Every numeric band and time window in it is stated as our own safety margin on the published scales. Rules that come from the in-game handbook (repeated weak reviews and a second serious blow-up end the run) are attributed to it.
 
 **Uses.** Visible stats and month from `observe`; the `events` text; the agent's own recent notes.
 
@@ -57,11 +57,9 @@ Every numeric band and time window in it is stated as our own safety margin on t
 
 **Purpose.** Choose a story option from text alone, in a way that still works when wording and order change.
 
-**Procedure.** Ten numbered steps: mode check (REC conditions listed); read every option; **Health filter** (with Health 5 or lower, strike every option that may cost Health); **risk filter** (strike every risk-cue option); money filter; **growth filter** until the first promotion (strike options that may cost Network or Output while another option remains); mode rule; tie-breakers; act; measure if it matters. Effects per stat come from a cue table of general option types in our own words (principled, cooperative, developing ability, effortful or ambitious, open delivery, passive, hostile, risk cue, costs money); a risk cue is a shortcut, cover-up, bending rules, blame-shifting, handling known wrongdoing privately or informally instead of through the proper channel, or betting a known problem will not surface. The filters run before any preference, so no mode rule can bring back a Health-costing or risky option. Ties: weaker wellbeing stat, then risk, then weakest growth stat, then relationships.
+**Procedure.** Eight numbered steps: take the mode; estimate every option; **Health filter** (with Health 5 or lower, strike every option that may cost Health); **risk filter** (strike every risk-cue option); money filter; **growth filter** until the first promotion (strike options that may cost Network or Output while another option remains); mode rule and tie-breakers; act. Effects per stat come from a cue table of general option types in our own words (principled, cooperative, developing ability, effortful or ambitious, open delivery, passive, hostile, risk cue, costs money); a risk cue is a shortcut, cover-up, bending rules, blame-shifting, handling known wrongdoing privately or informally instead of through the proper channel, or betting a known problem will not surface. The filters run before any preference, so no mode rule can bring back a Health-costing or risky option. Ties: weaker wellbeing stat, then risk, then weakest growth stat, then relationships.
 
 **Special cases.** Before the first quarter end (no recovery yet, so protect Health); inside the caution window or with a high signal (no risk cues at all; if every option has one, the one that surfaces the problem openly); low Network (cooperative); after a D (prefer Output and visible work); last year (safest); follow-up steps (start again at step 1, prefer the repairing option).
-
-**Measuring.** After a close call or an unexplained stat move, read the last few log entries, which give the exact effect, and keep one lesson in the next note.
 
 **Uses.** Event and option text; the five outputs; lessons in the notes.
 
@@ -73,7 +71,7 @@ Every numeric band and time window in it is stated as our own safety margin on t
 
 **Hard rules.** No 2-point Health or Dignity costs in the first two quarter ends. High-intensity work only in PUSH, after leaving the entry level, with zero risk and no incident, never twice running, and not when its shown effects add HiddenRisk. Network maintenance at least every other quarter. Reserve only if every action would hurt.
 
-**48-month plan.** First year: protect wellbeing in the opening quarters, take a key project every quarter, pair Skill learning with recovery only when the growth default applies, aim to be promoted early, and answer every weak grade at once (after a D, the next review is treated as survival-critical). Middle two years: build quarters grow Skill, deadline quarters push Output, key projects throughout, rebuild after each promotion. Last year: stop adding risk; defuse, recover and repair so the ending dimensions finish strong.
+**Adjusting.** If a promotion window passes with no promotion, the next two quarters go to the weakest growth stat. In the last year, once the last review that can change the level is near, no new risk: defuse, recover and repair so the ending dimensions finish strong.
 
 **Reference.** `reference/public_rules.md` restates the published tables with a source line, for use only when the handbook has not been read in the run.
 
