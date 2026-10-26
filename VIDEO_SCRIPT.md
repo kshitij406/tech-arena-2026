@@ -48,6 +48,8 @@ K: Numbers come from the run. If the evaluation changes how much an action gives
 
 R: The safety bands are our own margins, and the agent also reacts to trends and warnings, so it doesn't depend on where the real thresholds are. It even reads the review timing from when reviews actually arrive. And because the note carries the full state, the agent can rebuild after a context reset.
 
+R: We also stress-tested the quarterly rules with a much worse way of picking story options. Most rules collapsed. The ones that held up took the cheap risk-reducing main action as soon as risk showed moderate signs, so that rule went into the Skills: it costs nothing when story choices are good and saves runs when they are not.
+
 K: The weak point is that the cue table for story options is a prior. If options behave against their wording, the agent has to learn that by measuring, and that costs some score first.
 
 ## 5. What we learned about agents and Skills (about 70 s)
