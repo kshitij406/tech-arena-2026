@@ -18,7 +18,10 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze_run import node_of, result_json  # noqa: E402
+from analyze_run import node_of, phase_of, result_json  # noqa: E402
+
+CODES = {"Network maintenance": "NM", "Prepare report materials": "PR", "Health recovery": "HR",
+         "Mental recovery": "MR", "Skill learning": "SL", "Defuse legacy risk": "DF"}
 
 PRICE_IN, PRICE_OUT = 0.05e-6, 0.45e-6
 USAGE_RE = re.compile(r"'input_tokens': (\d+), 'output_tokens': (\d+)")
@@ -50,8 +53,9 @@ def usage(log: Path) -> tuple[list[int], list[int]]:
 
 def behaviour(folder: Path) -> dict:
     s = {"month": 0, "new_game": 0, "actions": 0, "errors": 0, "err_run": 0, "max_err_run": 0,
-         "obs_run": 0, "max_obs_run": 0, "turn_ends_before_12": 0}
-    prev = None
+         "obs_run": 0, "max_obs_run": 0, "turn_ends_before_12": 0,
+         "quarters": {}}  # month -> planner calls, printed ENERGY codes, Energy bought, main action taken
+    prev, last_obs, pending = None, None, {}
     for path in folder.glob("events-*.jsonl"):
         for line in path.read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
@@ -68,10 +72,33 @@ def behaviour(folder: Path) -> dict:
                     s["new_game"] += 1
                 if name.endswith("take_action"):
                     s["actions"] += 1
+                    if last_obs is not None and phase_of(last_obs) in ("energy", "main"):
+                        q = s["quarters"].setdefault(last_obs["current_state"]["time"]["current_month"],
+                                                     {"planner": 0, "printed": None, "bought": [], "main": False})
+                        args = str((node.get("tool_call") or {}).get("arguments", ""))
+                        m = re.search(r'"choice"\s*:\s*(\d+)', args)
+                        ch = {c.get("choice"): c for c in last_obs.get("choices", [])}.get(int(m[1]) if m else None, {})
+                        if phase_of(last_obs) == "energy":
+                            q["bought"].append(CODES.get(ch.get("action", ""), ch.get("action", "?")))
+                        else:
+                            q["main"] = True
+                elif "plan_quarter.py" in str((node.get("tool_call") or {}).get("arguments", "")):
+                    month = (((last_obs or {}).get("current_state") or {}).get("time") or {}).get("current_month", 0)
+                    s["quarters"].setdefault(month, {"planner": 0, "printed": None, "bought": [], "main": False})["planner"] += 1
+                    pending[str((node.get("tool_call") or {}).get("tool_call_id", ""))] = month
             elif kind == "tool_result":
                 name = str(node.get("tool_name", ""))
+                call_id = str(node.get("tool_call_id", ""))
+                if call_id in pending:  # planner output: keep the printed ENERGY codes (or the error)
+                    text = str(node.get("result", ""))
+                    q = s["quarters"][pending.pop(call_id)]
+                    e = re.search(r"ENERGY=([A-Z,]*)", text)
+                    q["printed"] = "ERROR" if "ERROR=" in text or not e else e.group(1)
+                    continue
                 data = result_json(node)
                 if name.endswith("observe"):
+                    if data:
+                        last_obs = data
                     s["obs_run"] += 1
                     s["max_obs_run"] = max(s["max_obs_run"], s["obs_run"])
                     if data:
@@ -86,8 +113,28 @@ def behaviour(folder: Path) -> dict:
     return s
 
 
-def check(folder: Path, log: Path, slope_strikes: list[int]) -> str | None:
+def planner_problem(b: dict, months: list[int]) -> str | None:
+    """Scripts runs: at each listed quarter end, one planner call and the Energy bought as printed."""
+    for m in months:
+        q = b["quarters"].get(m)
+        if b["month"] <= m and not (q and q["main"]):
+            continue  # that quarter end is not finished yet
+        if not q or q["planner"] != 1:
+            return f"M{m} quarter end: {q['planner'] if q else 0} planner calls (expected 1)"
+        if q["printed"] in (None, "ERROR"):
+            return f"M{m} quarter end: planner printed no ENERGY line ({q['printed']})"
+        printed = [c for c in q["printed"].split(",") if c]
+        if q["bought"] != printed:
+            return f"M{m} quarter end: bought {','.join(q['bought']) or 'nothing'}, planner printed {q['printed']}"
+    return None
+
+
+def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: list[int] | None = None) -> str | None:
     b = behaviour(folder)
+    if planner_months:
+        problem = planner_problem(b, planner_months)
+        if problem:
+            return problem
     ins, outs = usage(log)
     n, month = len(ins), max(b["month"], 1)
     if b["new_game"] > 1:
@@ -138,6 +185,7 @@ def main() -> None:
     ap.add_argument("--pid", type=int, required=True)
     ap.add_argument("--reason-file", type=Path, required=True)
     ap.add_argument("--stall-minutes", type=float, default=10)
+    ap.add_argument("--planner-check", default="", help="quarter-end months to check for scripts runs, e.g. 3,6,12")
     a = ap.parse_args()
     strikes, last_calls, last_change = [0], -1, time.time()
     while alive(a.pid):
@@ -148,7 +196,7 @@ def main() -> None:
         calls = len(usage(a.jiuwen_log)[0])
         if calls != last_calls:
             last_calls, last_change = calls, time.time()
-        reason = check(folder, a.jiuwen_log, strikes)
+        reason = check(folder, a.jiuwen_log, strikes, [int(x) for x in a.planner_check.split(",") if x])
         if reason is None and time.time() - last_change > a.stall_minutes * 60:
             reason = f"no model call for {a.stall_minutes:.0f} minutes"
         if reason:

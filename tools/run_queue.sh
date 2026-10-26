@@ -26,7 +26,7 @@ SESSION_CAP_USD=19
 TOTAL_CAP_USD=22
 NO_START_AFTER="2026-10-27T15:30:00Z"
 OUTSIDE_SPEND="2026-10-26:0.86"
-# run_id version commit
+# run_id version commit [planner: also check the planner call and the Energy bought at M3, M6, M12]
 QUEUE=(
   "v4.2-A v4.2 04d24c1"
   "v4.3-A v4.3 e334fa0"
@@ -40,7 +40,8 @@ QUEUE=(
   "v4.2-C v4.2 04d24c1"
   "v4.1-E v4.1 e0e89bf"
   "v4.2-D v4.2 04d24c1"
-  "v4.2-E v4.2 04d24c1"   # replaces v4.2-C (false projection abort at M6)
+  "v4.2-E v4.2 04d24c1"   # replaces v4.2-C (false projection abort at M6); dropped after the v4.1 freeze
+  "scripts-v5-A scripts-v5 3fa811a planner"   # platform test: does DeepSeek call the planner and follow it
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
@@ -117,7 +118,7 @@ EOF
 trap 'ln -sfn ../../solution "$VENDOR/solution"; stop_jiuwen' EXIT
 
 for entry in "${QUEUE[@]}"; do
-  read -r id ver commit <<<"$entry"
+  read -r id ver commit extra <<<"$entry"
   if finished "$id"; then
     log "$id: already done or aborted in results, skipping"
     continue
@@ -160,7 +161,7 @@ for entry in "${QUEUE[@]}"; do
   "$REPO/tools/play_agent.sh" >"$plog" 2>&1 &
   play_pid=$!
   python3 "$REPO/tools/run_watchdog.py" --outputs "$OUTPUTS" --since "$since" --jiuwen-log "$jlog" \
-    --pid "$play_pid" --reason-file "$reason_file" >>"$LOGDIR/$id-watchdog.log" 2>&1
+    --pid "$play_pid" --reason-file "$reason_file" ${extra:+--planner-check 3,6,12} >>"$LOGDIR/$id-watchdog.log" 2>&1
   wait "$play_pid"
   stop_jiuwen
 
