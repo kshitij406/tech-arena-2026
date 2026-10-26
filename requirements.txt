@@ -1,4 +1,0 @@
-# Our own dependencies. Pinned to the versions JiuwenSwarm's uv.lock already installs,
-# so they share one venv without conflicts.
-mcp==1.29.0
-pyyaml==6.0.3

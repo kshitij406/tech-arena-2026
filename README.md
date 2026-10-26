@@ -22,10 +22,12 @@ Skills for the JiuwenSwarm agent (openJiuwen) in Huawei Tech Arena UK 2026. Team
 | --- | --- |
 | `solution/` | **Submission.** The only folder that is packaged and uploaded (Skills, `manifest.json`, `design/`, `presentation.mp4`). Must contain no development-dataset text: check with `python3 tools/devtext_scan.py solution`. |
 | `preliminary/` | Submission record: the preliminary package already sent. Not changed. |
-| `tools/`, `docs/`, `config/` and the root notes (`DEV_LOG.md`, `MECHANICS.md`, ...) | **Development only.** Bot experiments, logging, analysis, notes and drafts. Never copied into `solution/`. |
-| `gamelogs/`, `tools/bot/runs/`, `vendor/`, `dist/`, `.env` | Local only (gitignored): dev game text, raw run output, the official repo, built archives, secrets. |
+| `tools/`, `docs/` and the root notes (`DEV_LOG.md`, `MECHANICS.md`, ...) | **Development only.** Bot experiments, logging, analysis, notes and drafts. Never copied into `solution/`. |
+| `gamelogs/`, `tools/bot/runs/`, `vendor/`, `dist/` | Local only (gitignored): dev game text, raw run output, the official repo, built archives, secrets. |
 
 ## Competition setup (official repo)
+
+**The API key goes only in `vendor/techarena-career-sim/.env`.** There is no `.env` at the repo root; never put the key anywhere else or print it.
 
 ```bash
 git clone https://github.com/RAI-Internal/techarena-career-sim.git vendor/techarena-career-sim
@@ -47,7 +49,7 @@ Fair-play rule for all tools: interact with the simulation only through the CLI 
 ## JiuwenSwarm notes (kept from the 25 Oct handover)
 
 - MCP tools reach the model as **deferred tools**; the agent must find them with `tool_search` first (the `career-run-loop` Skill says so).
-- JiuwenSwarm loads `.env` with `override=True`, so `.env` values beat shell variables of the same name.
+- JiuwenSwarm loads its instance `.env` (written by `make setup` from `vendor/techarena-career-sim/.env`) with `override=True`, so its values beat shell variables of the same name.
 - Final checks before a submission run with JiuwenSwarm's default config as written by `make setup`, never a trimmed profile.
 - More: `docs/notes/jiuwenswarm.md` (written against an earlier JiuwenSwarm version; check against 0.2.4b3).
 
@@ -62,7 +64,6 @@ solution/       submission working copy (Skills, manifest, design docs)
 preliminary/    preliminary package as sent
 tools/          bot, game logging, run analyser, dev-text scan, play wrappers (dev only)
 docs/           brief (official docs copy) and notes (dev only)
-config/         JiuwenSwarm config overlays from the pre-release setup (unused)
 vendor/         official participation repo (gitignored)
 gamelogs/       per-game records with dev text (gitignored)
 ```

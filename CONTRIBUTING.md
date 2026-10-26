@@ -11,7 +11,7 @@
 - `main` is always submittable: setup works, skill installs, latest full test run passed.
 - Branches: `<name>/<topic>`, e.g. `kshitij/mock-events`, `rutvi/skill-floors`.
 - Open a PR into `main`; the other person reviews. Small PRs, one topic each.
-- Commit messages: imperative, say what and why. No secrets: `.env` is gitignored, update `.env.example` instead.
+- Commit messages: imperative, say what and why. No secrets: the API key goes only in `vendor/techarena-career-sim/.env` (gitignored).
 
 ## Changing a Skill
 
@@ -24,4 +24,4 @@
 
 - Full run with the official `make play` setup on the competition model.
 - Both reviewed the diff since the last submission.
-- See `docs/notes/day-one-checklist.md`.
+- See `RUN_PLAN.md` (dates, runs, budget).

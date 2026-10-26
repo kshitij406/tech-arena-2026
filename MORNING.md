@@ -4,7 +4,7 @@ No paid runs, **USD 0 spent** (key not yet received). All nine review items are 
 
 ## Dates
 
-Round 1 cutoff is **24:00 Tuesday 27 Oct (00:00 GMT 28 Oct)**, not tonight. Plan: paid runs today and Tuesday morning, Skill freeze 17:00 Tue, video Tue evening, upload by 22:00 Tue. Final deadline is settled: before 00:00 GMT 2 Nov (end of 1 Nov). Fixed in `RUN_PLAN.md` (new dates table), `DISCOVERY.md`, `docs/notes/day-one-checklist.md`.
+Round 1 cutoff is **24:00 Tuesday 27 Oct (00:00 GMT 28 Oct)**, not tonight. Plan: paid runs today and Tuesday morning, Skill freeze 17:00 Tue, video Tue evening, upload by 22:00 Tue. Final deadline is settled: before 00:00 GMT 2 Nov (end of 1 Nov). Fixed in `RUN_PLAN.md` (new dates table), `DISCOVERY.md`.
 
 ## What changed in the Skills (v2.1 → v3)
 
@@ -38,6 +38,6 @@ Round 1 cutoff is **24:00 Tuesday 27 Oct (00:00 GMT 28 Oct)**, not tonight. Plan
 
 1. **Paid run 1 approved** for when the key arrives (put it in `vendor/techarena-career-sim/.env` yourself).
 2. **Squash commit on `main`.** It leaves out the Checkpoint commit's MECHANICS_DRAFT, PROGRESS and CSV, but **keeps** its two small tables `tools/bot/results/exp1_summary.md` and `exp2_summary.md`, because DEV_LOG and MECHANICS cite them. Say if you want those out too. Pushed. `overnight-2026-10-26` stays on the remote until after 2 November.
-3. **Done after review:** pre-release setup deleted (`docs/design.md`, `skills/`, `mock_env/`, `eval/`, `scripts/`, handover note). Search guard added (`.ignore`, `.rgignore`, `CLAUDE.md`). Still unused but kept: `config/`, `requirements.txt`, root `.env.example`.
+3. **Done after review:** pre-release setup deleted (`docs/design.md`, `skills/`, `mock_env/`, `eval/`, `scripts/`, handover note). Search guard added (`.ignore`, `.rgignore`, `CLAUDE.md`). Also deleted: `config/`, `requirements.txt`, root `.env`/`.env.example`, `docs/notes/day-one-checklist.md`. The only `.env` is `vendor/techarena-career-sim/.env`.
 4. **Pre-publication only:** scrub the `tools/bot/bot.py` keyword lists (now including the new `PERF_WARN`) and `docs/brief/`.
 5. **Process note:** one unfiltered `grep` this morning walked `tools/bot/runs/`, which holds the engine's per-game state DBs. Nothing was printed or used; it's logged in DEV_LOG.
