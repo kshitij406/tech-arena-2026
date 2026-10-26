@@ -16,7 +16,7 @@ You play a new hire for 48 simulated months. The ending is scored on career leve
 
 ## Setup (once per game)
 
-1. The game tools may be listed as deferred tools (names ending in `new_game`, `observe`, `take_action`, `check_latest_logs`, `show_employee_handbook`). If so, load them with `tool_search` first.
+1. The game tools are in your tool list with names ending in `new_game`, `observe`, `take_action`, `check_latest_logs` and `show_employee_handbook`. Call them directly; search for them only if they are missing from your tool list.
 2. Load `state-assessment`, `event-choice` and `quarterly-plan` once each. Reload one only if it is no longer in your context.
 3. Call `show_employee_handbook` at most once per game. If you have not seen it, `quarterly-plan/reference/public_rules.md` restates the public rules.
 4. Call `new_game` exactly once and print `SESSION_ID=<id>`. If you already have a session id (for example after a continuation message), never call `new_game` again.

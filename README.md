@@ -46,12 +46,12 @@ uv run python -m career_sim_runner validate --submission solution
 
 Fair-play rule for all tools: interact with the simulation only through the CLI and the five MCP tools; never read the engine or data packages, `.data` files or the simulation database.
 
-## JiuwenSwarm notes (kept from the 25 Oct handover)
+## JiuwenSwarm notes (0.2.4b3)
 
-- MCP tools reach the model as **deferred tools**; the agent must find them with `tool_search` first (the `career-run-loop` Skill says so).
+- The game's MCP tools are directly visible as `mcp_career-emulator-engine_<tool>`; 0.2.4b3 has no deferred tools or `tool_search` (verified, `DISCOVERY.md` §3).
 - JiuwenSwarm loads its instance `.env` (written by `make setup` from `vendor/techarena-career-sim/.env`) with `override=True`, so its values beat shell variables of the same name.
 - Final checks before a submission run with JiuwenSwarm's default config as written by `make setup`, never a trimmed profile.
-- More: `docs/notes/jiuwenswarm.md` (written against an earlier JiuwenSwarm version; check against 0.2.4b3).
+- All JiuwenSwarm facts we rely on, with file and line in the 0.2.4b3 install: `DISCOVERY.md` §3. Never run or read any other JiuwenSwarm version.
 
 ## GitHub
 

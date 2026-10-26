@@ -83,7 +83,7 @@ After an abort: save the folder, run `analyze_run.py`, write the finding in `DEV
 
 ## 4. First runs
 
-1. **Run 1, smoke (target spend under USD 1).** Watch until the first quarter end (month 3). Abort if any condition above trips. Check: Skills loaded once (`skill_tool` calls), tools found via `tool_search`, one game call per turn, notes in schema, Energy phase handled one action per call. If clean, let it run to the end.
+1. **Run 1, smoke (target spend under USD 1).** Watch until the first quarter end (month 3). Abort if any condition above trips. Check: Skills loaded once (`skill_tool` calls), game tools called directly (no search calls), one game call per turn, input per call growing smoothly (a sudden drop means compression fired: the context window resolved low, see `DISCOVERY.md` §3), no Skill-evolution text appended to Skill descriptions, notes in schema, Energy phase handled one action per call. If clean, let it run to the end.
 2. **Run 2, full build (today).** Same build. Gives the first spread estimate.
 3. **Run 3, Tuesday morning.** Confirmation, or the first run after a blocking fix. Fix only blocking problems (stopping, malformed actions, token blowup). Skill freeze at 17:00 Tuesday; upload by 22:00 Tuesday, ahead of the 24:00 cutoff.
 

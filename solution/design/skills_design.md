@@ -23,7 +23,7 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 **Purpose.** Run one complete game reliably and cheaply.
 
 **Responsibilities.**
-- Setup: load deferred game tools, load the other three Skills once, read the handbook at most once, call `new_game` exactly once.
+- Setup: call the game tools directly (they are in the tool list), load the other three Skills once, read the handbook at most once, call `new_game` exactly once.
 - Turn protocol: **observe before every decision**, because `take_action` returns no state; **exactly one game tool call per turn**, because calls in the same turn may run concurrently and return a stale state; never two observes in a row.
 - Phase detection from the observation's structure (game over, Energy phase, main action phase, story event, acknowledgement) and routing to the right Skill.
 - Reading the `events` text each turn (salary, remarks, grades, promotions, warnings, incidents) and passing it to `state-assessment`.

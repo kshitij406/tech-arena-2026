@@ -92,37 +92,30 @@ From `career_sim_runner` (allowed: it is the harness, not the simulation):
 - Wall-clock timeout per run: `DEFAULT_TIMEOUT_S = 7200` (2 hours) locally. The official limit is unknown (Discord question).
 - Token usage is summed from JiuwenSwarm `chat.usage_summary` events into `score_report.json` → `token_usage` (`input_tokens`, `output_tokens`, `total_tokens`, `total_cost`). `make score` prints it with the ending score.
 - Run artefacts: `.career_sim_runner/career_emu/outputs/<team>/<timestamp>/{transcript-*.log, events-*.jsonl, score_report.json}`.
-- MCP tools reach the model as `mcp_career-emulator-engine_<tool>`.
+- MCP tools reach the model as `mcp_career-emulator-engine_<tool>`, directly visible (not deferred; see §3).
 - Server env in setup: one active long event chain at a time, 3 story events per month, note limit 1000.
 
 ## 3. JiuwenSwarm 0.2.4b3
 
-Verified in the installed package (`jiuwenswarm` 0.2.4b3, `openjiuwen` 0.1.16.post2).
+Re-verified on 26 Oct against the competition install only: `vendor/techarena-career-sim/.venv` with `jiuwenswarm` 0.2.4b3, `openjiuwen` 0.1.16.post2 and the runner `career_sim_runner`. The 0.2.5b1 workspace (`.jw/`) and root `.venv` were deleted first. The instance config `~/.jiuwenswarm-instances/career_emu/config/config.yaml` equals the package default except for the added game MCP server (YAML-level diff). Paths below are relative to `.venv/lib/python3.14/site-packages/` unless they start with `career_sim_runner/`. `config.yaml` means `jiuwenswarm/resources/config.yaml`.
 
-### History and compression
+| Fact | Status in 0.2.4b3 | Evidence |
+| --- | --- | --- |
+| Compression trigger and behaviour | **Confirmed, with a correction.** Dialogue, current-round and round-level compressors fire at 80% of the context window; the message offloader acts after 300 s only above 50% occupancy. **Correction:** the window comes first from a built-in table (`deepseek-v4-flash` = 1,048,576) and only then from cached OpenRouter metadata; the fallback is 200,000. The built-in match is exact and case-insensitive, so a provider-prefixed `MODEL_NAME` (`deepseek/deepseek-v4-flash`) misses it and depends on the background OpenRouter fetch, falling back to 200,000 until that arrives. With the plain name, no compression happens in a run. | `config.yaml:474-486`; `openjiuwen/core/context_engine/processor/compressor/round_level_compressor.py:197, 1161`; `openjiuwen/core/context_engine/context/context_utils.py:20, 78, 403-437` |
+| Loop guard | **Confirmed, plus one rule.** 5 consecutive identical tool name + arguments → compaction; abort after 2. **Also:** 3 consecutive rounds with the same reasoning text and tool name → compaction; abort after 3. Alternating observe / take_action trips neither. | `config.yaml:489-496` |
+| Max-iteration cap; task loop | **Confirmed.** `max_iterations: 100`, but `enable_task_loop: true` (default) sets the ReAct limit to `sys.maxsize`. | `config.yaml:441-442`; `openjiuwen/harness/deep_agent.py:452-454, 896-899` |
+| Runner re-prompts and time limit | **Confirmed.** Up to 20 continuation messages, then `termination_reason = "max_continuations"`. Local wall clock 7,200 s. The official limits are **unverifiable** (Discord question 1). | `career_sim_runner/ws_client.py:19, 252-286`; `career_sim_runner/constants.py:16` |
+| Same-turn tool calls run in parallel | **Confirmed.** `parallel_tool_calls` defaults to true. Tools default to `parallel_safe=True` and the MCP tool code never overrides it. Calls without a file-path resource get their own lane and run concurrently via `asyncio.gather`, so the order of `observe` and `take_action` in one turn is not guaranteed. | `openjiuwen/core/single_agent/agents/react_agent.py:262-265`; `openjiuwen/core/single_agent/ability_manager.py:184-192, 212-222, 226-252, 933-940`; `openjiuwen/core/foundation/tool/base.py:23-30` |
+| How Skills are loaded | **Confirmed.** `skill_mode: all`: before every model call, each installed Skill's name and description is put in the system prompt. The body arrives only when the model calls `skill_tool` (blank path = `SKILL.md`, `relative_file_path` for other files) and then stays in history. **New:** `react.evolution.enabled: true` by default. The rail can append stored "evolution experience" text to a Skill description (`auto_save: false`, `skill_create: false`). Whether it adds anything during a run is **unverifiable** without a run; check in run 1. | `config.yaml:444, 498-505`; `openjiuwen/harness/rails/skills/skill_use_rail.py:265-292, 406-446, 477-492`; `openjiuwen/harness/prompts/tools/skill_tool.py:34-36` |
+| Game tools must be found with `tool_search` | **Different.** `progressive_tool_enabled` defaults to `False` in openjiuwen, and jiuwenswarm 0.2.4b3 never sets it (no reference anywhere in the package). The progressive rail and its `tool_search` are therefore not installed, and **the game tools are directly visible**, named `mcp_<server>_<tool>` = `mcp_career-emulator-engine_<tool>`. The earlier claim came from 0.2.5b1. | `openjiuwen/harness/schema/config.py:259`; `openjiuwen/harness/deep_agent.py:593-596`; `openjiuwen/core/single_agent/ability_manager.py:865, 1357`; `career_sim_runner/constants.py:25` |
+| `.env` precedence over shell variables | **Confirmed.** `jiuwenswarm-start --name career_emu` loads the instance's bootstrap `.env` with `override=True`, so it beats shell variables. `career_sim_runner setup` writes `API_BASE`, `API_KEY` and `MODEL_NAME` into it from `vendor/techarena-career-sim/.env`. | `jiuwenswarm/dotenv_early.py:94-116, 244-248`; `career_sim_runner/setup.py:85`; `Makefile:11-12, 29-30` |
 
-- One session for the whole run, so the full conversation history is resent on every model call.
-- Context engine (`react.context_engine_config`) compresses only when the context reaches **80% of the context window** (dialogue, current-round and round-level compressors, `trigger_context_ratio: 0.8`). A message offloader acts after 300 s only when occupancy is over 50%.
-- The window is resolved from OpenRouter model metadata (`enable_openrouter_model_context_window_tokens: true`). OpenRouter lists `deepseek/deepseek-v4-flash` at **1,048,576 tokens**. So in practice **no compression happens during a run**: history grows for all ~460 calls, and total tokens grow roughly quadratically with the number of calls.
-- A loop guard (`reasoning_tool_loop_compact_config`) compacts history after 5 consecutive calls with identical tool name and arguments, and **aborts after 2 such compactions**. Repeated `observe` calls with no `take_action` in between would trip it. Alternating observe/take_action does not.
-
-### Iteration limit
-
-- `react.max_iterations: 100`, but `enable_task_loop: true` (default) sets the ReAct limit to `sys.maxsize` (`openjiuwen/harness/deep_agent.py`). A long run is not cut at 100 calls. The runner's 20 continuations and the 2-hour timeout are the practical limits.
-
-### Parallel tool calls
-
-- `parallel_tool_calls` defaults to true. Calls in one model turn run concurrently unless they share a file-path resource key. MCP game tools have none, so **`take_action` and `observe` in the same turn can race** (the observe may return the old state). The Skills must require exactly one game tool call per turn.
-
-### Skills
-
-- `react.skill_mode: all`: every installed Skill's `name` and `description` are in the system prompt on every call. The body is loaded on demand with `skill_tool` and then sits in history as a tool result (no compression at 1M, so it stays).
-- So the description must say exactly when to load the Skill; the body is paid once per load, but then resent on every later call as part of history. **Each loaded Skill body costs roughly (body tokens × remaining calls).** A 1,000-word body (~1.4k tokens) loaded at the start costs ~0.6M tokens over a run. Keep bodies compact and load each Skill once.
-- MCP tools are deferred under `progressive_tool_enabled`: the model sees names in the prompt and loads schemas with `tool_search` (one extra call at the start).
-
-### Token usage
-
-- Per call: `chat.usage_summary` events, summed by the runner into `score_report.json`.
+Consequences:
+- **History.** One session for the whole run, so history is resent on every call. At a 1M window nothing compresses. Skill bodies, once loaded, cost (body tokens × remaining calls). Keep them compact and load each once.
+- **Model name.** Use the exact `MODEL_NAME` from the key email. If it carries a provider prefix, the window may resolve to 200,000 early in the run, and compression could then start near 160k tokens of history. Run 1 checks the input per call against this (`RUN_PLAN.md`).
+- **One game call per turn.** The Skills require it because of the parallel execution above.
+- **No `tool_search`.** The Skills tell the agent to call the game tools directly.
+- **Token usage** comes per call from `chat.usage_summary` events, summed by the runner into `score_report.json`.
 
 ## 4. Model and budget
 
