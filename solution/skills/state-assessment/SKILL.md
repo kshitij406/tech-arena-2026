@@ -1,96 +1,56 @@
 ---
 name: state-assessment
-description: Works out the current play mode (REC, BAL or PUSH), the weakest growth stat, the wellbeing trend, the review calendar and the hidden-risk position in the Career Survival Agent game. Use before every event choice and quarterly plan, and at once whenever observe's events text shows a review grade, a promotion, a warning, a risk remark or a serious incident.
+description: Works out the mode (REC, BAL or PUSH), weakest growth stat, wellbeing trend, review calendar and risk position in the Career Survival Agent game. Use before every decision and whenever events show a grade, promotion, warning, risk remark or incident.
 ---
 
 # State assessment
 
-Work through the steps in order. Result: one short line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`. Then use `event-choice` or `quarterly-plan`.
+Result: one line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`. Every number and window here is our own safety margin on the published scales, not a simulation threshold.
 
-Every number and time window here is **our own safety margin** on the published scales, not a simulation threshold (those are not published).
+## Step 1: risk position (first; the mode depends on it)
 
-## Step 1: risk position (do this first; the mode depends on it)
-
-1. **Risk signal = the most recent remark about risk** in `events`. Older remarks never count.
-   - The latest remark is reassuring or says nothing about risk: `none`.
-   - It mentions risk as small or passing: `low`.
-   - It describes risk as building or serious: `high`.
-   - It describes harm as close at hand: `crit`.
-   - A remark more worrying than the previous one counts at least as `high`.
-2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending (confirm in `show_employee_handbook`).
-3. **Caution window**: after an incident, the window lasts until two quarter ends have passed.
-4. **Risk total `R`** (start at 0, never below 0):
-   - add the `HiddenRisk` value shown in `status_updates` of each quarterly option you take (a negative value subtracts);
-   - add 1 for each story option you take that carries a risk cue (see `event-choice`).
-5. **Current risk evidence** means: risk signal `high` or `crit`, or an incident inside the caution window. Nothing else counts, and a stale remark never counts.
+1. **Risk signal** = the most recent remark about risk only: reassuring or silent `none`; small or passing `low`; building or serious `high`; harm close at hand `crit`. A remark more worrying than the previous one is at least `high`.
+2. **Incidents `B`**: +1 for each message that a problem has turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending.
+3. **Caution window**: after an incident, until two quarter ends have passed.
+4. **Risk total `R`** (from 0, never below 0): add each `HiddenRisk` value shown on a quarterly option you take (negative subtracts), and 1 for each story option you take with a risk cue (`event-choice`).
+5. **Current risk evidence** = signal `high` or `crit`, or an incident inside the caution window. Nothing else counts.
 
 ## Step 2: mode
 
-REC (recover) if **any** line is true:
+**REC** only if one line is true (write which, for example `REC(H4)` or `REC(risk)`):
 1. Health or Dignity is 4 or lower.
 2. Health or Dignity has fallen at two quarter ends in a row.
-3. Wealth is 0 or lower.
-4. Network is 2 or lower.
-5. There is current risk evidence (Step 1.5).
-6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
-7. The last grade was C or D and the next quarter end is the deadline quarter.
+3. Current risk evidence.
 
-PUSH if **all** are true:
-1. Health and Dignity are both 7 or higher and not falling.
-2. Risk signal is `none` or `low`, and there has been no incident.
-3. The next quarter end is the deadline quarter.
+A weak grade, low Wealth, low Network or a performance warning never triggers REC; each has its own response below or in the other Skills.
 
-Otherwise BAL (balanced), the normal mode.
+**PUSH** if all are true: Health and Dignity 7 or higher and not falling; signal `none` or `low` and no incident; the next quarter end is a deadline quarter.
 
-Write which REC line fired in the reason, for example `REC(H4)` or `REC(risk)`.
+Otherwise **BAL**.
 
 ## Step 3: weakest growth stat
 
-1. Of Skill, Network and Output, take the one that grew least over the last two quarter ends.
-2. If feedback names one, take that one.
-3. If two are close and a review is next, take Output.
+Of Skill, Network and Output, the one that grew least over the last two quarter ends; one named in feedback overrides; if two are close and a review is next, Output.
 
 ## Step 4: wellbeing trend
 
-For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the last two quarter ends. A falling trend matters even when the value looks fine.
+Mark Health and Dignity rising `+`, flat `=` or falling `-` over the last two quarter ends. A fall matters even when the value looks fine.
 
 ## Step 5: review calendar
 
-1. Quarter ends are months 3, 6, 9 … 48. A review and promotion window follow every 6 months.
-2. Before any grade has arrived, expect the first review 6 months after the start (the published six-monthly review calendar). After that, note the month each grade actually arrives in `events`; the next review is expected 6 months later. Write it as `nextRev`.
-3. The **build quarter** is the first quarter end after a review: grow and recover.
-4. A quarter end is a **deadline quarter** when `nextRev` is 3 months or less away: push Output.
-5. Grades:
-   - S, A or B: keep the plan.
-   - C: a warning. Push Output harder in the next deadline quarter.
-   - D: our policy is to treat the next review as survival-critical. Push Output and visibility and take no optional risk until it has passed.
-6. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`). Answer every weak grade at once.
+1. Quarter ends are months 3, 6, 9 … 48; reviews follow the published six-monthly calendar, the first 6 months after the start. Afterwards, `nextRev` is 6 months after the month a grade actually arrived.
+2. **Build quarter**: the first quarter end after a review (grow and recover). **Deadline quarter**: a quarter end with `nextRev` 3 months or less away.
+3. Grades: S, A or B keep the plan. C or D: make the next deadline quarter a **performance push** (`quarterly-plan` Energy rule 2). After a D, our policy is also to take no optional risk until the next review. The in-game handbook lists repeated weak reviews as a run ending.
 
 ## Step 6: risk response
 
-1. Current risk evidence: Defuse legacy risk at the next quarter end and refuse every risk-cue option.
-2. Signal `crit`: also take only the safest story options.
-3. R at 2 or more (our margin) without current evidence: Defuse legacy risk at the next quarter end. Do not lay low for R alone.
-4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion the key project still comes first; see `quarterly-plan`).
+1. Current risk evidence: Defuse legacy risk at the next quarter end; refuse risk-cue options. Signal `crit`: also take only the safest story options.
+2. R 2 or more without current evidence: Defuse at the next quarter end, but do not lay low for R alone.
+3. Caution window: refuse risk-cue options; Defuse at each quarter end in it, and Lay low as the main action (before the first promotion the key project still comes first).
 
-## Step 7: near-limit checks
+## Other responses
 
-| Direction | Early sign | Response |
-| --- | --- | --- |
-| Health reaching zero | Health 4 or lower, or falling | REC: Health recovery first; refuse Health-costing options; Lay low if Health is 3 or lower |
-| Dignity low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
-| Repeated weak reviews | any C or D; no promotion while `duration_in_level` passes a year | Output push with 1-point actions in the deadline quarter, key project every quarter, no new risk |
-| Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options |
-| Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level (salary is the steady income) |
-| Skill behind expectations | feedback about capability | Skill learning with Health recovery; rotation if Skill is far behind |
-
-## After a promotion
-
-1. Expectations rise with the level. If visible stats drop around the promotion, take the new values as the baseline (not a mistake).
-2. Rebuild Output and Network straight away (the post-promotion rule in `quarterly-plan`).
-
-## Opening phase (the first two quarter ends)
-
-1. Recovery only arrives at quarter ends: protect wellbeing in story choices.
-2. Take no 2-point action that costs Health or Dignity.
-3. Aim to be promoted early.
+- Wealth 1 or lower, or money worries: refuse options that cost money; protect the level, since salary is the steady income.
+- Feedback about capability: Skill learning with Health recovery; Apply for rotation if Skill is far behind.
+- After a promotion, expectations rise: take lower-looking stats as the new baseline and rebuild Output and Network at once.
+- Opening phase (the first two quarter ends): recovery arrives only at quarter ends, so protect wellbeing; no 2-point action that costs Health or Dignity; aim for an early promotion.
