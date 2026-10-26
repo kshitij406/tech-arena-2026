@@ -423,9 +423,19 @@ async def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--kb", type=Path, help="option knowledge base (JSON); loaded, updated and saved")
     ap.add_argument("--freeze", action="store_true", help="load --kb but do not update or save it")
+    ap.add_argument("--one", metavar="GAME_ID",
+                    help="play a single game in --out and print its record as one JSON line (used by experiments.py)")
     args = ap.parse_args()
     rng = random.Random(args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.one:
+        if args.kb and args.kb.is_file():
+            KB.update(json.loads(args.kb.read_text()))
+        async with Game(args.out / "server") as g:
+            rec = await play(g, args.policy, args.events, rng, learn=False)
+        rec["game_id"] = args.one
+        print(json.dumps(rec), flush=True)
+        return
     results = args.out / "games.jsonl"
     if args.kb and args.kb.is_file():
         KB.update(json.loads(args.kb.read_text()))
