@@ -393,3 +393,16 @@ Added per decision (203 decisions, about 2.05 calls each), and share of the run 
 **Tooling.** `analyze_run.py` also double-counted turn ends (each frame_final is written twice); fixed to count consecutive frame_final records once. The runner's `usage` records are per turn, so analyze_run's "input per call" lines are per-turn sums (ignore them; per-call figures come from the JiuwenSwarm stdout log). The abort rules in RUN_PLAN §3 were changed during the run (Kshitij): input per call above 150k is expected; abort on projected tokens/month above 2.0M, projected run cost above USD 5, or input growth sustained above 2,000 tokens per call.
 
 **Proposed for run 2 (not applied):** see the run 1 report; ranked 1) deadline-quarter test made explicit in quarterly-plan, 2) terse reply that always ends with a tool call (career-run-loop), 3) mode slot values named in the note schema.
+
+### v4.2 (solution/, 2026-10-26 evening): clarifications from paid run 1
+
+Approved by Kshitij. Wording only; no new strategy.
+
+| Change | Where | Run 1 evidence |
+| --- | --- | --- |
+| Explicit deadline-quarter test: a quarter end is a deadline quarter when `nextRev` is 3 months or less away; growth default "never in a deadline quarter" | quarterly-plan Step 3 rules 2 and 5, state-assessment Step 5 | Growth default chosen in the deadline quarters at M15, M27, M33; no promotion followed any of them |
+| MODE slot takes only REC, BAL or PUSH, never a grade | career-run-loop note schema | 36 notes from M36 to M43 had `A` or `B` in the mode slot |
+| Every reply ends with a game tool call; no summary or closing message until `observe` shows the game has ended | career-run-loop Turn protocol rules | 4 turn ends, each a summary reply after an observe of a story event |
+| New risk cue: dealing with known wrongdoing privately or informally instead of through the proper channel | event-choice cue table | Risk remarks rose for three months after such a choice |
+
+Design doc `skills_design.md` updated to match. quarterly-plan Step 4 lines 2 and 3 merged to stay under 1,100 words. Validate: only `presentation.mp4` fails; dev-text scan clean.
