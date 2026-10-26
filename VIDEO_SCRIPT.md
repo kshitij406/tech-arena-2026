@@ -2,7 +2,7 @@
 
 Two separately recorded parts, stitched in this order. **Part 1: Kshitij** (opening, questions 1 and 2). **Part 2: Rutvi** (questions 3 to 5, close). Each part stands alone: its own short greeting, its own hand-off.
 
-- **Length:** at most 10 minutes in total. As written (130 words a minute): Part 1 about 4.7 minutes (607 spoken words), Part 2 about 3.7 minutes (484 words), about 8.4 minutes together, leaving room for the title slide and the stitch.
+- **Length:** at most 10 minutes in total. As written (130 words a minute): Part 1 about 4.7 minutes (613 spoken words), Part 2 about 3.7 minutes (484 words), about 8.4 minutes together, leaving room for the title slide and the stitch.
 - **Order:** the five questions must be answered in order, so Part 1 must not touch questions 3 to 5, and Part 2 must not go back to 1 or 2.
 - **Rules for what we say:** English only. Never say event titles, story text, or numbers taken from the development game (stat values, months of specific events, scores of dev runs). Talk about what we observed, in general terms.
 - **Must match the submission:** the video is judged together with `solution/design/`, so it describes the submitted version: Skills v4.1 (commit `e0e89bf`), frozen for Round 1.
@@ -35,11 +35,11 @@ That gave us the split into four Skills. One runs the game loop. One makes that 
 
 [SLIDE 7] Before spending credit, a rule-based bot playing through the same five tools showed that runs fail through hidden risk and through staying at the entry level too long. So the agent's note carries a risk ledger, and leaving the entry level early is an explicit goal.
 
-Then we let a cheaper model play with only our Skills. It kept reaching reviews one point short, and it was too cautious: it laid low on old risk signals instead of taking key projects. So we added a top-up of the lagging stat in the quarter before each review, made the key project the default until the first promotion, and read risk only from the latest signal. After that it was promoted on time.
+Then we let a cheaper model play with only our Skills. It kept reaching reviews one point short, and it was too cautious: it laid low on old risk signals instead of taking key projects. So we added a top-up of the lagging stat in the quarter before each review, made the key project the default until the first promotion, and read risk only from the latest signal. After that, both test games were promoted before the third review; none of four were before.
 
 The paid runs taught us four more things.
 
-[SLIDE 8] First, the agent sometimes stopped in the middle of the game. Each time, it had decided and written a summary, but never made the action call. Our loop Skill tells it to observe instead of ending a turn, and after the runner continues it, to rebuild its state from its last note. That's why those stops never broke a run.
+[SLIDE 8] First, the agent sometimes stopped in the middle of the game. Each time, it had decided and written a summary, but never acted. Our loop Skill tells it to observe instead of ending a turn, and after the runner continues it, to rebuild its state from its last note. That's why those stops never broke a run.
 
 [SLIDE 9] Second, the same Skills scored very differently from run to run, and the difference was almost always the first promotion. One missed point before a review, often from a single story choice, could cost a year.
 

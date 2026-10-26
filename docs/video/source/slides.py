@@ -76,7 +76,7 @@ SLIDES = [
   <div class="who">Cheaper<br>model</div>
   <div class="cell bad">Too cautious; reviews one point short</div><div class="go">&#8594;</div>
   <div class="cell">Deadline top&#8209;up · key&#8209;project default · latest risk signal</div><div class="go">&#8594;</div>
-  <div class="cell good">Promoted on time<br><small>2 of 2 games (was 0 of 4)</small></div>
+  <div class="cell good">Promoted before the third review<br><small>0 of 4 before, 2 of 2 after</small></div>
   <div class="who">Rule-based<br>bot</div>
   <div class="cell bad">Hidden risk; long stay at entry level</div><div class="go">&#8594;</div>
   <div class="cell">Risk ledger · deadline top&#8209;up</div><div class="go">&#8594;</div>
