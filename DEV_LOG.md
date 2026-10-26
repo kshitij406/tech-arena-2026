@@ -323,3 +323,10 @@ Applied:
   - Hidden risk still built up through story options the cue table did not flag, so two incidents came at months 17 and 21.
   - g2 also had an incident at month 17.
   - This is the next thing to study, on paid-run logs too.
+
+### Tooling fix: tool events counted twice (2026-10-26, during paid run 1)
+
+- **Found:** the real runner writes every `tool_call` and `tool_result` twice in `events-*.jsonl`: a stream-delta copy (payload has `delta_kind`) and the full event, with the same `tool_call_id`. The dry-run fake (`tools/bot/fake_run.py`) writes one copy, so the dry run did not catch it.
+- **Effect:** `tools/analyze_run.py` doubled every tool count (run 1 showed `new_game` 2 at month 1, which looked like an abort) and doubled take_action errors. `tools/gamelog/gamelog.py` also recorded every decision twice.
+- **Fix:** both skip records whose payload has `delta_kind`. Checked on run 1 mid-run: `new_game` 1, `skill_tool` 4, handbook 1.
+- **Also found:** the events file has no per-call `usage` records during a run (the runner adds `chat.usage_summary` at turn end only). Mid-run tokens per call come from the JiuwenSwarm instance stdout log (`input_tokens`, `output_tokens`, `cache_tokens` per LLM call).
