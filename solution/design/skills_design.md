@@ -23,7 +23,7 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 **Purpose.** Run one complete game reliably and cheaply.
 
 **Responsibilities.**
-- Setup: call the game tools directly (they are in the tool list), load the other three Skills once, skip the handbook call (the Skills and `public_rules.md` already carry the published rules, and the handbook output would be resent on every later call), call `new_game` exactly once.
+- Setup: call the game tools directly (they are in the tool list), load the other three Skills once, read the handbook at most once (the runner's start prompt asks for it), call `new_game` exactly once.
 - Turn protocol as five numbered steps: observe; read `events` and update the state; **mode check**; decide with the Skill for the phase; act. **Observe before every decision**, because `take_action` returns no state, with one exception: the quarter-end Energy options and costs do not change while you buy, so one observation covers all the Energy purchases of a quarter (about 26 fewer model calls per run); **exactly one game tool call per turn**, because calls in the same turn may run concurrently and return a stale state; never two observes in a row; **every reply ends with a game tool call**, because a reply without one ends the agent's turn and the run stalls until the runner re-prompts.
 - Phase detection from the observation's structure (game over, Energy phase, main action phase, story event, acknowledgement) and routing to the right Skill.
 - Reading the `events` text each turn (salary, remarks, grades, promotions, warnings, incidents) and passing it to `state-assessment`.
@@ -75,7 +75,7 @@ Every numeric band and time window in it is stated as our own safety margin on t
 
 **48-month plan.** First year: protect wellbeing in the opening quarters, take a key project every quarter, pair Skill learning with recovery only when the growth default applies, aim to be promoted early, and answer every weak grade at once (after a D, the next review is treated as survival-critical). Middle two years: build quarters grow Skill, deadline quarters push Output, key projects throughout, rebuild after each promotion. Last year: stop adding risk; defuse, recover and repair so the ending dimensions finish strong.
 
-**Reference.** `reference/public_rules.md` restates the published tables with a source line, for use only when a rule is unclear.
+**Reference.** `reference/public_rules.md` restates the published tables with a source line, for use only when the handbook has not been read in the run.
 
 **Uses.** Quarterly options with their shown effects; the five outputs; the note from the previous quarter end.
 

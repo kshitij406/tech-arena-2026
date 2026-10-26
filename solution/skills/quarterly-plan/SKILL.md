@@ -81,4 +81,4 @@ Notes on the main action:
 
 ## Reference
 
-`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if a rule is unclear.
+`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if you have not seen the employee handbook in this game.
