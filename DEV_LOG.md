@@ -406,3 +406,15 @@ Approved by Kshitij. Wording only; no new strategy.
 | New risk cue: dealing with known wrongdoing privately or informally instead of through the proper channel | event-choice cue table | Risk remarks rose for three months after such a choice |
 
 Design doc `skills_design.md` updated to match. quarterly-plan Step 4 lines 2 and 3 merged to stay under 1,100 words. Validate: only `presentation.mp4` fails; dev-text scan clean.
+
+### Comparison queue (approved 2026-10-26 evening): v4.2 vs v4.3 vs v4.1
+
+Kshitij approved five paid runs, back to back and unattended: v4.2 A, v4.3 A, v4.2 B, v4.3 B, then v4.1 C (run-to-run variance against run 1). Budget is no longer the constraint (USD 0.86 per run); wall time is.
+
+- **v4.2** = `main` at `04d24c1` (see v4.2 above).
+- **v4.3** = branch `v4.3` at `e334fa0`: v4.2 plus the terse reply cap (career-run-loop step 4 and Token discipline: run the Skill steps silently, each reply is one decision line under 25 words plus the tool call; event-choice Steps heading "silently; write only the decision line").
+- **v4.1** = `e0e89bf` (run 1's build).
+
+`tools/run_queue.sh` runs the queue detached and resumable. Each version plays from a detached worktree in `../TechArena-variants/<version>-<commit>`; the vendor `solution` symlink is pointed at it per run and restored to `../../solution` on exit. `tools/run_watchdog.py` enforces the RUN_PLAN §3 rules (plus a 10-minute no-model-call stall) and stops the runner on a trip. Each finished run appends one line to `results/run_queue.jsonl` (`tools/run_metrics.py`: score, dimensions, grades, promotions with months, tokens per month, token score, cost, mid-run turn ends, mode-slot violations, missed deadline top-ups); logs are in `results/logs/` (not tracked). Runs with status done or aborted are skipped on restart; errors are retried.
+
+Parallel runs were rejected: the runner hardcodes the instance name `career_emu`, its instance folder and the runtime, database and output folders, so a second run would need a second runner checkout, a second JiuwenSwarm instance and a second copy of the key.

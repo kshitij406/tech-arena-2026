@@ -25,12 +25,14 @@ fi
 # Skill evolution can only write to the instance copy (make play reinstalls it from solution/ each run;
 # DISCOVERY.md section 3). Report any difference so run analysis sees it; solution/ itself is never touched.
 INST_SKILLS="$HOME/.jiuwenswarm-instances/career_emu/agent/workspace/skills"
+# The runner plays ./solution, a symlink to the Skills under test (the repo solution/ or a variant worktree).
+SOL="$(readlink -f solution)"
 if [[ "${1:-}" != "--dry-run" && -d "$INST_SKILLS" ]]; then
-  for d in "$REPO"/solution/skills/*/; do
+  for d in "$SOL"/skills/*/; do
     n="$(basename "$d")"
-    diff -rq "$d" "$INST_SKILLS/$n" >/dev/null 2>&1 || { echo "WARNING: instance copy of Skill '$n' differs from solution/ (skill evolution?):" >&2; diff -r "$d" "$INST_SKILLS/$n" | head -40 >&2; }
+    diff -rq "$d" "$INST_SKILLS/$n" >/dev/null 2>&1 || { echo "WARNING: instance copy of Skill '$n' differs from $SOL/ (skill evolution?):" >&2; diff -r "$d" "$INST_SKILLS/$n" | head -40 >&2; }
   done
-  ls "$INST_SKILLS" | grep -vxF -f <(ls "$REPO/solution/skills"; echo skills_state.json) | sed 's/^/WARNING: extra item in instance skills: /' >&2 || true
+  ls "$INST_SKILLS" | grep -vxF -f <(ls "$SOL/skills"; echo skills_state.json) | sed 's/^/WARNING: extra item in instance skills: /' >&2 || true
 fi
 python3 "$REPO/tools/gamelog/gamelog.py" ingest-run "$OUT" || echo "warning: game log ingest failed; analysis continues" >&2
 python3 "$REPO/tools/analyze_run.py" "$OUT" | tee "$OUT/analysis.txt"

@@ -39,3 +39,6 @@ solution/presentation.mp4
 
 # Game logs contain dev dataset text: local only
 gamelogs/
+
+# Paid-run queue logs (large); results/run_queue.jsonl is tracked
+results/logs/
