@@ -54,13 +54,34 @@ class Calendar(unittest.TestCase):
 
 
 class Mode(unittest.TestCase):
-    def test_grade_never_triggers_rec(self):
+    def test_weak_grade_triggers_rec_like_v41(self):
         for g in "CD":
-            self.assertFalse(run(M=9, G=g, GM=6)["MODE"].startswith("REC"), g)
-            self.assertFalse(run(M=12, G=g, GM=12)["MODE"].startswith("REC"), g)
+            self.assertEqual(run(M=9, G=g, GM=6)["MODE"], f"REC({g})", g)    # deadline quarter
+            self.assertEqual(run(M=12, G=g, GM=12)["MODE"], f"REC({g})", g)  # deadline quarter next
+        self.assertEqual(run(M=12, G="B", GM=12)["MODE"], "PUSH")
 
-    def test_perf_money_rel_warnings_never_trigger_rec(self):
-        self.assertEqual(run(M=12, G="B", GM=12, warn="perf,money,rel")["MODE"], "BAL")
+    def test_grade_rec_is_not_wellbeing_rec(self):
+        r = run(M=12, G="D", GM=12, L=2, N=8, q1="H8,D8")
+        self.assertEqual(r["MODE"], "REC(D)")
+        self.assertEqual(r["E"], ["PR", "PR", "PR"])  # steady default: no Skill learning after a D
+        self.assertEqual(r["MAIN"], "KeyProject")
+        self.assertNotIn("recover", r["WHY"])
+
+    def test_every_v41_warning_triggers_rec(self):
+        for w in ("perf", "money", "rel", "health", "dignity", "risk"):
+            self.assertEqual(run(M=12, G="B", GM=12, warn=w)["MODE"], f"REC(warn-{w})", w)
+
+    def test_wealth_and_network_trigger_rec(self):
+        self.assertEqual(run(W=0)["MODE"], "REC(W0)")
+        self.assertEqual(run(W=-1.5)["MODE"], "REC(W-1.5)")
+        self.assertEqual(run(W=0.3)["MODE"], "PUSH")
+        self.assertEqual(run(N=2)["MODE"], "REC(N2)")
+        self.assertEqual(run(N=3)["MODE"], "PUSH")
+
+    def test_haiku_g3_situation(self):
+        """Haiku game 3 died Broke with Wealth 0 from month 5; Wealth 0 must give REC (here REC(W0))."""
+        r = run(M=9, L=1, H=10, D=10, S=9, N=3, O=3, W=0, G="C", GM=6, R=0, sig="none", B=1, inc=5)
+        self.assertEqual(r["MODE"], "REC(W0)")
 
     def test_low_health_and_dignity(self):
         self.assertEqual(run(H=4)["MODE"], "REC(H4)")
@@ -85,11 +106,11 @@ class Mode(unittest.TestCase):
         self.assertEqual(run(M=21, inc=15, B=1, G="B", GM=18)["MODE"], "BAL")
         self.assertEqual(run(M=18, inc=15, B=1, G="B", GM=18)["MODE"], "REC(risk)")
 
-    def test_push_needs_deadline_wellbeing_and_no_incident(self):
+    def test_push_needs_deadline_next_wellbeing_and_no_incident(self):
         self.assertEqual(run(H=7, D=7)["MODE"], "PUSH")
+        self.assertEqual(run(M=12, G="B", GM=12)["MODE"], "PUSH")  # the deadline quarter is next
         self.assertEqual(run(H=6)["MODE"], "BAL")
         self.assertEqual(run(B=1, inc=3)["MODE"], "BAL")
-        self.assertEqual(run(M=12, G="B", GM=12)["MODE"], "BAL")
         self.assertEqual(run(H=8, q1="H9,D8")["MODE"], "BAL")
 
     def test_mode_slot_is_only_rec_bal_push(self):
@@ -131,16 +152,15 @@ class Energy(unittest.TestCase):
         r = run(M=27, L=2, G="B", GM=24, lim="N3,O3", limL=1)
         self.assertEqual(r["TOPUP"], "Network,Output")
 
-    def test_after_c_leftover_goes_to_output(self):
-        r = run(M=9, G="C", GM=6)
-        self.assertEqual(r["E"], ["NM", "PR", "PR"])
+    def test_after_c_deadline_is_the_plain_top_up(self):
+        r = run(M=9, G="C", GM=6, H=7, D=9)
+        self.assertEqual(r["E"], ["NM", "PR", "HR"])
 
-    def test_after_d_build_quarter_is_survival_critical(self):
-        r = run(M=12, G="D", GM=12)
+    def test_after_d_build_quarter_has_no_skill_learning(self):
+        r = run(M=12, G="D", GM=12, H=8, q1="H8,D8")
         self.assertEqual(r["DEADLINE"], "no")
-        self.assertEqual(r["TOPUP"], "Network,Output")
+        self.assertEqual(r["TOPUP"], "-")
         self.assertNotIn("SL", r["E"])
-        self.assertIn("after D", r["WHY"])
 
     def test_deadline_with_risk_defuses_only_with_two_points_left(self):
         r = run(M=9, G="B", GM=6, R=2, L=2, lim="N3")
@@ -155,9 +175,13 @@ class Energy(unittest.TestCase):
         self.assertEqual(r["E"][0], "HR")
         self.assertEqual(r["E"].count("HR"), 2)
 
-    def test_dignity_falling_buys_mental_recovery(self):
-        r = run(D=6, q1="H8,D7", q2="H8,D8", M=12, G="B", GM=12)
+    def test_dignity_rec_recovers_when_low(self):
+        r = run(D=5, H=8, q1="H8,D6", q2="H8,D7", M=12, G="B", GM=12)
+        self.assertEqual(r["MODE"], "REC(D-)")
         self.assertEqual(r["E"][0], "MR")
+        r = run(D=7, H=9, q1="H9,D8", q2="H9,D9", M=12, G="B", GM=12)  # falling but above the band
+        self.assertEqual(r["MODE"], "REC(D-)")
+        self.assertNotIn("recover", r["WHY"])
 
     def test_risk_defuse(self):
         r = run(M=12, G="B", GM=12, sig="high", L=2, H=9)
@@ -167,7 +191,7 @@ class Energy(unittest.TestCase):
 
     def test_risk_total_alone_defuses_but_never_lays_low(self):
         r = run(M=12, G="B", GM=12, R=2, L=2, H=9, N=8)
-        self.assertEqual(r["MODE"], "BAL")
+        self.assertEqual(r["MODE"], "PUSH")
         self.assertIn("DF", r["E"])
         self.assertEqual(r["MAIN"], "KeyProject")
 
@@ -184,17 +208,17 @@ class Energy(unittest.TestCase):
         self.assertNotIn("SL", r["E"])
 
     def test_growth_default_blocked(self):
-        for kw in ({"H": 5}, {"q1": "H9,D8"}, {"warn": "perf"}, {"lim": "S5"}):
+        for kw in ({"H": 5}, {"q1": "H9,D8"}, {"warn": "perf"}):
             r = run(M=12, G="B", GM=12, **kw)
             self.assertNotIn("SL", r["E"], kw)
+        self.assertIn("SL", run(M=12, G="B", GM=12, lim="S5")["E"])  # limits only steer the top-up
 
-    def test_capped_growth_spends_on_wellbeing(self):
-        r = run(M=12, G="B", GM=12, H=7, D=8, lim="S5,N3,O3", lastE="NM")
-        self.assertTrue(all(c in ("HR", "MR") for c in r["E"]), r)
-        self.assertIn("capped", r["WHY"])
+    def test_no_capped_rule_steady_default_buys_output(self):
+        r = run(M=12, G="B", GM=12, H=9, D=9, lim="S5,N3,O3", lastE="NM", q1="H10,D9")
+        self.assertEqual(r["E"], ["PR", "PR", "PR"])
 
-    def test_capped_and_full_wellbeing_falls_back_to_network(self):
-        r = run(M=12, G="B", GM=12, H=10, D=10, lim="S5,N3,O3")
+    def test_steady_network_when_weakest(self):
+        r = run(M=12, G="B", GM=12, H=9, D=9, N=3, O=5, S=6, q1="H10,D9,S5,N3,O4", lastE="NM")
         self.assertEqual(r["E"], ["NM", "NM", "NM"])
 
     def test_steady_default_order(self):
@@ -237,8 +261,8 @@ class Main(unittest.TestCase):
         self.assertEqual(run(M=12, G="B", GM=12, L=2, N=4)["MAIN"], "Repair")
         self.assertEqual(run(M=12, G="B", GM=12, L=2, D=4)["MAIN"], "Repair")
 
-    def test_weak_grade_deadline_keeps_key_project(self):
-        self.assertEqual(run(M=9, G="C", GM=6, L=2, N=4)["MAIN"], "KeyProject")
+    def test_low_network_repairs_even_after_weak_grade(self):
+        self.assertEqual(run(M=9, G="C", GM=6, L=2, N=4)["MAIN"], "Repair")
 
     def test_default_key_project(self):
         self.assertEqual(run(M=12, G="B", GM=12, L=2, N=8)["MAIN"], "KeyProject")

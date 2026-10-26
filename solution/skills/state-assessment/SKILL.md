@@ -29,10 +29,11 @@ Every number and time window here is **our own safety margin** on the published 
 REC (recover) if **any** line is true:
 1. Health or Dignity is 4 or lower.
 2. Health or Dignity has fallen at two quarter ends in a row.
-3. There is current risk evidence (Step 1.5).
-4. A warning about health, dignity or risk has arrived since the last quarter end.
-
-A grade, low Wealth, low Network or a performance warning never triggers REC; Step 5 and Step 7 handle them.
+3. Wealth is 0 or lower.
+4. Network is 2 or lower.
+5. There is current risk evidence (Step 1.5).
+6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
+7. The last grade was C or D and the next quarter end is the deadline quarter.
 
 PUSH if **all** are true:
 1. Health and Dignity are both 7 or higher and not falling.
@@ -41,7 +42,7 @@ PUSH if **all** are true:
 
 Otherwise BAL (balanced), the normal mode.
 
-Write which REC line fired, for example `REC(H4)` or `REC(risk)`. The mode slot holds only REC, BAL or PUSH, never a grade. At a quarter end the planner script in `quarterly-plan` prints the mode.
+Write which REC line fired, for example `REC(H4)`, `REC(W0)` or `REC(C)`. The mode slot holds only REC, BAL or PUSH, never a grade. At a quarter end the planner script in `quarterly-plan` prints the mode.
 
 ## Step 3: weakest growth stat
 

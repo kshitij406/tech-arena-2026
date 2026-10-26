@@ -74,3 +74,35 @@ Ready for **one paid confirmation run**, not yet for the freeze comparison:
 - against: DeepSeek has not yet called `bash` on the real platform (path from `skill_directory`, argument format); about +4.4% tokens per month; Haiku outcomes are mixed (one full game on the fallback, one on the planner that died of weak reviews).
 - Suggested extra abort rule for that run: at the M3 quarter end the transcript must show one `bash` planner call and the Energy bought as printed; if not, abort.
 - With 3 runs per candidate needed for the freeze rule, scripts-v5 cannot be a Round 1 candidate unless runs are added; the earliest use is Round 2.
+
+## 8. Correction from Kshitij (received 26 Oct about 22:30; the 21:09 message never reached this session)
+
+The script must reproduce v4.1's written quarterly mode rules exactly. Allowed additions only: (a) the explicit deadline-quarter test (next review 3 months or less away) with the top-up of whichever of Network and Output is below its observed limit; (b) the mode slot only ever REC, BAL or PUSH; (c) the robustness fixes (bad optional values ignored, fallback for one quarter end only, main action taken as printed).
+
+**Changed in the script** (`plan_quarter.py`):
+- REC lines are v4.1's, in order: Health or Dignity 4 or lower; either fallen at two quarter ends in a row; **Wealth 0 or lower** (new key `W`); **Network 2 or lower**; current risk evidence; **any warning** since the last quarter end (health, dignity, perf, rel, money, risk); **a C or D grade with the deadline quarter next**. Reason labels such as `REC(W0)`, `REC(N2)`, `REC(C)`, `REC(warn-perf)`. "The deadline quarter next", read at a quarter end, means this quarter end or the next one is the deadline quarter (next review 6 months or less away); PUSH uses the same reading.
+- Removed (they were my additions, not v4.1): capped growth → Health and Dignity; top-ups in the build quarter after a D; leftover points to Output after a C or D; no Repair in a deadline quarter after a weak grade; a risk warning triggering Defuse; Skill learning only below its limit; steady default Output only below its limit.
+- Kept from v4.1's text: after a D no Skill-learning growth default ("push Output and visibility"), the last-year rule (last quarter end with no review left: Defuse if R is above 0, recovery, Lay low or Repair), the Network rule, the opening-quarters rule, recovery at 10 counted as wasted.
+- Interpretation: v4.1 Energy rule 1 ("Health or Dignity in REC: recover the lower until both are above 5, rest to Network maintenance") fires only when Health or Dignity is 5 or lower. Read literally it would spend all 3 points on Network maintenance when the REC reason is a falling stat that is still above 5; the v4.1 bot encoding (`skillv8d`) fires it only at 4 or lower.
+- Unit tests rewritten for the v4.1 triggers: 48 tests, all pass. They include every warning type, Wealth and Network REC, grade REC not counting as wellbeing REC, and the Haiku g3 situation.
+
+**Skills:** state-assessment Step 2 and event-choice step 1 restored to v4.1's REC lines (event-choice is again identical to v4.1). quarterly-plan passes `W=` and the full warning list to the script, and its fallback rules are v4.1's plus the deadline/limit top-up. Design docs updated. Dev-text scan clean, words: 1,028 / 961 / 1,034 / 1,081.
+
+**Haiku g3 replay** (its three logged planner calls, plus the Wealth its notes showed; the old command had no `W` key): M3 W1 → `REC(risk)`, as before; **M6 W0 → `REC(W0)`**; **M9 W0 → `REC(W0)`**. Wealth 0 now triggers REC. Energy and main action are unchanged in those quarter ends (REC(W) does not change the quarterly plan in v4.1; it changes story choices through event-choice).
+
+**Bot rerun (`exp_s5c`, 200 games each, same seeds and story table):**
+
+| Policy | Completed | Mean score (±SE) | Promoted by M12 | Promoted by M24 | Promotions/game | Dismissed | Trust crisis | Script errors |
+|---|---|---|---|---|---|---|---|---|
+| script (corrected) | 48% | 44.4 ±1.4 | 66% | 70% | 2.29 | 50 | 51 | 0 |
+| skillv8d (v4.1 rules) | 54% | 46.7 ±1.4 | 69% | 72% | 2.47 | 49 | 43 | 0 |
+| *script before the correction (exp_s5)* | *62%* | *50.6 ±1.3* | *70%* | *76%* | *2.74* | *46* | *28* | *0* |
+
+The corrected script is level with the v4.1 rules: −2.3 points, about 1.2 standard errors of the difference, so within noise. The bot's story choices ignore the mode, so the restored REC triggers have no effect here. The drop from exp_s5 therefore comes from the removed additions. The bot sees no warnings except performance, so `REC(warn-…)` is under-counted. Modes printed in exp_s5c: BAL 616, REC(risk) 522, REC(C) 364, PUSH 308, REC(N…) 195, REC(H…) 198, REC(warn-perf) 75, REC(D) 18.
+
+## 9. Plan for the scripts-v5 paid run (Round 2 candidate; only after the Round 1 freeze and with Kshitij's approval)
+
+- Build: branch `scripts-v5` at its latest commit, from a pinned worktree like the other candidates, with the runner's pre-play check (`validate_submission(..., require_presentation=False)`) before the run.
+- Abort rules: RUN_PLAN.md §3 as for every run, **plus**: at the M3 quarter end the run log must show exactly one planner `bash` call (`python3 …/quarterly-plan/script/plan_quarter.py …`) and the Energy actions bought in the printed order. If either is missing, abort.
+- Also check at M6 and M12: one planner call per quarter end, no `ERROR=` lines (an error is allowed once, with the fallback used for that quarter end only), mode slot only REC, BAL or PUSH.
+- Compare against v4.1's runs on: missed deadline top-ups, mode-slot violations, tokens per month (expected about +4.4%), promotions and score.

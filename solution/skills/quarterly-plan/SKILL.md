@@ -11,7 +11,7 @@ At each quarter end you get 3 Energy (unused Energy is lost), then one optional 
 
 At the first Energy observation of the quarter end, call the `bash` tool once:
 
-`python3 <skill_directory>/script/plan_quarter.py M=<month> L=<level> H= D= S= N= O= E=<remaining Energy> G=<last grade or -> GM=<month it arrived or -> R= sig= B= inc=<month of last incident or -> warn=<warnings since the last quarter end: health,dignity,risk,perf, or none> q1=<last quarter-end note as H8,D9,S5,N3,O2,L1> q2=<the one before> lastE=<last E codes> lim=<lim from the last quarter note> hg=<Health gain shown on Health recovery> dg=<Dignity gain shown on Mental recovery>`
+`python3 <skill_directory>/script/plan_quarter.py M=<month> L=<level> H= D= S= N= O= W= E=<remaining Energy> G=<last grade or -> GM=<month it arrived or -> R= sig= B= inc=<month of last incident or -> warn=<warnings since the last quarter end: health,dignity,perf,rel,money,risk, or none> q1=<last quarter-end note as H8,D9,S5,N3,O2,L1> q2=<the one before> lastE=<last E codes> lim=<lim from the last quarter note> hg=<Health gain shown on Health recovery> dg=<Dignity gain shown on Mental recovery>`
 
 - `<skill_directory>` is the `skill_directory` returned when you loaded this Skill. Omit any key you do not have.
 - It prints one line: `MODE= nextRev= DEADLINE= TOPUP= ENERGY= MAIN= WHY=`.
@@ -43,33 +43,29 @@ If the call fails or prints `ERROR=`, use the fallback rules for this quarter en
 
 ## Fallback rules (only when the planner fails)
 
-Terms:
-- Mode from `state-assessment`.
-- **Deadline quarter**: the next review is 3 months or less away.
-- **Below its limit**: not in `lim`, or under its value there.
-- **Capped**: all three growth stats at their limit.
+Terms: mode from `state-assessment`; **deadline quarter**: the next review is 3 months or less away; **below its limit**: not in `lim`, or under its value there.
 
 **Energy** (first matching rule wins):
-1. **Health or Dignity is the REC reason**: Health recovery or Mental recovery on the lower until both are above 5; then top up as in rule 2 in a deadline quarter; then Network maintenance while Network is below its limit.
-2. **Deadline quarter, or any quarter after a D** (our policy: the next review is survival-critical): Network maintenance if Network is below its limit; Prepare report materials if Output is below its limit; then Defuse legacy risk if 2 points remain and there is current risk evidence or R is 2+; after a C or D, Prepare report materials while Output is below its limit; otherwise recovery for the lower of Health and Dignity.
-3. **Risk** (current risk evidence, a risk warning, or R 2+): Defuse legacy risk plus Health recovery (Health below 8) or Network maintenance.
+1. **Health or Dignity in REC, and either is 5 or lower**: Health recovery or Mental recovery on the lower until both are above 5; any point left goes to Network maintenance.
+2. **Deadline quarter**: Network maintenance if Network is below its limit; Prepare report materials if Output is below its limit; then Defuse legacy risk if 2 points remain and there is current risk evidence or R is 2+; otherwise recovery for the lower of Health and Dignity.
+3. **Risk** (current risk evidence, or R 2+): Defuse legacy risk plus Health recovery (Health below 8) or Network maintenance.
 4. **Just promoted**: Prepare report materials, Network maintenance, then Health recovery if Health is below 8, otherwise Prepare report materials.
-5. **Growth default**: after the opening quarters, Health 6+ and not lower than at the last quarter end, no risk or performance warning since then, Skill below its limit: Skill learning plus Health recovery.
-6. **Steady**: per point, Health recovery if Health is below 8; Mental recovery if Dignity is below 8; Network maintenance if Network is the weakest growth stat; otherwise Prepare report materials while Output is below its limit; when capped, recovery for the lower of Health and Dignity.
+5. **Growth default**: after the opening quarters, Health 6+ and not lower than at the last quarter end, no risk or performance warning since then, and no D as the last grade: Skill learning plus Health recovery.
+6. **Steady**: per point, Health recovery if Health is below 8; Mental recovery if Dignity is below 8; Network maintenance if Network is the weakest growth stat; otherwise Prepare report materials.
 7. **Last quarter end with no review left before month 48**: Defuse legacy risk if R is above 0, then recovery.
 
 Hard rules:
 1. Opening quarters: no 2-point action that costs Health or Dignity.
 2. High-intensity work only in PUSH, after leaving the entry level, with R at 0 and no incident yet, never two quarters running, never with HiddenRisk shown.
 3. Never two quarters in a row without Network maintenance unless rule 1 took every point.
-4. The reserve option only when every remaining action would hurt you.
+4. Recovery on a stat already at 10 is wasted: use Network maintenance instead. The reserve option only when every remaining action would hurt you.
 
 **Main action** (first match wins):
 1. Health 4 or lower at the first Energy observation (before recovery): Lay low and reduce risk.
 2. Not yet promoted: Apply for a key project, whatever the risk position.
 3. Current risk evidence (signal `high` or `crit`, or an incident inside the caution window): Lay low. R alone never counts.
 4. Last quarter end with no review left: Lay low if R is above 0, otherwise Repair a key relationship.
-5. Network 4 or lower, or Dignity is the REC reason, except in a deadline quarter after a C or D: Repair a key relationship.
+5. Network 4 or lower, or Dignity is the REC reason: Repair a key relationship.
 6. Otherwise: Apply for a key project; push Output with 1-point actions, not by swapping the main action.
 
 ## Reference

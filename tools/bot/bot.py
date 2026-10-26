@@ -430,7 +430,7 @@ def p_script(s, m, ctx):
 
     inv = {v: k for k, v in CODES.items()}
     args = [f"M={m}", f"L={lvl}", f"H={s['health']}", f"D={s['dignity']}", f"S={s['skill']}",
-            f"N={s['network']}", f"O={s['output']}", f"R={ctx['risk']}",
+            f"N={s['network']}", f"O={s['output']}", f"W={s['wealth']}", f"R={ctx['risk']}",
             f"sig={SIGNAL_NAMES[min(ctx['signal'], 3)]}", f"B={len(ctx['incident_months'])}",
             f"promos={len(ctx['promotions'])}"]
     if ctx["reviews"]:
