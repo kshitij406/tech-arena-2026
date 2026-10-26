@@ -523,3 +523,30 @@ Earlier haiku games scored 20.0 and 30.3 (v3) and 23.2 and 52.2 (v4.1). The back
 **v4.7-A (paid): dismissed at M24**, 17.73, grades C C D D, never promoted, 817,388 tokens/month, USD 0.36. Stuck at L1 with Network and Output at 1 to 3 and Health 4 to 6; "risks piled up" remarks from M11 and an incident at M18. Same outcome as the free haiku test of v4.7 (dismissed at M24 with the same score). Calls per month were lower, as designed (91 calls by M12 against 102 to 105 for v4.2).
 
 **Queue after v4.7-A (Kshitij, 21:08 UTC):** v4.7-B and v4.7-C dropped (recorded as aborted, `dropped: true`); remaining order v4.1-D (running since 21:07), v4.2-C, v4.1-E, v4.2-D under the USD 19 session cap and USD 22 total limit. The running process skips the two v4.7 runs and ends after v4.2-C; a waiter then starts the script that adds v4.1-E and v4.2-D. v4.7 cannot reach 3 runs, so the freeze is between v4.1 and v4.2.
+
+### Round 2 input: why v4.4-A and v4.7-A failed early (analysis, 26 Oct about 21:30 UTC)
+
+Question: v4.4 and v4.7 both removed REC after a C grade, and both died at M24. Is that the common cause? Compared months 1 to 12 of v4.4-A and v4.7-A with v4.1's two paid runs (run 1, v4.1-C), and Output-costing story choices before M6 for all six queue-era paid runs. Highest values seen at L1 in these runs: Skill 9, Network 7 (briefly; 3 at every review), Output 3.
+
+| Run | Modes at quarter ends M3/M6/M9/M12 | Energy and main, M3 to M12 | Going into M6 review (S/N/O, H) | M6 | Going into M12 review | M12 | Risk remarks M1 to M12 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| run 1 (v4.1) | REC(N2), REC(C), BAL, BAL | HR/NM/PR mixes, key project every quarter | 9/3/3, H8 | C, promoted | (L2) | B, promoted | "some risk" M3 to M5 and M10 to M12 |
+| v4.1-C | REC(N2), REC(perf warning), REC(risk), REC(perf warning) | same, except Defuse + Lay low at M9 | 9/3/3, H7 | C, promoted | (L2) | C | calm except "some risk" M8 and M9 |
+| v4.4-A | BAL, then "C-grade" written in the mode slot | same mixes, key project every quarter | 9/3/3, H6 | C, **not promoted** | 9/3/3, H8 | C, promoted | **"risks have piled up" at M4**, "some risk" M5 and M6 |
+| v4.7-A | REC(H4), PUSH, BAL, REC(risk) | same mixes (Defuse at M12), key project every quarter | 9/3/**2**, H7 | C, **not promoted** | 9/**2**/3, H6 | C, not promoted | **"risks have piled up" at M2, M11, M12** |
+
+Output-costing story choices before the M6 review (15 story choices each): promoted at M6: run 1 **1**, v4.1-C **0**, v4.2-B **1**; not promoted: v4.2-A **2**, v4.4-A **2**, v4.7-A **2**. 6 of 6 consistent.
+
+**Conclusion: removing REC after a C is ruled out as the common cause.**
+1. Both failures began at the **M6 review, before any C grade existed**: the first C arrives at that review, so the C rule cannot have acted yet. v4.2-A, which keeps REC after a C, missed the M6 promotion the same way.
+2. The quarterly plan was the same in all four runs for M1 to M12: top-ups, recovery and a key project every quarter. Mode differences (REC(C) in run 1, mostly REC in v4.1-C, BAL or PUSH in v4.7-A) did not change it, and the run that spent the most quarters in REC (v4.1-C) was promoted.
+3. What the failing runs share instead:
+   - **Output lost in story choices before the first review.** Two Output-costing choices before M6 left Output one below its L1 high at the review, or used up the margin (v4.7-A Output 2; v4.2-A Output 2). Every run with at most one such choice was promoted at M6.
+   - **Risk remarks at their worst ("risks have piled up") near a review.** v4.4-A had all growth stats at their L1 highs at M6 but had that remark two months earlier, and was not promoted; it was promoted at M12, with the same stats and milder remarks. v4.7-A had it at M11 and M12 and missed M12 as well.
+   - **Once the M6 promotion is missed, L1 limits cap the growth stats**, so further reviews give C or D. The later deaths had different immediate causes: v4.4-A a second incident (risk misread, safety net removed); v4.7-A dismissal after repeated weak reviews.
+4. Not isolated by this data: v4.4 and v4.7 also removed REC for Network 2 or lower and for performance warnings, which v4.1's successful runs used often early on (REC(N2) at M3 in both, REC(perf warning) in v4.1-C). Those triggers steer story choices towards cooperative or visible options. They may help keep Network and Output at their limits, but six runs cannot separate that effect.
+
+**Round 2 candidates from this (not applied):**
+1. Before the first review, treat Output as protected in story choices whenever it is at its observed high: strike options that may cost Output even if they help something else. The existing growth filter says this, but the agent's "may cost" judgement let two such choices through in each failing run.
+2. Treat "risks piled up" or worse in the three months before a review as review-critical: Defuse at the deadline quarter and only low-risk story options until the review.
+3. Keep v4.1's REC triggers for low Network and performance warnings (they were in the runs that were promoted early) and test changes to them only with several paid runs.
