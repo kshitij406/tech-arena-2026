@@ -16,6 +16,9 @@ OUTPUTS="$VENDOR/.career_sim_runner/career_emu/outputs"
 WT="$(dirname "$REPO")/TechArena-variants"
 RESULTS="$REPO/results/run_queue.jsonl"
 LOGDIR="$REPO/results/logs"
+# Daily spend cap (UTC day, runner-reported cost). Run 1 (2026-10-26, USD 0.86) ran outside the queue.
+DAY_CAP_USD=10
+OUTSIDE_SPEND="2026-10-26:0.86"
 # run_id version commit
 QUEUE=(
   "v4.2-A v4.2 04d24c1"
@@ -30,6 +33,26 @@ exec 9>"$LOGDIR/run_queue.lock"
 flock -n 9 || { echo "$(date -u +%FT%TZ) another run_queue.sh is running; exiting"; exit 1; }
 
 log() { echo "$(date -u +%FT%TZ) $*"; }
+
+over_budget() {  # true if today's spend plus the costliest run so far would pass the daily cap
+  python3 - "$RESULTS" "$DAY_CAP_USD" "$OUTSIDE_SPEND" <<'EOF'
+import json, sys, time
+results, cap, outside = sys.argv[1], float(sys.argv[2]), sys.argv[3]
+today = time.strftime("%Y-%m-%d", time.gmtime())
+try:
+    lines = [json.loads(l) for l in open(results) if l.strip()]
+except OSError:
+    lines = []
+costs = [r.get("cost_usd") or 0 for r in lines if not r.get("placeholder")]
+spent = sum(r.get("cost_usd") or 0 for r in lines if not r.get("placeholder") and str(r.get("ended", "")).startswith(today))
+day, _, amount = outside.partition(":")
+if day == today:
+    spent += float(amount)
+est = max(costs + [2.5])
+print(f"spent today USD {spent:.2f}, next run estimate USD {est:.2f}, cap USD {cap:.2f}", file=sys.stderr)
+sys.exit(0 if spent + est > cap else 1)
+EOF
+}
 
 finished() {  # true if RUN_ID has a done or aborted line that is not a placeholder
   python3 - "$RESULTS" "$1" <<'EOF'
@@ -74,6 +97,10 @@ trap 'ln -sfn ../../solution "$VENDOR/solution"; stop_jiuwen' EXIT
 
 for entry in "${QUEUE[@]}"; do
   read -r id ver commit <<<"$entry"
+  if over_budget; then
+    log "daily cap: USD $DAY_CAP_USD would be exceeded by the next run; stopping (rerun tomorrow to resume)"
+    break
+  fi
   if finished "$id"; then
     log "$id: already done or aborted in results, skipping"
     continue
