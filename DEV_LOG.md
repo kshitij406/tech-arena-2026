@@ -478,3 +478,12 @@ Output-costing story choices in the three months before each review: v4.2-A 2, 3
 **v4.6** (branch `v4.6`, `d7206d3`) = v4.5 rewritten to the published Skill-authoring patterns (Anthropic best-practices page, anthropics/skills, obra/superpowers, addyosmani/agent-skills; researched by a subagent): every rule kept, each rule in exactly one Skill with pointers elsewhere, explanation removed, descriptions cut to "does X, use when Y", tables over prose. 4,129 to 2,715 words (-34%), about 0.7M tokens per run. state-assessment's near-limit table was folded into the rules it duplicated (REC, Step 6, the performance push, the Energy and main-action rules); only the wealth and skill responses stay as "Other responses". Measuring and safety now live only in career-run-loop. No reference-file split: on this platform each file read is an extra model call that resends the whole history (150k to 250k tokens mid-game), so moving text out only pays off for text that is almost never needed. Design doc updated.
 
 Free tests (claude-haiku `skill-tester`, dev server, no key) are running for v4.5 and v4.6. Kshitij approved one extra paid run today: v4.6-A is queued after v4.4-A, and today's cap is USD 12 (override for 2026-10-26 only).
+
+**Free tests (claude-haiku `skill-tester`, dev server, not the official platform; one game each):**
+
+| Version | Months | Score | Level | take_action errors | Tool calls |
+| --- | --- | --- | --- | --- | --- |
+| v4.5 (`b9efffd`) | 48, completed | 62.89 | L5 | 0 | 390 |
+| v4.6 (`d7206d3`) | 48, completed | 71.22 | L5 | 0 | 393 |
+
+Earlier haiku games scored 20.0 and 30.3 (v3) and 23.2 and 52.2 (v4.1). The back-to-back Energy purchases worked in both games, and the shortened v4.6 Skills lost no rule that the game needed. Haiku is a mechanics gate, not a predictor of the DeepSeek score.
