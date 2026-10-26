@@ -1,43 +1,47 @@
-# Morning summary (Monday 26 October, after review)
+# Morning summary (Tuesday 27 October)
 
-No paid runs, **USD 0 spent** (key not yet received). All nine review items are done. `main` now has one squashed commit; `overnight-2026-10-26` is kept unchanged until you confirm.
+**Round 1 is frozen and packaged: Skills v4.1, tag `round1` (`70d4439`). Only the video is missing.** Round 1 cutoff: 24:00 UK on Tue 27 Oct (00:00 GMT 28 Oct). Plan: upload by **22:00**.
 
-## Dates
+## Freeze decision
 
-Round 1 cutoff is **24:00 Tuesday 27 Oct (00:00 GMT 28 Oct)**, not tonight. Plan: paid runs today and Tuesday morning, Skill freeze 17:00 Tue, video Tue evening, upload by 22:00 Tue. Final deadline is settled: before 00:00 GMT 2 Nov (end of 1 Nov). Fixed in `RUN_PLAN.md` (new dates table), `DISCOVERY.md`.
+Rule (Kshitij, 26 Oct): estimated version score = 0.8 × mean live score + 0.1 × mean token score (document quality treated as equal); at least 3 runs per candidate; highest wins; within 3 points, fewer early deaths wins. Token score is capped at 50 for a run that ends before month 48 (competition rules).
 
-## What changed in the Skills (v2.1 → v3)
+| Version | Commit | Runs | Live scores | Mean live | Min live | Completed 48 months | Mean token score | Estimated version score |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **v4.1** | `e0e89bf` | 4 | run 1 72.29, C 60.90, D 56.59, E 71.84 | **65.41** | 56.59 | 4 of 4 | 60.0 | **58.33** |
+| v4.2 | `04d24c1` | 2 | A 47.43, B 66.62 | 57.03 | 47.43 | 2 of 2 | 61.0 | 51.73 |
+| v4.7 | `ee91fe1` | 1 | A 17.73 | 17.73 | 17.73 | 0 of 1 | 50.0 | 19.18 |
 
-- **Cue table rewritten** as generic option types in our own words (principled, cooperative, developing ability, effortful or ambitious, open delivery, passive, hostile, risk cue, costs money). Risk cue = shortcut, cover-up, bending rules, blame-shifting, "bet it won't happen". Measured frequencies ("often", "sometimes") are gone. All 9 rows changed; before and after are in `DEV_LOG.md` (v3).
-- **Risk-signal reading** is now severity-based. The old line paraphrased a dev HR remark.
-- **Schedules → state.** Skill learning plus Health recovery now applies "after the opening quarters, while Health is 6+ and no lower than at the last quarter end, and no risk or performance warning since then" (was "from month 9"). High-intensity work: "after leaving the entry level" (was "after month 12"). "Two windows at the same level" → "no promotion while `duration_in_level` passes a year". Only the published calendar (quarters, reviews, month 48) remains. Every Skill says its numbers and time windows are our margins.
-- **Rule sources audited** (a/b/c/d table in `DEV_LOG.md`). Dev-only claims are removed or made conditional: "grades follow level", "first review often weak", "story choices are the main risk source", "stats drop at promotion", "Fight for resources causes friction". The two run endings ("repeated weak reviews", "second blow-up") are cited to the in-game handbook, and the agent is told to confirm them there. "Two D grades" was never in a Skill.
+Only v4.1 reached 3 runs; it also leads on every column except token score, and its weakest run is close to v4.2's mean. **Frozen: v4.1.** Not candidates: v4.3-A 55.12 (terse cap had no effect), v4.4-A 22.25 (trust crisis at month 24), v4.6 (never ran: invalid front matter). Stopped or dropped runs are listed in `results/run_queue.jsonl` with reasons: v4.4-B (started by mistake), v4.2-C (false watchdog abort, since fixed), v4.2-D and v4.2-E (after the freeze), v4.7-B and v4.7-C (after v4.7's two early deaths).
 
-## Benchmark: v2.1 (`skillv6`) vs v3 (`skillv7`), bot, no model
+**What decides scores** (DEV_LOG, Round 2 input): the month-6 promotion. Every run with at most one Output-costing story choice before month 6 was promoted then; every run with two was not (6 of 6). Removing recover mode after a C grade was ruled out as the cause of v4.4's and v4.7's early deaths.
 
-| Policy (200 games each, run together) | Completed | Mean score | Score excl. event-caused | Dismissed | Trust crisis | Promotions/game | Skill-learning quarters/game |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| v2.1 `skillv6` | 52% ±4 | 44.7 | 48.7 | 56 | 39 | 2.30 | 1.96 |
-| **v3 `skillv7`** | **52% ±4** | **44.9** | **50.1** | 49 | 45 | 2.32 | 1.04 |
+## Spend
 
-**No loss: adopted.** The state gate halves Skill learning without hurting completion or promotions. Caveat: the same v2.1 policy completed 63% overnight and 50% in this batch, so differences under about 10 points between 100-game batches are noise.
+USD **12.63** spent, including run 1 and estimated costs of stopped runs; **USD 37.37 left**. Guards: USD 19 for 26–27 Oct, USD 22 total, USD 28 kept for Round 2 and the final. scripts-v5-A (below) runs inside these limits.
 
-## Checks
+## Round 1 checklist (today)
 
-- `validate`: only failure is the empty `presentation.mp4`. Skills are 843 to 1,120 words.
-- `tools/devtext_scan.py solution` (new, reusable): clean. No 5-word dev sequences, event titles or long bot keywords. The remaining overlaps are ordinary English plus "shortcut", "cover" and "blame", which name the categories you specified.
-- Full-history secrets scan: no key patterns; no `.env` ever tracked; local `.env` values are absent from history.
-- `tools/play_agent.sh --dry-run`: the whole pipeline (ingest, analysis, game-log view) ran on a bot game in runner format. The real `make play` step is untested. Also fixed: if `make play` failed early, the script used to analyse the previous run's folder.
-- `RUN_PLAN.md`: run 1 analysis order is (1) story choices that cost Health or added risk, and Skill adherence, (2) tokens per month and cost, (3) malformed or wasted calls, with commands.
+1. **Record the clips.** `VIDEO_SCRIPT.md`: Part 1 Kshitij (opening, Q1, Q2, about 4.7 min), Part 2 Rutvi (Q3 to Q5, close, about 4 min). The script now describes v4.1 only. English, no event titles or dev numbers.
+2. **Stitch** Part 1 then Part 2 (under 10 minutes), export as `presentation.mp4`, and copy it over the empty placeholder at `~/TechArena/solution/presentation.mp4`.
+3. **Check that nothing else changed:** `cd ~/TechArena && git diff --stat round1 -- solution` must print nothing (the video is not tracked by git).
+4. **Validate** (use the absolute path; the vendor `solution` link may point at a test worktree):
+   `cd ~/TechArena/vendor/techarena-career-sim && uv run python -m career_sim_runner validate --submission /home/kxitiz/TechArena/solution` → `overall_ok=True`.
+   Dev-text scan: `cd ~/TechArena && python3 tools/devtext_scan.py solution` → clean.
+5. **Zip** with one top-level `solution/` folder:
+   `cd ~/TechArena && rm -f php-security-round1.zip && zip -r php-security-round1.zip solution -x '*/__pycache__/*' '*.DS_Store'`
+6. **Unzip-check:** `rm -rf /tmp/r1check && mkdir /tmp/r1check && unzip -q php-security-round1.zip -d /tmp/r1check && ls /tmp/r1check` (only `solution`), then rerun step 4 on `/tmp/r1check/solution` and confirm `presentation.mp4` plays and has the right length.
+7. **Upload** the ZIP on the contest site **by 22:00** (cutoff 24:00). Note the upload time in `DEV_LOG.md`.
 
-## Repo cleanup
+## scripts-v5 (platform test, running)
 
-`.gitignore` now covers `.env.*`, `logs/`, `.career_sim_runner/`, the bot CSV and regenerated drafts. Deleted: `MECHANICS_DRAFT.md`, `PROGRESS.md` (overnight auto-output, now written to `tools/bot/results/`), the mock-era test outputs in `eval/runs/` and `logs/`. The README has a submission vs development section.
+- **scripts-v5-A** at `3fa811a` started 23:13 UTC on 26 Oct. The question is whether DeepSeek calls the quarter planner script and follows it. The watchdog stops the run if the quarter ends at months 3, 6 or 12 don't show exactly one `plan_quarter.py` call with the Energy bought as printed. Result: *pending* (filled in below when it finishes).
+- **scripts-v5-B** is on hold until the scripts session reports a "script-best" commit; it then runs at that commit under the same guards.
+- Context: the bot benchmark rerun after the correction (exp_s5c) scored the script policy below the v4.1-equivalent rules (44.4 vs 46.7 mean, 48% vs 54% completed). scripts-v5 is a Round 2 candidate at most.
 
-## Needs your decision
+## Open for Round 2 (DEV_LOG "Round 2 input")
 
-1. **Paid run 1 approved** for when the key arrives (put it in `vendor/techarena-career-sim/.env` yourself).
-2. **Squash commit on `main`.** It leaves out the Checkpoint commit's MECHANICS_DRAFT, PROGRESS and CSV, but **keeps** its two small tables `tools/bot/results/exp1_summary.md` and `exp2_summary.md`, because DEV_LOG and MECHANICS cite them. Say if you want those out too. Pushed. `overnight-2026-10-26` stays on the remote until after 2 November.
-3. **Done after review:** pre-release setup deleted (`docs/design.md`, `skills/`, `mock_env/`, `eval/`, `scripts/`, handover note). Search guard added (`.ignore`, `.rgignore`, `CLAUDE.md`). Also deleted: `config/`, `requirements.txt`, root `.env`/`.env.example`, `docs/notes/day-one-checklist.md`. The only `.env` is `vendor/techarena-career-sim/.env`.
-4. **Pre-publication only:** scrub the `tools/bot/bot.py` keyword lists (now including the new `PERF_WARN`) and `docs/brief/`.
-5. **Process note:** one unfiltered `grep` this morning walked `tools/bot/runs/`, which holds the engine's per-game state DBs. Nothing was printed or used; it's logged in DEV_LOG.
+1. Protect Output in story choices before the first review when it is at its observed high.
+2. Treat "risks piled up" or worse in the three months before a review as review-critical.
+3. Keep v4.1's REC triggers for low Network and performance warnings unless several paid runs say otherwise.
+4. Stop prevention: v4.2's "every reply ends with a game tool call" reduced the mid-run stops but did not remove them; v4.1 relies on observe-instead-of-ending and the runner's re-prompts (4 stops in some runs, never fatal).
