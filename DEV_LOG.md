@@ -444,3 +444,25 @@ Approved by Kshitij after v4.2-A (47.43): from M6 to M17 the agent sat in REC(C)
 quarterly-plan trimmed to 1,095 words (Step 1 now points to state-assessment; two "Across the 48 months" lines shortened). Design doc updated. Validate: only `presentation.mp4` fails; dev-text scan clean.
 
 **Queue updated.** `tools/run_queue.sh` was replaced by rename (the running process keeps its own copy): queue v4.2-A, v4.3-A, v4.2-B, v4.4-A, v4.1-C, v4.4-B; the skip check ignores lines marked `"placeholder": true`. A detached waiter starts the new script when the old process (PID 605566) exits after v4.2-B.
+
+### Why run 1 was promoted at M6 on a C and v4.2-A was not (analysis, 2026-10-26)
+
+**State going into the M6 review** (last observation of M5; the review is applied at the start of M6, before the M6 quarter end):
+
+| | Health | Dignity | Skill | Network | Output | Wealth | Risk remarks M1 to M5 | Incidents | HiddenRisk from reported quarterly effects | Grade | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Run 1 (v4.1) | 8 | 10 | 9 | 3 | **3** | 2 | "some risk, not serious" M3 to M5 (after the M2 restructure hint) | 0 | 0 | C | **L1 to L2** |
+| v4.2-A | 9 | 10 | 9 | 3 | **2** | 2 | none | 0 | 0 | C | stays L1 |
+
+- Energy and main actions in M1 to M6 were the same in both: M3 Health recovery, Network maintenance, Prepare report materials, key project; M6 the same set. So the quarterly plan did not cause the difference.
+- The only visible difference is **Output 3 vs 2**. 3 is the highest Output either run ever showed at L1 (Skill 9 and Output 3 were never exceeded at L1 in either run), so run 1 entered the review with all three growth stats at what look like the L1 limits; v4.2-A was one Output point short. A low risk remark did not stop run 1's promotion.
+- Where v4.2-A lost the point: M4 "take on part of a colleague's work to thaw the relationship" (Output -1, Health -1, Dignity -1, Network +2), chosen in REC(N1), i.e. the Network trigger, and nothing afterwards rebuilt Output before the review. Run 1 also lost an Output point in M4 but regained it in M5 through a cooperative option that happened to add Output.
+- Story types: both runs chose mostly principled and cooperative options. v4.2-A took more relationship-repair and boundary-setting options under REC(N) and REC(H) (6 of 17 story choices in M1 to M5 were made in REC vs 6 of 17 in run 1, but v4.2-A's REC(N1) choice was the one that cost Output).
+
+**Across all reviews** the same tendency holds: a promotion came when Skill, Network and Output entered the review at or near the highest values seen at that level (run 1 at M6, M12, M24, M42; v4.2-A at M24 and M48), and missed reviews had at least one growth stat short (v4.2-A M6 and M12 Output or Skill one short; M30 to M42 Output 9 to 11 against 16 at the same level). One exception: v4.2-A was promoted at M18 with Output one short (after 18 months in the level). This matches the bot finding (all three growth stats at the level limit at the review). The per-level values are dev data and stay out of the Skills; the Skills keep the in-run "still rising" test.
+
+Output-costing story choices in the three months before each review: v4.2-A 2, 3, 2 before M6, M12, M18 (run 1: 1, 0, 1). v4.2-A also replaced the key project with Lay low at M27, M30, M33 and M36 (risk remarks), and Output fell from 16 to 6 over those quarters, so the M30 to M42 reviews passed without a promotion.
+
+**What REC(C) changed in v4.2-A's quarterly actions, M6 to M17.** The agent was in REC(C) at every quarter end from M6 to M15 and bought Network maintenance, Prepare report materials and Health recovery plus the key project each time. Under BAL the v4.2 rules give: M6 (opening quarter, not a deadline quarter) steady default, effectively the same purchases; M9 and M15 (deadline quarters) the top-up, the same purchases; **M12 (build quarter) the growth default: Skill learning plus Health recovery instead of Network maintenance and Prepare report materials**; key project as main action in all four (before the first promotion it is always the key project). So REC(C) changed the Energy plan in one quarter only, and with Skill at its apparent L1 limit that Skill learning would have added nothing. The visible effect of REC(C) was in story choices (the REC mode rule protects "the stat behind REC" instead of the weakest growth stat), and in keeping the agent in a recovery frame for 12 months. v4.4 removes REC for grades, Network and Wealth, and adds the capped rule so spare Energy goes to Dignity and Health when growth actions add nothing.
+
+**Possible next change (not applied, not approved):** before each review, protect the growth stat that is below its observed level limit in story choices (extend the growth filter from "until the first promotion" to "in the deadline quarter's three months, every level"). Evidence above: Output-costing story choices before reviews in both runs.
