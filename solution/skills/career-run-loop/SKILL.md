@@ -28,7 +28,7 @@ Every decision follows these steps. Steps 1 and 5 are the only game tool calls, 
 1. Call `observe(session_id)`.
 2. Read the `events` text. If it shows anything new (grade, promotion, warning, risk remark, incident), update your state with `state-assessment`.
 3. **Mode check**: take the mode from `state-assessment` Step 2 (REC, BAL or PUSH) and the risk signal from the most recent risk remark only.
-4. Find the phase (table below) and decide with the Skill it names. Write **one short line** of reasoning.
+4. Find the phase (table below) and decide with the Skill it names. Run its steps silently and write **one decision line** (under 25 words): no option-by-option analysis, tables, status or restated observation.
 5. Call `take_action(session_id, choice, notes)` with a note in the schema below.
 
 Rules:
@@ -85,7 +85,7 @@ The game is over only when `observe` shows `alive: false` or `failed: true`, or 
 
 ## Token discipline
 
-Every word you write is resent on every later call. Keep reasoning to one line per decision. Do not restate the observation or explain the rules back.
+Every word you write, reasoning included, is resent on every later call. Each reply is one decision line plus the tool call, nothing else. Do not restate the observation, list the options or explain the rules back.
 
 ## Safety
 

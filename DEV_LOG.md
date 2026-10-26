@@ -406,3 +406,7 @@ Approved by Kshitij. Wording only; no new strategy.
 | New risk cue: dealing with known wrongdoing privately or informally instead of through the proper channel | event-choice cue table | Risk remarks rose for three months after such a choice |
 
 Design doc `skills_design.md` updated to match. quarterly-plan Step 4 lines 2 and 3 merged to stay under 1,100 words. Validate: only `presentation.mp4` fails; dev-text scan clean.
+
+### v4.3 (branch `v4.3`, 2026-10-26 evening): v4.2 plus the terse reply cap
+
+Candidate only; `main` stays on v4.2 until the comparison runs decide. One change on top of v4.2: career-run-loop Turn protocol step 4 and Token discipline (run the Skill steps silently; each reply is one decision line under 25 words plus the tool call; no option-by-option analysis, tables, status or restated observation), and the event-choice Steps heading ("silently; write only the decision line"). Run 1 evidence: take_action replies averaged 656 tokens and were 41.9% of all tokens; the visible Chinese summaries also caused the 4 turn ends. Validate: only `presentation.mp4` fails; dev-text scan clean.

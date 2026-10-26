@@ -7,7 +7,7 @@ description: Chooses one option for a monthly story event in the Career Survival
 
 Story events give a situation and two to four options. Effects are not shown before you choose, and they are real trade-offs: an honest or helpful option can still cost Health, Network or Output. Decide from the text in front of you, never from recognising a particular event. Story events come up to three times a month while recovery comes only at quarter ends, so every story choice can move your stats and your hidden risk.
 
-## Steps (do every step, in order)
+## Steps (do every step, in order, silently; write only the decision line)
 
 1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next.
 2. **Read every option** and estimate its effect on each stat with the cue table below.

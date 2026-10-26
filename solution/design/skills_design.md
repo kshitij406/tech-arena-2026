@@ -31,7 +31,7 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 - When to measure (`check_latest_logs` with a small count) and when not to (never the full log resource).
 - Error recovery: observe, retry once, then the safest valid option; never `new_game`.
 - End detection from the game's own flags; never stop before it.
-- Token discipline: one line of reasoning per decision.
+- Token discipline: the Skill steps run silently and each reply is one decision line (under 25 words) plus the tool call, because every reply, reasoning included, stays in the history and is resent on every later call.
 
 **Uses.** The observation structure, tool results, the other Skills' outputs.
 
