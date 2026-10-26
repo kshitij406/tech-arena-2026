@@ -106,3 +106,20 @@ The corrected script is level with the v4.1 rules: −2.3 points, about 1.2 stan
 - Abort rules: RUN_PLAN.md §3 as for every run, **plus**: at the M3 quarter end the run log must show exactly one planner `bash` call (`python3 …/quarterly-plan/script/plan_quarter.py …`) and the Energy actions bought in the printed order. If either is missing, abort.
 - Also check at M6 and M12: one planner call per quarter end, no `ERROR=` lines (an error is allowed once, with the fallback used for that quarter end only), mode slot only REC, BAL or PUSH.
 - Compare against v4.1's runs on: missed deadline top-ups, mode-slot violations, tokens per month (expected about +4.4%), promotions and score.
+
+## 10. Ablation of the removed additions (`exp_s5d`, bot, free; stopped early at Kshitij's request)
+
+Baseline: the corrected script (3fa811a). Each variant switched one removed addition back on through temporary switches (now removed). New bot input for all 8 policies: `warn=risk` when an HR message names risk (before, the bot passed only `warn=perf`, so addition 1 could not fire); it stays in the bot only. So this baseline is not comparable with exp_s5c. The run was stopped at 1,267 games; the table uses the 157 seeds (1000–1156) every policy finished, and the change column compares the same seeds.
+
+| Policy | Completed | Mean score | Change vs baseline | Promoted by M12 | Trust crises | Dismissed |
+|---|---|---|---|---|---|---|
+| baseline | 55% | 47.8 ±1.6 | — | 66% | 27 | 42 |
+| 1. Defuse on a risk warning | 57% | 47.5 | −0.3 ±2.3 | 62% | 28 | 39 |
+| 2. Spare Energy to Health/Dignity when growth stats look capped | 59% | 49.8 | +2.0 ±2.2 | 75% | 32 | 33 |
+| 3. Top-ups in the build quarter after a D | 52% | 46.9 | −0.9 ±2.5 | 69% | 39 | 37 |
+| 4. Leftover points to Output after a C | 55% | 47.2 | −0.6 ±2.4 | 65% | 27 | 42 |
+| 5. No Repair in a deadline quarter after a weak grade | 52% | 45.8 | −2.0 ±2.3 | 63% | 31 | 43 |
+| 6. Skill/Output points only while below the observed limit | 57% | 48.2 | +0.3 ±2.4 | 69% | 26 | 41 |
+| 7. Energy rule 1 fix (falling stat above 5: recovery on it) | 58% | 48.4 | +0.6 ±2.2 | 69% | 32 | 32 |
+
+Conclusion (Kshitij): none of the additions separates from noise and the quarterly phase is not our bottleneck. script-best and its benchmark were not built or run. The script stays exactly at 3fa811a's behaviour (no additions). scripts-v5 is parked as a Round 2 option.

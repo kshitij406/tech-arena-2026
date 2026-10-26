@@ -437,8 +437,9 @@ def p_script(s, m, ctx):
         args += [f"G={ctx['reviews'][-1]['grade']}", f"GM={ctx['reviews'][-1]['month']}"]
     if ctx["incident_months"]:
         args.append(f"inc={ctx['incident_months'][-1]}")
-    if ctx["perf_warning"]:
-        args.append("warn=perf")
+    warned = [w for w, on in (("perf", ctx["perf_warning"]), ("risk", ctx.get("risk_warning"))) if on]
+    if warned:
+        args.append(f"warn={','.join(warned)}")
     if prev:
         args += [f"q1={note(prev)}", f"lastE={','.join(inv[a] for a in prev['energy'] if a in inv)}"]
     if len(qs) > 1:
@@ -622,6 +623,8 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
             lvl_now = hr_level(txt)
             if lvl_now is not None:
                 ctx["signal"] = lvl_now
+                if lvl_now >= 1:
+                    ctx["risk_warning"] = True  # an HR message naming risk: the agent's "risk" warning
             if any(k in txt.lower() for k in PERF_WARN):
                 ctx["perf_warning"] = True
             if "landmines" in txt.lower():
@@ -666,6 +669,7 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
             ctx["plan"] = None
             ctx["just_promoted"] = False
             ctx["perf_warning"] = False
+            ctx["risk_warning"] = False
         else:
             rec["story_decisions"] += 1
             if events == "first":
