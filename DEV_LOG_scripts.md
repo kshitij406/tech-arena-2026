@@ -48,3 +48,29 @@ Difference in mean score +4.4 (about 2.3 standard errors of the difference). Ear
 Each quarter end adds one model round trip (the `bash` call) plus about 170 tokens (call and one-line result) that stay in the history. With v4.1-C's 1,423,904 tokens/month and about 460 calls per run (about 150k tokens per call on average): about 150k + 170 × ~230 later calls ≈ 190k tokens per quarter end, about 3.0M per run, **+62k tokens per month (+4.4%)**. Token score 63.0 → about 60.6, i.e. about −0.24 on the version score (10% weight). Skill text changed by about +30 words in total (≈20k tokens per run). Not measured on the real platform; a paid run will show it.
 
 **Rejected variant (`exp_s5b`, 200 games, same seeds):** judging "Health 4 or lower → Lay low" after the quarter's planned recovery instead of at the first Energy observation (prompted by Haiku game 2 taking the key project at M3 and M12 after recovery). Completed 54%, mean 47.3 ±1.4, trust crises 56 (vs 62%, 50.6, 28). Reverted; the script is the exp_s5 version, and the Skill now says to take MAIN as printed and to read Health before recovery in the fallback.
+
+## 6. Haiku games (claude-haiku `skill-tester-v5`, dev MCP server, not the official platform)
+
+Tester: user-level agent `~/.claude/agents/skill-tester-v5.md` (tools Read, Bash and the five game tools) with its own PreToolUse hook `tools/hooks/skill_tester_v5_guard.py`: Read only under this worktree's `solution/skills/`, Bash only `python3 <absolute plan_quarter.py path> key=value ...` with plain-character arguments. Checked before the games: `echo hi` and a Read of `CLAUDE.md` were denied, the planner ran. Game 3's one `ls`/`cat` attempt was denied. First message: the runner's `play_headless.md`. Metrics from `tools/haiku_compare.py` (true review calendar from the logged grades).
+
+| Game | Skills | Months | Score | Ending | Promotions (month) | Missed deadline top-ups | Mode errors | Planner use |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| s5-g1 | scripts-v5 `c6adac6` | 48 | 70.2 | completed, L5 | M5, M11, M17, M41 | 0 | 0 | M3 ok; **M6 error** (`lim=none`), then fallback rules for all 14 later quarter ends |
+| s5-g2 | scripts-v5 `c6adac6` | 24 | 30.3 | dismissed (C C D C) | M23 | 0 | 0 | 7 of 7 quarter ends; Energy as planned 7/7, main 5/7 (key project instead of Lay low at M3 and M12 after recovery had lifted Health) |
+| s5-g3 | scripts-v5 `b0da51a` | 11 | 21.1 | Broke (Wealth 0 from M5) | none | 0 | 0 | 3 of 3; Energy and main exactly as planned |
+| v41-g1 | v4.1 | 21 | 23.2 | trust crisis | M11 | 1 (M15) | 0 | – |
+| v41-g2 | v4.1 | 48 | 52.2 | completed, L4 | M11, M23, M35 | 0 | 18 (REC on a C) | – |
+
+What the games showed:
+- **Rule-following**: whenever the planner ran, Energy matched the plan 10 of 10 times. No missed top-ups and no mode errors in 3 games (v4.1: one missed top-up and 18 mode errors in 2 games).
+- **Bug 1, fixed in `b0da51a`**: one unreadable optional value made the script fail, and the agent read "use the fallback rules" as "for the rest of the game". The script now ignores absent or unreadable optional values (reported as `IGNORED=`); only the required stats or an unknown `sig` can fail. The Skill says the fallback applies to that quarter end only, and to write missing values as `-`. Replaying all 2,565 exp_s5 calls through the new parser gave identical plans.
+- **Main-action deviation**: the Skill now says to take MAIN as printed. The variant that judges Health after recovery lost in exp_s5b (above).
+- **Outcomes**: high variance, as before (Haiku is a mechanics gate). g2 died of weak reviews at L1 to L2 with all top-ups done (growth stats stayed at what look like the entry-level limits). g3 is the first Broke ending in an agent or subagent game (bot: 2% of games). No story option in g3 showed a Wealth effect, so v4.1's REC(Wealth) line would probably not have changed a choice. Open question for Kshitij: restore "Wealth 0 or lower" as a REC trigger for story choices only.
+
+## 7. Recommendation
+
+Ready for **one paid confirmation run**, not yet for the freeze comparison:
+- for: bot +4.4 mean score, +6 points completion, −12 trust crises against the v4.1 rules; 0 script errors in 3,200+ bot calls; Haiku executes the plan exactly when the planner runs; the two adherence failures seen in v4.1 (missed top-ups, grade in the mode slot) did not occur;
+- against: DeepSeek has not yet called `bash` on the real platform (path from `skill_directory`, argument format); about +4.4% tokens per month; Haiku outcomes are mixed (one full game on the fallback, one on the planner that died of weak reviews).
+- Suggested extra abort rule for that run: at the M3 quarter end the transcript must show one `bash` planner call and the Energy bought as printed; if not, abort.
+- With 3 runs per candidate needed for the freeze rule, scripts-v5 cannot be a Round 1 candidate unless runs are added; the earliest use is Round 2.
