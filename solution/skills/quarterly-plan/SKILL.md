@@ -1,51 +1,81 @@
 ---
 name: quarterly-plan
-description: Plans the quarter-end turns of the Career Survival Agent game: the 3 Energy points and the one main action, from the mode, review calendar, risk position and shown effects. Use when observe shows the quarterly Energy allocation or main action.
+description: Plans the quarter-end turns of the Career Survival Agent game. It spends the 3 Energy points one action at a time and picks the single main action, using the mode, the review calendar, the hidden-risk position and the effects shown in observe. Use whenever observe shows the quarterly Energy allocation or the quarterly main action (months 3, 6, 9 ... 48).
 ---
 
 # Quarterly plan
 
-Each quarter end gives 3 Energy (unused Energy is lost), then one main action. Bands and windows are our own safety margins, not simulation thresholds.
+At each quarter end you get 3 Energy (unused Energy is lost), then one optional main action. Plan both as one package. All bands and time windows here are our own safety margins on the published scales, not simulation thresholds.
 
-## Step 1: read the state and options
+## Step 1: mode check
 
-1. From `state-assessment`: mode, weakest growth stat, `nextRev`, R, risk signal, caution window, promotions so far.
-2. Use each option's shown `energy_cost` and `status_updates`, not memory. A `HiddenRisk` entry changes R (+ adds, - subtracts). Gains on Health or Dignity at 10 are wasted.
+Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
 
-## Step 2: plan the Energy (first matching rule wins)
+## Step 2: read the options
 
-1. **Health or Dignity in REC**: Health recovery and Mental recovery on the lower one until both are above 5; any point left to Network maintenance.
-2. **Deadline quarter** (`nextRev` 3 months or less away): first Network maintenance if Network is still rising, and Prepare report materials if Output is still rising. "Still rising" = up since the last quarter end, or raised by the last action spent on it (at the first quarter end, both count). Points left: Defuse legacy risk if 2 remain and there is current risk evidence or R is 2+, otherwise recovery for the lower of Health and Dignity. **Performance push** (last grade C or D): points left go to Prepare report materials, and the main action is Apply for a key project.
-3. **Risk** (current risk evidence, caution window, or R 2+): Defuse legacy risk (2) plus Health recovery or Network maintenance (1).
-4. **Just promoted** since the last quarter end: Prepare report materials, Network maintenance, then Health recovery if Health is below 8, else Prepare report materials.
-5. **Growth default**, never in a deadline quarter, only after the opening quarters with Health 6+ and no lower than at the last quarter end and no risk or performance warning since then: Skill learning (2) plus Health recovery (1).
-6. **Capped**: if no growth stat rose when you last spent on it, Mental recovery and Health recovery instead (keeping both high until the promotion is our margin).
-7. **Steady default**: three 1-point actions by need: Health recovery if Health is below 8; Mental recovery if Dignity is below 8; Network maintenance if Network is the weakest growth stat; otherwise Prepare report materials.
+1. Each option shows its `energy_cost` and `status_updates`. Use those numbers, not memory.
+2. A `HiddenRisk` entry is never visible in your stats: add a + to R, subtract a -.
+3. Gains on Health or Dignity already at 10 are wasted.
+
+## Step 3: plan the 3 Energy points (first matching rule wins)
+
+1. **Health or Dignity in REC**: Health recovery and Mental recovery on whichever is lower, until both are above 5; any point left goes to Network maintenance.
+2. **Deadline quarter top-up**. A quarter end is a deadline quarter when `nextRev` is 3 months or less away. Top up first:
+   - Network maintenance if Network is still rising;
+   - Prepare report materials if Output is still rising;
+   - "still rising" means it went up since the last quarter end, or the last action spent on it raised it (at the first quarter end, count both as rising);
+   - then the points left: Defuse legacy risk if 2 remain and there is current risk evidence or R is 2+; otherwise the recovery action for the lower of Health and Dignity.
+3. **Risk** (current risk evidence, inside the caution window, or R 2+): Defuse legacy risk (2) plus Health recovery or Network maintenance (1).
+4. **Just promoted** (a promotion since the last quarter end): Prepare report materials, Network maintenance, then Health recovery if Health is below 8, otherwise Prepare report materials.
+5. **Growth default** (never in a deadline quarter): use it only if all are true:
+   - the opening quarters are over;
+   - Health is 6+ and no lower than at the last quarter end;
+   - no risk or performance warning since the last quarter end.
+   Then: Skill learning (2) plus Health recovery (1).
+6. **Steady default** (anything else): three 1-point actions, in this order of need:
+   - Health recovery if Health is below 8;
+   - Mental recovery if Dignity is below 8;
+   - Network maintenance if Network is the weakest growth stat;
+   - otherwise Prepare report materials.
 
 Hard rules:
-1. Opening quarters (months 3 and 6): no 2-point action that costs Health or Dignity.
-2. High-intensity work only in PUSH, after leaving the entry level, with R 0 and no incident yet, never two quarters running, never if it shows HiddenRisk.
-3. Network maintenance at least every second quarter unless rule 1 took every point.
-4. The reserve option only when every remaining action would hurt.
+1. Opening quarters (the first two quarter ends, months 3 and 6): no 2-point action that costs Health or Dignity.
+2. High-intensity work only in PUSH, after leaving the entry level, with R at 0 and no incident yet, never two quarters running, and never if its shown effects add HiddenRisk.
+3. Never go two quarters in a row without Network maintenance unless rule 1 took every point.
+4. The reserve option only when every remaining action would hurt you.
 
-## Step 3: buy the Energy
+## Step 4: buy the Energy actions
 
-The options and costs do not change while you buy. So plan all points from the first Energy observation, then buy one action per `take_action`, back to back, without observing in between, counting the remaining Energy from the shown `energy_cost`. Stop at 0 or after the reserve option, then observe for the main action. After any `success: false`, observe first.
+1. Buy one action per `take_action`: observe, act, observe, act.
+2. Stop when the observed remaining Energy is 0 or you take the reserve option. The main action phase follows.
 
-## Step 4: main action (first matching line wins)
+## Step 5: choose the main action (first matching line wins)
 
 1. **Health 4 or lower**: Lay low and reduce risk.
-2. **Not yet promoted**: Apply for a key project, every quarter, whatever the risk position.
-3. **Current risk evidence** (never a stale signal or R alone): Lay low and reduce risk.
-4. **Network 4 or lower, or Dignity is the REC reason**, outside a performance push: Repair a key relationship.
-5. **Otherwise**: Apply for a key project.
+2. **Not yet promoted at all**: Apply for a key project. Before the first promotion this is the default every quarter, whatever the risk position (Energy rule 2 handles risk).
+3. **Current risk evidence** (risk signal `high` or `crit` now, or an incident inside the caution window): Lay low and reduce risk. A stale signal or R alone never counts.
+4. **Network 4 or lower, or Dignity is the REC reason**: Repair a key relationship.
+5. **Otherwise**: Apply for a key project, including the deadline quarter, after a weak grade and after a promotion.
 
-A key project adds to all three growth stats, which promotion weighs; push Output with 1-point Energy, not the main action. Take another main action only when its shown effects clearly fix the stat behind REC better (for example rotation when Skill is far behind), check every main action for HiddenRisk, and never skip the main action.
+Notes on the main action:
+- A key project adds to all three growth stats, and promotion weighs all three. Do the Output push with the 1-point Energy actions, not by swapping the main action.
+- Use another main action only when its shown effects clearly fix the stat behind REC better (for example Apply for rotation when Skill has fallen far behind).
+- Check every main action's shown effects for HiddenRisk before taking it.
+- Taking no main action wastes the quarter.
 
-## Step 5: record and adjust
+## Step 6: record
 
-1. Put the plan in the note's reason, for example `E:PR,NM,HR main:KeyProj`. At the next quarter end, compare; if an action did not do what it showed, add ` | L: <action> <effect>`.
-2. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
-3. **Last year**: once the last review that can change the level is near, add no risk; use Defuse, recovery and relationship repair to finish strong.
+1. Every quarterly note uses the run-loop schema. Put the quarter plan in its reason field, for example `… | E:PR,NM,HR main:KeyProj`.
+2. At the next quarter end, compare stats with that note. If an action did not do what it showed, add ` | L: <action> <effect>`.
 
-`reference/public_rules.md` restates the published tables; read it only if you have not seen the employee handbook in this game.
+## Across the 48 months
+
+1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, and aim to be promoted early. Pair Skill learning with recovery only when the growth default applies.
+2. **After a D grade**: our policy is to treat the next review as survival-critical. Push Output and visibility, and avoid optional risk until it has passed. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`).
+3. **Middle years**: each review is a deadline. Grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
+4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
+5. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
+
+## Reference
+
+`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if you have not seen the employee handbook in this game.
