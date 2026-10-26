@@ -18,7 +18,7 @@ Only v4.1 reached 3 runs; it also leads on every column except token score, and 
 
 ## Spend
 
-USD **12.63** spent, including run 1 and estimated costs of stopped runs; **USD 37.37 left**. Guards: USD 19 for 26–27 Oct, USD 22 total, USD 28 kept for Round 2 and the final. scripts-v5-A (below) runs inside these limits.
+USD **13.27** spent, including run 1, scripts-v5-A and estimated costs of stopped runs; **USD 36.73 left**. Guards: USD 19 for 26–27 Oct, USD 22 total, USD 28 kept for Round 2 and the final. scripts-v5-A (below) runs inside these limits.
 
 ## Round 1 checklist (today)
 
@@ -35,7 +35,7 @@ USD **12.63** spent, including run 1 and estimated costs of stopped runs; **USD 
 
 ## scripts-v5 (platform test, running)
 
-- **scripts-v5-A** at `3fa811a` started 23:13 UTC on 26 Oct. The question is whether DeepSeek calls the quarter planner script and follows it. The watchdog stops the run if the quarter ends at months 3, 6 or 12 don't show exactly one `plan_quarter.py` call with the Energy bought as printed. Result: *pending* (filled in below when it finishes).
+- **scripts-v5-A** at `3fa811a` started 23:13 UTC on 26 Oct. The question is whether DeepSeek calls the quarter planner script and follows it. The watchdog stops the run if the quarter ends at months 3, 6 or 12 don't show exactly one `plan_quarter.py` call with the Energy bought as printed. **Result: platform test passed, game lost.** The planner was called exactly once at every quarter end (months 3 to 21) and the Energy bought matched the printed codes every time, so DeepSeek on JiuwenSwarm runs a Skill script through bash and follows it. But the run was dismissed for capability at month 24 (grades C, C, D, D, never promoted, live score 20.40, USD 0.64). Four Output-costing story choices before month 6 left Output at 0 for the first review, the same pattern as every other run that missed the month-6 promotion (now 7 of 7). The planner only covers quarter ends; the weak point is story choices before the first review.
 - **scripts-v5-B** is on hold until the scripts session reports a "script-best" commit; it then runs at that commit under the same guards.
 - Context: the bot benchmark rerun after the correction (exp_s5c) scored the script policy below the v4.1-equivalent rules (44.4 vs 46.7 mean, 48% vs 54% completed). scripts-v5 is a Round 2 candidate at most.
 
