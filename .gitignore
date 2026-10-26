@@ -16,3 +16,15 @@ vendor/
 *.log
 eval/runs/*
 !eval/runs/.gitkeep
+
+# Built submission archives
+dist/
+
+# Bot output: server state and dev dataset text, never published
+tools/bot/runs/
+
+# Video is recorded separately and kept out of git (size)
+solution/presentation.mp4
+
+# Game logs contain dev dataset text: local only
+gamelogs/

@@ -1,0 +1,79 @@
+# Decision report
+
+Team PHP Security, submission `php-career-survival`.
+
+## 1. The decision approach
+
+The run is scored as a whole: an early exit keeps only the state at exit, and the live score is the mean of three runs. So we play for **reliable completion with balanced growth**, not for the best single run. Four priorities, in fixed order:
+
+1. Survive to month 48.
+2. Keep every scored dimension away from persistent weakness.
+3. Climb levels early, because salary grows steeply with level and compounds over the remaining months.
+4. Finish safe: protect health, dignity and risk control in the last year.
+
+Every decision follows the same three steps:
+
+1. **Assess** (`state-assessment`): classify the state into a mode (recover, balanced, push), name the weakest growth stat, read the wellbeing trend, place the turn in the review calendar, and update the hidden-risk position.
+2. **Decide** with the Skill for the decision type: `event-choice` for story events, `quarterly-plan` for Energy and the main action. Both use ordered rules with explicit criteria, so the same state gives the same decision.
+3. **Record**: a fixed-format note on the action carries the state forward.
+
+### Why modes
+
+The published failure directions are all "something stays bad for too long": health reaching zero, dignity staying low, risk accumulating, weak reviews repeating, network or wealth staying at zero or below, skill falling behind. A mode system turns that into behaviour. Recover mode triggers on low values, on trends (two falls in a row) and on warnings, before a limit is reached. It points every decision at the stat in danger. Balanced mode grows the weakest of Skill, Network and Output, because promotion and reviews weigh all three. Push mode spends wellbeing for visible results, and only when wellbeing is comfortable, risk is low and a review is next.
+
+### Why a review calendar
+
+Reviews every six months decide the bonus, promotion and, if weak grades repeat, dismissal. We treat each review as a deadline. The half-year has a build quarter (grow Skill and Network, recover) and a deadline quarter (push Output). A C grade is a warning that puts Output first for the next half-year. A D is an emergency. The opening year has its own goal: leave the entry level at the first or second review, because staying there makes weak grades likely.
+
+### Why a hidden-risk ledger
+
+Risk control is a scored dimension, and accumulated risk is a failure direction. The handbook says a second serious incident ends the run. The risk measure itself is never shown in the stats. The agent therefore keeps its own ledger from what the game does show. It adds the HiddenRisk value printed on each quarterly option it takes. It counts story options it took that read as shortcuts, hiding problems or shifting blame. It reads the risk level implied by the monthly remarks, and it counts incidents. Rising risk triggers Defuse legacy risk and Lay low. After a first incident the rest of the run is played with much more caution.
+
+### Why mostly 1-point Energy actions
+
+The 1-point actions have only positive published effects. The 2-point actions trade Health or Dignity for growth. Health and Dignity start mid-scale, story events can cost them several times a month, and recovery comes only at quarter ends, so the opening has the least margin. The Skills therefore ban 2-point Health or Dignity costs in the first year, gate Skill learning on comfortable Health later, and allow High-intensity work only in narrow conditions.
+
+## 2. Information the approach relies on
+
+**Public documentation.** The time structure, Energy and main action tables, salary by level, review grades and bonuses, promotion windows, failure directions and ending dimensions (restated in `quarterly-plan/reference/public_rules.md` with its source), and the in-game employee handbook.
+
+**In-run feedback, read through the official tools:**
+- visible stats and month, every turn (`observe`);
+- event and option text, read fresh at each decision;
+- the effects shown on quarterly options, including HiddenRisk, read from the observation instead of stored in the Skills;
+- the `events` text: salary, remarks, review grade, promotion notices, warnings, incidents;
+- the exact effect of recent choices from `check_latest_logs`, used after close calls;
+- the agent's own notes, echoed back by `check_latest_logs` after a reset.
+
+The Skills contain no event names, quoted situations, dataset outcomes, unpublished thresholds or score formulas. Their numeric bands, for example "Health 4 or lower means recover", are stated in the Skills as our own safety margins on the published 0 to 10 scales.
+
+## 3. How we developed it
+
+- Read the official documentation and the participation repository. Played the development game through the official MCP tools to learn the interface formats.
+- Built a rule-based test bot that plays the development game through the same five MCP tools, with no model calls. We compared simple quarterly policies (only safe actions, adding Skill learning, key project versus mentorship, pushing Output before reviews, defusing regularly or never) over many games. The conclusions shaped the general rules: protect wellbeing early, treat reviews as deadlines, rebuild after promotion, keep a risk ledger and tighten after an incident, prefer key projects as the default main action. Dataset-specific details from those games stay in our development notes and are not in the Skills.
+- Built a run analyser and a game log that record every game the same way (agent, bot or manual): survival, stat trajectory per quarter, grades, promotions, warnings, the risk ledger, failure cause, tokens per month and cost. Each Skill change is recorded with the log evidence behind it.
+
+## 4. Principal risks and mitigations
+
+| Risk | Mitigation in the Skills |
+| --- | --- |
+| The agent stops before month 48 | Never stop until the game's own end flags; if a turn would end, observe. The manifest instruction repeats this and stays in the system prompt. |
+| Token growth: ~460 calls, history resent every call | Two calls per decision, one line of reasoning, notes under 40 words, logs only after close calls, never the full log, Skills loaded once and kept short. |
+| Stale state or malformed actions | Observe before every decision; one game call per turn; choice numbers only from the current observation; retry once, then the safest valid option. |
+| Hidden risk building silently | Risk ledger in every note; risk cues rejected; Defuse and Lay low on rising risk; much more caution after a first incident. |
+| Early collapse of Health or Dignity | Opening-year ban on 2-point Health or Dignity costs; Health-protective story choices before the first quarter end; recover mode on trends, not only on values. |
+| Repeated weak reviews | Build and deadline quarters; C triggers an Output-first half-year; leaving the entry level early is a stated goal. |
+| Overfitting to the development dataset | No event recognition; cue types instead of event knowledge; numbers read from the run; our bands stated as margins. |
+| Design documents drifting from the Skills | Both documents describe the Skills as submitted and are checked against them before every submission. |
+
+## 5. How the design generalises
+
+The official evaluation uses a different dataset and possibly different parameters. The design is built to adapt:
+
+- **No event knowledge.** Story decisions use the kind of option (honest, cooperative, risky, costly) and the current mode, so new events, new wording and a new order are handled the same way.
+- **Numbers come from the run.** Quarterly effects, including hidden risk, are read from each observation; story effects are measured from the log when it matters. If magnitudes change, the agent's choices change with them.
+- **Trends and warnings, not thresholds.** Recover mode reacts to falling values and to warnings as well as to our own margins. It does not depend on where the simulation's real thresholds sit.
+- **Calendar from the run.** The agent notes when reviews actually arrive and plans the build and deadline quarters from that.
+- **State survives context loss.** The note schema lets the agent rebuild its state from the last log entries, so long or interrupted runs behave the same as short ones.
+
+The main limit is the cue table for story options: it is a prior, not knowledge. If the evaluation dataset uses options whose effects run against their wording, the agent relies on measurement and on recover mode to correct course, which costs some score before it adapts.
