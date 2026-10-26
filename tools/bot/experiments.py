@@ -182,6 +182,12 @@ async def main() -> None:
         PLAN = {p: 80 for p in ("skillv2", "skillv1", "skill", "laylow", "safe", "report", "skillv4", "skillv6")}
     if a.exp == "exp3":  # Skills v3 benchmark: state-based quarterly gates vs v2.1 (seeds 1000+i as in exp1)
         PLAN = {"skillv7": 200, "skillv6": 200}
+    if a.exp == "exp4":  # Skills v4: over-caution fix (v8) vs v3 (v7), then three candidate strategies on top of v8
+        PLAN = {p: 200 for p in ("skillv7", "skillv8", "skillv8a", "skillv8b", "skillv8c")}
+    if a.exp == "exp5":  # candidate a with the redirect to Health, Dignity and risk control, paired with v8
+        PLAN = {"skillv8": 200, "skillv8a2": 200}
+    if a.exp == "exp6":  # candidate b with the risk filter applied first, paired with v8
+        PLAN = {"skillv8": 200, "skillv8b2": 200}
 
     PIDFILE.write_text(str(os.getpid()))
     print(f"killed {kill_orphans()} orphaned processes", flush=True)

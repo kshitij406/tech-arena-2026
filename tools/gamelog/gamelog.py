@@ -142,6 +142,8 @@ def parse_text_log(path: Path) -> dict:
         elif kind == "warning":
             target = rec["incidents"] if any(k in body.lower() for k in INCIDENT_MARKERS) else rec["warnings"]
             target.append({"month": month, "text": body.replace("\n", " ")[:200]})
+        elif kind == "failure":
+            rec["failure_reason_reported"] = body.strip().split("\n")[0]
         elif kind == "ending_score":
             rec["ending"] = parse_ending(body)
         elif kind not in ("system",):
@@ -289,7 +291,7 @@ def index_line(rec: dict) -> dict:
     dims = {d["label"]: d["contribution"] for d in (rec.get("ending") or {}).get("dimensions", [])}
     return {"game_id": rec["game_id"], "source": rec["source"], "label": rec.get("label"),
             "logged_at": rec["logged_at"], "months": rec["months_survived"], "completed": rec["completed"],
-            "score": rec["quantitative_score"], "failure": rec["failure_cause"],
+            "score": rec["quantitative_score"], "failure": rec["failure_cause"], "player": rec.get("player"),
             "grades": "".join(r["grade"] for r in rec["reviews"]),
             "promotions": len(rec["promotions"]), "final_level": (rec["promotions"][-1]["to"] if rec["promotions"] else "L1"),
             "incidents": len(rec["incidents"]), "hidden_risk_quarterly": rec["hidden_risk_from_quarterly"],
@@ -409,10 +411,12 @@ def main() -> None:
     sub.add_parser("scan").set_defaults(fn=cmd_scan)
     p = sub.add_parser("ingest-log")
     p.add_argument("file", type=Path)
-    p.add_argument("--source", default="manual", choices=["manual", "agent", "bot"])
+    p.add_argument("--source", default="manual", choices=["manual", "agent", "bot", "subagent"])
     p.add_argument("--label")
+    p.add_argument("--player", help='who played, e.g. "claude-haiku, not official platform"')
     p.add_argument("--force", action="store_true")
-    p.set_defaults(fn=lambda a: print(index_line(r) if (r := ingest_log(a.file, a.source, a.label, force=a.force))
+    p.set_defaults(fn=lambda a: print(index_line(r) if (r := ingest_log(
+        a.file, a.source, a.label, extra={"player": a.player} if a.player else None, force=a.force))
                                       else "already logged (use --force)"))
     p = sub.add_parser("ingest-run")
     p.add_argument("folder", type=Path)

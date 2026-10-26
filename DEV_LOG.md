@@ -187,3 +187,109 @@ Deleted `.jw/` (old 0.2.5b1 workspace) and the root `.venv`. Re-checked every Ji
 - **Added:** a second loop-guard rule (same reasoning and tool name for 3 rounds), and Skill evolution enabled by default (can append text to Skill descriptions; checked in run 1).
 - **Confirmed:** iteration cap lifted by the task loop, 20 continuations and 7,200 s locally, parallel same-turn tool calls, Skill loading (description always, body via `skill_tool`), `.env` override.
 - **Skill evolution (checked against the participation repo and 0.2.4b3 source):** on by default and left on by the runner. `make play` reinstalls a fresh copy of `solution/skills` into the instance before every run, and evolution can only write to that copy, so `solution/` is safe and no Discord question is needed. Cost: a fixed ~440-word prompt section and six tool schemas on every call, the same for every team. Automatic triggers are off; the only path is the model suggesting an evolution, which needs user confirmation. `play_agent.sh` now warns if the instance copy differs from `solution/` after a run. Evolution is not disabled in config; local runs keep the default config. Details: `DISCOVERY.md` §3.
+
+### Claude subagent test games (2026-10-26, no paid runs, Skills v3 unchanged)
+
+Setup: `.claude/agents/skill-tester.md` with the manifest instruction plus "Load the Skills from …/solution/skills/ and follow them". Tools: the five dev MCP tools (`.mcp.json`, same server settings as the official runner, state in `tools/bot/runs/claude/`) and `Read`. A PreToolUse hook (`tools/hooks/skill_tester_guard.py`, wired in `.claude/settings.json`) limits Read to `solution/skills/` and denies all other tools; verified live. The first message was the runner's `play_headless.md`, verbatim. No continuations were needed.
+
+Caveats: Claude is not deepseek-v4-flash. The subagent also saw this session's MCP server instructions (it ignored them). There is no IDENTITY.md and no JiuwenSwarm system prompt. The player is marked "claude-<model>, not official platform" in `gamelogs/`.
+
+| Game | Player | Months | Score | Grades | Promotions | Failure | Tool calls |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 | claude-haiku | 24 | 20.0 | C C D D | none | dismissed, second weak review | 197 |
+| H2 | claude-haiku | 24 | 30.3 | C C D C | 1 (same review as the dismissal) | dismissed, second weak review | 197 |
+| S1 | claude-sonnet | 48 | 53.7 | C C D B B B B B | 3 | completed | 412 |
+
+S1 dimension contributions: level 12.0, wealth 6.2, health and dignity 15.0, skill 9.5, risk 5.0, network 6.0.
+
+Analysis (game-analyst; key claims re-checked against the records):
+- **Adherence (haiku).**
+  - Notes stayed under 40 words. H1 used the quarterly `Q6 E:…` form instead of the schema in 22 of 72 notes.
+  - Mode was BAL where state-assessment requires REC: risk signal high, or an incident in the last 6 months (H1 M7 to M14, H2 M13 to M15). PUSH was never used, although H2 met it at M7 to M9.
+  - The risk ledger was never used: R stayed 0 even after a story outcome said risk remained (H1 M20). The signal was misread: H1 under-read "piled up" before its M9 incident; H2 kept "high" for 8 months after reassuring remarks, which drove Lay low in Q18 and Q21.
+  - Energy rule order mostly followed, with small slips: the spare point went to Prepare report instead of Network; Skill learning was taken despite a warning. `nextRev` was set one month after the grades actually arrived; deadline quarters were still right.
+- **Story choices.** 9 (H1) and 13 (H2) choices cost Health; at least 7 broke an existing rule. Examples: Health cost with Health 5 or lower (H1 M3, M6; H2 M1, M3, M6), a passive or effortful option in REC (H2 M5), doubling down in a follow-up (H2 M17). The H1 incident was not caused by a visible risk-cue choice. The miss was the main action at Q6, taken under a misread signal.
+- **Why haiku was dismissed.** Never promoted in time; Output and Network stayed low at the entry level. Lay low replaced the key project in 3 of 7 quarters (S1: 2 of 16). Skill learning happened once, and gained nothing visible.
+- **New mechanics** (dev only, added to `MECHANICS.md`): visible growth stats seem capped per level; a C after a D ended a run.
+
+Proposed Skill changes (**not applied; awaiting approval**). General strategy only; no numbers, event text or month schedules.
+
+| # | Proposal | Evidence | Confidence | Needs bot check |
+| --- | --- | --- | --- | --- |
+| 1 | Risk signal = the most recent risk remark. A reassuring remark resets it to none; a remark more worrying than the last one counts at least as high. | H1 under-read before its incident; H2 kept a stale "high" for 8 months, causing 2 needless Lay lows | high | no (wording fix) |
+| 2 | One post-incident window in both Skills: "the next two quarter ends", then normal rules, still refusing risk cues. Today state-assessment and quarterly-plan disagree. | H1 Q15 and Q18 inconsistent plans | high | no (removes a contradiction) |
+| 3 | event-choice: make the Health check a first filter. With Health 5 or lower, strike Health-costing options before applying the mode rule. | 7 breaches of the existing rule across the haiku games | high | no |
+| 4 | One note schema. The quarterly plan goes in the reason field of the standard note (drop the separate `Q6 E:…` form). | H1: 22 off-schema notes | high | no |
+| 5 | Plateau rule: if a growth stat does not rise after a choice that showed a gain for it, treat it as at its limit for this level. Put effort into the growth stats still rising until promotion; skip Skill learning while Skill is not moving. | Story Skill gains of +60 (H1) and +48 (H2) with visible Skill flat for 20 months; H2's Skill learning gained nothing | medium (3 games) | yes |
+| 6 | Before the first promotion, protect the lowest of Network and Output in story choices when an option exists that does not cost it. | S1 reached the entry-level values by the first review and was promoted; both haiku runs never were | medium | yes |
+| 7 | Main action row 2 (Repair a key relationship) only when Network fell since the last quarter end or Dignity is the REC reason; otherwise key project. | H2 Q6 Repair instead of key project | low-medium | yes |
+| 8 | Reviews: count the next review from the month the grade arrived. A weak grade of any kind after a D is fatal (wording: "after any weak grade, the next review must not be weak"). | `nextRev` off by one month in all haiku notes; H2 dismissed on D then C | high for the wording; the C/D finding is low (1 game) | no |
+
+Suggested order: adopt 1 to 4 and 8 together (they fix contradictions and unclear wording), then rerun the haiku test on the same setup. Benchmark 5 to 7 on the bot first: the bot needs a plateau detector, which is a change to `tools/bot/bot.py`.
+
+### v4 (solution/, 2026-10-26 afternoon): procedural Skills, over-caution fix
+
+Approved by Kshitij after the Claude subagent test. Applied:
+
+| Change | Skill | Evidence |
+| --- | --- | --- |
+| Risk signal = the most recent risk remark only; a stale remark never counts | state-assessment Step 1, run-loop step 3 | H2 kept "high" for 8 months after reassuring remarks; H1 under-read before its incident |
+| One caution window after an incident (until two quarter ends have passed), identical everywhere | state-assessment, quarterly-plan, event-choice | the two Skills used different lengths (H1 Q15 and Q18) |
+| Health filter as numbered step 3 of event-choice, before any preference; risk and money filters follow | event-choice | 7 breaches of the old prose rule in two haiku games |
+| One note format; the quarterly plan goes in the reason field; REC notes carry their reason | run-loop, quarterly-plan | H1: 22 off-schema notes |
+| After a D: "treat the next review as survival-critical: push Output and visibility, avoid optional risk", stated as our policy. The only fact stated is the handbook's "repeated weak reviews". `nextRev` counts from the month the grade arrived | state-assessment Step 5, quarterly-plan, event-choice | H2 dismissed on D then C; `nextRev` off by a month in every haiku note |
+| Lay low replaces the key project only on current risk evidence (latest remark high or crit, or an incident inside the caution window); R alone triggers Defuse only | quarterly-plan Step 5, state-assessment Step 6 | haiku: Lay low in 3 of 7 quarters, partly on a stale signal |
+| Before the first promotion, the key project is the main action every quarter unless Health is 4 or lower | quarterly-plan Step 5 line 2 | both haiku runs never promoted in time |
+| Every Skill as numbered steps, one rule per line, mode check first with the REC conditions listed | all four | weak-model adherence |
+
+Word counts: run-loop 989, event-choice 939, quarterly-plan 1,047, state-assessment 1,033.
+
+Bot benchmarks (200 games per policy, frozen story table, seeds 1000+i; tables in `tools/bot/results/exp4_summary.md` to `exp6_summary.md`):
+
+| Policy | Batch | Completed | Mean score | Promoted by M12 | Dismissed | Trust crisis | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v7 = Skills v3 | exp4 | 60% | 48.1 | 66% | 47 | 30 | baseline |
+| **v8 = Skills v4 rules** | exp4 / exp5 / exp6 | 59% / 56% / 55% | 47.6 / 46.1 / 46.4 | 70% / 66% / 64% | 50 / 51 / 46 | 31 / 36 / 43 | **adopted** (same as v7 within noise, slightly earlier promotions) |
+| a: stalled stat → other growth stats | exp4 | 56% | 47.9 | 74% | 38 | 49 | not adopted (no gain; more trust crises) |
+| a2: stalled stat → Health, Dignity, risk | exp5 | 56% | 45.6 | 62% | 58 | 29 | not adopted (slightly worse) |
+| b: protect lower of Network and Output before first promotion | exp4 | 56% | 46.9 | 79% | 23 | 60 | not adopted (promotions up, trust crises doubled) |
+| b2: b with a lowest-risk filter first | exp5 | 32% | 35.3 | 36% | 69 | 15 | rejected (the filter dropped Health- and money-safe options in the bot) |
+| c: Repair only when Network fell | exp4 | 50% | 44.6 | 64% | 54 | 43 | rejected |
+
+v8 itself ranged from 55% to 59% across three batches, so differences under about 5 points are noise. The bot cannot test the wording changes (signal reading, Health filter, note format); those are tested by the haiku rerun below.
+
+Promotion drivers (bot games, `tools/bot/promotion_analysis.py`, details in `MECHANICS.md`):
+- At the entry level the grade is decided by time at level: no D in the first year at the level, mostly D after it.
+- Within the early windows, promotion goes with all three growth stats at their level limit (68% vs 22%), Dignity 8 or higher (32% vs 10%), and no recent incident (33% vs 23%).
+- Health shows no positive link.
+
+**Proposed, not applied (awaiting approval):** "Before your first promotion, keep Dignity in the top band (our margin: 8 or higher). If it drops below, spend 1 Energy on Mental recovery." This is general strategy; it needs a bot check first (v8 plus the Dignity rule). The stat-limit finding stays out of the Skills: neither redirect rule improved results.
+
+#### Haiku retest on Skills v4 (same setup, 2 games): target missed
+
+| Game | Months | Score | Grades | Promotions | Network / Output at the reviews (M5, M11, M17, M23) |
+| --- | --- | --- | --- | --- | --- |
+| v4-g1 | 24 | 23.2 | C C D D | 0 | N3 O2, N3 O1, N3 O2, N3 O3 |
+| v4-g2 | 24 | 22.3 | C C C D | 0 | N2 O3, N2 O2, N3 O2, N3 O2 |
+
+Target (no dismissal, a promotion before the third review) **not met**.
+
+Adherence improved clearly over v3:
+- all 3 Energy points spent in 14 of 14 quarters (also true in every earlier game);
+- key project as the main action in 14 of 14 quarters;
+- notes in the single schema;
+- the risk signal tracked from the latest remark; R recorded;
+- REC notes carry their reason.
+
+Remaining causes:
+1. **Growth stats one point short at reviews.** At every review, Network or Output sat one below the value it reaches at the entry level. Story choices in the three months before each review cost Output 2 or 3 times (all four haiku games), and quarterly gains are then partly eaten before the review. The bot analysis shows "all three growth stats at the limit at the review" as the main entry-level promotion driver (68% vs 22%).
+2. **First review undefined (v4-g1).** "Count `nextRev` from the month the grade arrived" leaves the first review unset. At month 3 the agent did not see a deadline quarter and bought Network, Health, Network. v4-g2 happened to push Output at month 3.
+3. A C after three Cs did not end the run; a D at the fourth review did (v4-g2). This is consistent with the bot finding that D grades come with time at the entry level.
+
+**Proposed (awaiting approval):**
+- **(i) First review.** "Before any grade has arrived, expect the first review 6 months after the game starts" (published calendar). Wording fix to approved item e.
+- **(ii) Protect growth before a review, until the first promotion.** In event-choice, after the Health, risk and money filters, strike any option that may cost Network or Output when an option remains that does not. This is candidate b in its Skill form, with the filters first.
+  - The bot's version without a filter raised promotions by month 12 (79% vs 70%) and halved dismissals, but doubled trust crises. That came from the bot trading risk for growth, which the Skill's filter order prevents.
+  - The bot's risk-filtered version failed because the bot's learned risk filter also discards Health-safe options; it is not a fair test of the Skill rule.
+  - Suggest: approve (i) and (ii), then a third haiku retest of 2 games.
+- **(iii) Dignity rule** from the promotion analysis (above), still pending.

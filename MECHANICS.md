@@ -29,6 +29,28 @@ Evidence base: experiment 1, 1,745 bot games across 17 quarterly policies, 100 p
 - **D grades appear when the player is still at the entry level at the third or fourth review**, and two D grades in a row end the run (dismissal). Runs with several C grades in a row survived. In the dev game "weak" for dismissal behaves like D, not C. (high: every dismissal had two consecutive Ds)
 - Output gained during the half-year is higher before B grades than before C or D, but grade is dominated by level. (medium)
 
+## Visible stat limits per level (Claude subagent games, 26 Oct)
+
+- **Visible growth stats appear capped per level.** In two entry-level games, story choices added about +50 to +60 Skill in the log, yet visible Skill stayed flat for 20 months. Network and Output behaved the same. In the completed game the values rose only after each promotion. This also explains "grades follow level" and why Skill learning at the entry level gained nothing visible. (medium: 3 games, consistent)
+- **Dismissal is not only two Ds.** One game was dismissed on D then C, at the same review that promoted it. The handbook's "two weak half-year reviews" seems to include C. This corrects the "every dismissal had two consecutive Ds" line below, which came from bot games only. (low: 1 game)
+
+## What decides promotion at each window (bot games, 26 Oct)
+
+Source: `tools/bot/promotion_analysis.py exp1 exp3` (2,145 games, 12,410 reviews; status just before each review; "at the limit" = the highest value any game reached at that level). Dev notes only: no value here goes into a Skill.
+
+- **Per-level limits confirmed.** Every level has a hard maximum for Skill, Network and Output. At the entry level 55 to 73% of quarter-end readings sit exactly on it. (high: 1,745 games)
+- **Entry level: the grade is decided by time at level, not by stats.** No D in the first 12 months at the entry level (0 of 3,394 reviews); 78 to 84% D after that (n=1,232), even with all three stats at the limit (78%, n=537). A D never comes with a promotion (0 of 997). So entry-level promotion is won or lost in the first two windows. (high)
+- **Inside those first two windows, what helps:**
+  - all three growth stats at the limit at the review: 68% promoted (n=1,250) vs 22% with two, 11% with one, 2% with none (all windows);
+  - Dignity 8 or higher: 32% vs 10% at 5 to 7 (n=118) and 0% at 4 or lower (n=15);
+  - no incident in the last 6 months: 33% vs 23% (n=918);
+  - a calmer risk remark: 36% (none) down to 25% (worst level), n≈300 to 1,500 per band.
+  - Being at the limit for longer (both prior quarter ends) adds nothing over being at it at the review (31% vs 31%). Stats only need to be there when the review comes. (high)
+- **Higher levels.** The grade gates promotion: from the second level, B → 100% (n=1,265) vs C → 9%; at the fourth level, A → 50% vs B → 2%. All three stats at the limit: 91% at the second level (n=759), 100% at the third (n=404). From the third level a minimum time at level also applies (29% in the first 6 months vs 82% after). (high)
+- **Health** shows no positive link (slightly lower promotion with higher Health at the entry level, likely because policies that keep Health high spend less on growth). Dignity matters more than Health for promotion. (medium)
+
+Implication for the Skills (general strategy, no values): before the first promotion, get every growth stat to the point where it stops rising before each review; once a stat stops rising, stop spending on it; keep Dignity high and avoid incidents; treat the first windows at a level as the ones that count.
+
 ## Promotion
 
 - **Getting out of the entry level by the second review is the key early milestone.** Promotion chances at the entry level fall sharply after the second review, and staying leads to D grades and dismissal. (high)

@@ -32,6 +32,8 @@ R: Third, Health collapsed early in many runs, because story events cost Health 
 
 R: Then we tested our own rules. We wrote the quarterly part of our Skills as a bot policy and ran it next to the simple ones. It came out in the middle, and the logs showed why. We had swapped the key project for a reporting action before every review, and banned Skill learning for the whole first year. The policies that kept key projects and paired Skill learning with Health recovery got promoted earlier and were dismissed less. So we changed both rules, kept a small Output push with one-point actions before reviews, and the revised rules went to the top of the table. Finally, we removed every month number we had picked up from development games. Skill learning now starts when the agent's own state says it can afford it: Health steady or rising, and no risk or performance warning. On the bot, finishing rate and promotions stayed the same.
 
+K: Before spending credit we also let a small language model play with only our Skills and the game tools. It survived two years, then was dismissed. The logs showed why. It kept believing a risk warning months after the remarks had turned calm, so it laid low instead of taking key projects and was never promoted in time. It also skipped a Health rule buried in a paragraph. So we rewrote every Skill as numbered steps with the filters first. The risk signal is now only the latest remark, and laying low needs current evidence. Before the first promotion, the key project stays the main action.
+
 K: UPDATE after the paid runs: one finding from the agent's own logs, for example a token or behaviour problem: "In our first paid run we saw ___ in the logs, so we changed ___, and the next runs showed ___."
 
 ## 3. Why we did or did not use scripts and reference files (about 50 s)
@@ -66,4 +68,4 @@ K: Thanks for watching. The design documents describe each Skill in detail.
 
 ---
 
-Word count of spoken text: about 1,050 before the UPDATE line is filled in. Read at a normal pace this is about 7 minutes; trim section 5 if the paid-run story makes it longer.
+Word count of spoken text: about 1,150 before the UPDATE line is filled in, slightly over 7 minutes at a normal pace. Trim section 5, or merge the bot and small-model paragraphs in section 2, once the paid-run story is added.

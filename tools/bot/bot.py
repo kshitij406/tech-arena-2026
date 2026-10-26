@@ -280,6 +280,79 @@ def p_skillv7(s, m, ctx):
     return e, main
 
 
+def _v8(s, m, ctx, plateau=False, repair_on_fall=False):
+    """Skills v4 quarterly rules: v7 energy, Lay low only on current risk evidence (latest remark high or an
+    incident in the caution window; R alone no longer counts), key project by default before the first promotion
+    unless Health is in the recovery band. Options: plateau (stalled stat treated as capped), repair_on_fall."""
+    e, _ = p_skillv7(s, m, ctx)
+    h, d, n = s["health"], s["dignity"], s["network"]
+    prev = ctx["quarters"][-1]["status"] if ctx["quarters"] else None
+    same_level = prev is not None and prev.get("level") == s.get("level")
+    if plateau and same_level:
+        stalled = {k for k in ("skill", "network", "output") if s[k] <= prev[k]}
+        if "skill" in stalled and SKILL in e:
+            e = [REPORT, NET, HEALTH if h < 8 else REPORT]
+        if "network" in stalled and "output" not in stalled:
+            e = [REPORT if a == NET else a for a in e]
+        elif "output" in stalled and "network" not in stalled:
+            e = [NET if a == REPORT else a for a in e]
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    if h <= 4:
+        main = LAYLOW
+    elif not ctx["promotions"]:
+        main = KEY
+    elif ctx["signal"] >= 2 or inc_recent:
+        main = LAYLOW
+    elif repair_on_fall:
+        fell = prev is not None and same_level and n < prev["network"]
+        main = REPAIR if fell or d <= 4 else KEY
+    elif n <= 4 or d <= 4:
+        main = REPAIR
+    else:
+        main = KEY
+    return e, main
+
+
+def p_skillv8(s, m, ctx):
+    return _v8(s, m, ctx)
+
+
+def p_skillv8a(s, m, ctx):
+    return _v8(s, m, ctx, plateau=True)
+
+
+def p_skillv8a2(s, m, ctx):
+    """v8 with the stalled-stat rule, redirect target per review: once a growth stat has stopped rising at this
+    level, the Energy meant for it goes to Health, Dignity and risk control instead (Skill learning -> Defuse)."""
+    e, main = _v8(s, m, ctx)
+    prev = ctx["quarters"][-1]["status"] if ctx["quarters"] else None
+    if prev is None or prev.get("level") != s.get("level"):
+        return e, main
+    stalled = {k for k in ("skill", "network", "output") if s[k] <= prev[k]}
+    h, d = s["health"], s["dignity"]
+    recover = HEALTH if h <= d and h < 10 else (MENTAL if d < 10 else HEALTH)
+    target = {SKILL: "skill", NET: "network", REPORT: "output"}
+    out = []
+    for a in e:
+        if target.get(a) in stalled:
+            out.append(DEFUSE if a == SKILL else recover)
+        else:
+            out.append(a)
+    return out, main
+
+
+def p_skillv8b(s, m, ctx):
+    return _v8(s, m, ctx)  # story-choice change only: see PROTECT_LOW_POLICIES
+
+
+def p_skillv8b2(s, m, ctx):
+    return _v8(s, m, ctx)  # story-choice change only: see PROTECT_LOW_POLICIES, RISK_FIRST_POLICIES
+
+
+def p_skillv8c(s, m, ctx):
+    return _v8(s, m, ctx, repair_on_fall=True)
+
+
 def p_skillv2(s, m, ctx):
     return _v2(s, m, ctx, deadline_push=True)
 
@@ -289,6 +362,12 @@ def p_skillv3(s, m, ctx):
 
 
 POLICIES = {
+    "skillv8": p_skillv8,
+    "skillv8a": p_skillv8a,
+    "skillv8a2": p_skillv8a2,
+    "skillv8b": p_skillv8b,
+    "skillv8c": p_skillv8c,
+    "skillv8b2": p_skillv8b2,
     "skillv7": p_skillv7,
     "skillv6": p_skillv6,
     "skillv4": p_skillv4,
@@ -361,14 +440,30 @@ def value(delta: dict, s: dict) -> float:
     return v
 
 
-def learned_choice(choices: list[dict], status: dict) -> dict:
+# Policies that, before the first promotion, avoid story options that cost the lower of Network and Output.
+# skillv8b2 applies it only after a risk filter (as event-choice does: risk filter first, then preferences).
+PROTECT_LOW_POLICIES = {"skillv8b", "skillv8b2"}
+RISK_FIRST_POLICIES = {"skillv8b2"}
+
+
+def learned_choice(choices: list[dict], status: dict, protect_low: bool = False, risk_first: bool = False) -> dict:
+    low = "Network" if status["network"] <= status["output"] else "Output"
+
     def score(c):
         k = KB.get(c["action"])
         if not k or not k["n"]:
             return heuristic_score(c, status)
         mean = {s: v / k["n"] for s, v in k["delta"].items()}
         risk = k["risk"] / k["rn"] if k["rn"] else 0
-        return value(mean, status) - 6 * risk
+        penalty = 20 if protect_low and mean.get(low, 0) < 0 else 0
+        return value(mean, status) - 6 * risk - penalty
+
+    if risk_first:
+        def risk_of(c):
+            k = KB.get(c["action"])
+            return k["risk"] / k["rn"] if k and k.get("rn") else 0.0
+        lowest = min(risk_of(c) for c in choices)
+        choices = [c for c in choices if risk_of(c) <= lowest + 0.05]
     return max(choices, key=score)
 
 
@@ -394,7 +489,8 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
     rec = {"policy": policy, "events": events, "session_id": sid, "quarters": [], "grades": [], "promotions": [],
            "event_texts": [], "risk_from_actions": 0, "story_decisions": 0, "errors": 0}
     ctx = {"risk": 0, "grades": rec["grades"], "just_promoted": False, "plan": None, "signal": 0,
-           "incident_months": [], "quarters": rec["quarters"], "perf_warning": False}
+           "incident_months": [], "quarters": rec["quarters"], "perf_warning": False,
+           "promotions": rec["promotions"]}
     last_obs = None
     month_choices: list[str] = []
     cur_month, prev_level = 1, 0
@@ -468,7 +564,9 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
             elif events == "heuristic":
                 c = heuristic_choice(choices, status)
             elif events == "learned":
-                c = learned_choice(choices, status)
+                c = learned_choice(choices, status,
+                                   protect_low=policy in PROTECT_LOW_POLICIES and not rec["promotions"],
+                                   risk_first=policy in RISK_FIRST_POLICIES and not rec["promotions"])
             else:
                 c = rng.choice(choices)
         if ph in ("energy", "main"):

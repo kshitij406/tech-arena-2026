@@ -23,10 +23,13 @@ You play a new hire for 48 simulated months. The ending is scored on career leve
 
 ## Turn protocol
 
-Every decision is exactly two tool calls, each in its own turn:
+Every decision follows these steps. Steps 1 and 5 are the only game tool calls, each in its own turn:
 
-1. `observe(session_id)`.
-2. Decide (see routing), write **one short line** of reasoning, then `take_action(session_id, choice, notes)`.
+1. Call `observe(session_id)`.
+2. Read the `events` text. If it shows anything new (grade, promotion, warning, risk remark, incident), update your state with `state-assessment`.
+3. **Mode check**: take the mode from `state-assessment` Step 2 (REC, BAL or PUSH) and the risk signal from the most recent risk remark only.
+4. Find the phase (table below) and decide with the Skill it names. Write **one short line** of reasoning.
+5. Call `take_action(session_id, choice, notes)` with a note in the schema below.
 
 Rules:
 - **Observe before every decision.** `take_action` returns only success or an error, never the new state. Never decide from an older observation.
@@ -44,17 +47,18 @@ Rules:
 | Any other event with choices (including a follow-up step of an earlier event) | Story event | `event-choice` |
 | A single choice that only continues | Acknowledgement | Take it |
 
-Read the `events` text in every observation before deciding. It carries salary, remarks from colleagues and HR, the review grade, promotions, warnings and serious incidents. Hand anything new to `state-assessment`.
+The `events` text carries salary, remarks from colleagues and HR, the review grade, promotions, warnings and serious incidents.
 
 In the Energy phase each `take_action` buys **one** Energy action. Keep going (observe, act) until remaining Energy is 0 or you take the reserve option. The main action phase follows.
 
 ## Note schema
 
-Every note uses this fixed form, at most 40 words:
+Every note, story or quarterly, uses this one form, at most 40 words:
 
 `M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> | <reason, 3 to 8 words>`
 
-- MODE is REC, BAL or PUSH (from `state-assessment`).
+- MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
+- At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
 - Risk total, risk signal and incidents are defined in `state-assessment`.
 - Add ` | L: <option or action type> <effects>` only when you have just measured something new.
 

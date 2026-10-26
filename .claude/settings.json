@@ -1,0 +1,18 @@
+{
+  "enabledMcpjsonServers": [
+    "career-emulator"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/skill_tester_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

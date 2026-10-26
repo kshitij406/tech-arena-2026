@@ -5,20 +5,21 @@ description: Chooses one option for a monthly story event in the Career Survival
 
 # Event choice
 
-Story events give a situation and two to four options. Effects are not shown before you choose, and they are real trade-offs: an honest or helpful option can still cost Health, Network or Output. Decide from the text in front of you, never from recognising a particular event. The same reasoning must hold if the wording or order of events changes.
+Story events give a situation and two to four options. Effects are not shown before you choose, and they are real trade-offs: an honest or helpful option can still cost Health, Network or Output. Decide from the text in front of you, never from recognising a particular event. Story events come up to three times a month while recovery comes only at quarter ends, so every story choice can move your stats and your hidden risk.
 
-Story events come up to three times a month, while recovery actions come only at quarter ends. Treat every story choice as able to move your stats and your hidden risk.
+## Steps (do every step, in order)
 
-## Steps
+1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next.
+2. **Read every option** and estimate its effect on each stat with the cue table below.
+3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
+4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
+5. **Money filter.** If Wealth is 1 or lower, strike out options that cost money, unless that would strike out everything.
+6. **Mode rule.** From the options left, choose with the rule for your mode (below).
+7. **Tie-breakers**, if still tied (below).
+8. **Act** with a note in the run-loop schema. If the chosen option carries a risk cue, add 1 to R.
+9. **Measure** only when it matters (see Measuring).
 
-1. Take the mode, weakest growth stat, risk total R, risk signal and incident count from `state-assessment`.
-2. Read every option and estimate its likely effect on each stat with the cues below.
-3. Mark any option with a **risk cue**.
-4. Apply the mode rule, then the tie-breakers.
-5. Act with a note in the run-loop schema. If the chosen option had a risk cue, add 1 to R.
-6. Measure when it matters (end of this Skill).
-
-## Reading cues from option text
+## Cue table
 
 | Option reads as | Likely effects |
 | --- | --- |
@@ -34,20 +35,21 @@ Story events come up to three times a month, while recovery actions come only at
 
 These are our own general estimates, not game rules. Correct them with what you measure during the run.
 
-## Mode rules
+## Mode rules (step 6)
 
-- **REC**: pick the option that protects the stat behind REC (Health, Dignity, Network, Wealth or risk). Reject anything with a risk cue or a Health cost while Health is 5 or lower. When Wealth is 1 or lower, reject options that cost money.
-- **BAL**: pick the option that advances the weakest growth stat without pushing Health or Dignity to 5 or lower. Reject risk cues.
-- **PUSH**: prefer the strongest Output or visibility gain, accepting a small Health or Dignity cost while both are comfortable. Still reject risk cues.
+- **REC**: choose the option that best protects the stat behind REC (Health, Dignity, Network, Wealth or risk).
+- **BAL**: choose the option that advances the weakest growth stat without pushing Health or Dignity to 5 or lower.
+- **PUSH**: choose the strongest Output or visibility gain. A small Health or Dignity cost is acceptable while both are 7 or higher.
 
-In every mode:
-- **Before the first quarter end** no recovery action exists yet, so choose the option least likely to cost Health whenever Health is 5 or lower.
-- Prefer options that protect long-term standing (trust, reputation, relationships) over a one-off gain.
-- **After the first serious incident**, or with the risk signal high or crit, take only options with no risk cue. When every option has one, take the option that surfaces or fixes the problem openly.
-- With Network 2 or lower, prefer cooperative options even at a small cost elsewhere.
-- In the last year before month 48, prefer the safest option unless a stat is clearly behind.
+Also, in every mode:
+1. Before the first quarter end no recovery action exists yet: choose the option least likely to cost Health.
+2. Inside the caution window after an incident, or with the risk signal `high` or `crit`, never take a risk-cue option (step 4 already removed them; do not add one back).
+3. With Network 2 or lower, prefer cooperative options even at a small cost elsewhere.
+4. After a D grade, until the next review: prefer options that grow Output or make your work visible.
+5. In the last year before month 48, prefer the safest option unless a stat is clearly behind.
+6. Prefer long-term standing (trust, reputation, relationships) over a one-off gain.
 
-## Tie-breakers (in order)
+## Tie-breakers (step 7, in order)
 
 1. Protect the weaker of Health and Dignity.
 2. Avoid risk.
@@ -56,11 +58,14 @@ In every mode:
 
 ## Follow-up steps
 
-If an event comes back with another step, now or in a later month, treat that step as a new decision with the current stats. Do not double down on an earlier choice that is now costing you; in a follow-up the open, repairing option is usually right.
+1. If an event comes back with another step, now or in a later month, treat it as a new decision with the current stats: start again at step 1.
+2. Do not double down on an earlier choice that is now costing you. In a follow-up the open, repairing option is usually right.
 
 ## Measuring
 
-Call `check_latest_logs(session_id, count=3)` after a choice only when it was a close call or the next observation shows a stat move you cannot explain. The log shows the exact effect. Put one lesson in the next note (` | L: <option type> <effects>`) and use it for later options of the same type. Do not check after every event: each call adds to the cost of every later call.
+1. Call `check_latest_logs(session_id, count=3)` only when the choice was a close call, or the next observation shows a stat move you cannot explain.
+2. Put one lesson in the next note (` | L: <option type> <effects>`) and use it for later options of the same type.
+3. Do not check after every event: each call adds to the cost of every later call.
 
 ## Safety
 
