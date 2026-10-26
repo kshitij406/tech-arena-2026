@@ -27,6 +27,7 @@ REPO = HERE.parents[1]
 EXP = HERE / "runs" / "exp1"
 RESULTS = EXP / "results.jsonl"
 PIDFILE = EXP / "supervisor.pid"
+EVENTS = "learned"
 KB = HERE / "runs" / "kb_snapshot1.json"
 sys.path.insert(0, str(REPO / "tools" / "gamelog"))
 
@@ -86,15 +87,20 @@ def import_legacy() -> int:
     return n
 
 
-def _ours(argv: list[str]) -> bool:
-    """A bot game or a bot-launched MCP server. Shells that merely mention these names never match."""
-    if not argv or "python" not in Path(argv[0]).name and "career-emulator-engine-mcp" not in Path(argv[0]).name:
+def _ours(proc: Path, argv: list[str]) -> bool:
+    """A bot game or bot MCP server of THIS experiment. Shells that merely mention these names never match."""
+    if not argv:
         return False
-    if len(argv) > 1 and argv[1].endswith("tools/bot/bot.py"):
-        return True
-    joined = " ".join(argv)
-    # Bot servers run with "--log-level ERROR"; the official runner's server does not.
-    return "career-emulator-engine-mcp" in joined and "--log-level ERROR" in joined
+    prog = Path(argv[0]).name
+    if "python" in prog and len(argv) > 1 and argv[1].endswith("tools/bot/bot.py"):
+        return str(EXP) + "/" in " ".join(argv)
+    if "career-emulator-engine-mcp" in " ".join(argv[:2]) and "--log-level" in argv:
+        try:
+            env = (proc / "environ").read_bytes().decode(errors="replace")
+        except OSError:
+            return False
+        return f"CAREER_EMULATOR_DB={EXP}/" in env
+    return False
 
 
 def kill_orphans() -> int:
@@ -107,7 +113,7 @@ def kill_orphans() -> int:
             argv = (proc / "cmdline").read_bytes().decode(errors="replace").split("\0")[:-1]
         except OSError:
             continue
-        if _ours(argv):
+        if _ours(proc, argv):
             try:
                 os.kill(int(proc.name), signal.SIGKILL)
                 n += 1
@@ -122,7 +128,7 @@ async def run_game(game_id: str, policy: str, idx: int) -> dict:
         shutil.rmtree(workdir)  # leftovers of an interrupted attempt
     workdir.mkdir(parents=True)
     cmd = [sys.executable, str(HERE / "bot.py"), "--out", str(workdir), "--one", game_id, "--policy", policy,
-           "--events", "learned", "--kb", str(KB), "--freeze", "--seed", str(1000 + idx)]
+           "--events", EVENTS, "--kb", str(KB), "--freeze", "--seed", str(1000 + idx)]
     with (workdir / "stderr.log").open("w") as err:
         proc = await asyncio.create_subprocess_exec(*cmd, stdout=asyncio.subprocess.PIPE, stderr=err,
                                                     start_new_session=True)
@@ -147,8 +153,8 @@ async def run_game(game_id: str, policy: str, idx: int) -> dict:
 
         log = workdir / "server" / "server_logs" / f"{rec['session_id']}.log"
         if log.is_file():
-            gamelog.ingest_log(log, "bot", label=f"exp1-{policy}", extra={
-                "bot": {"run": "exp1", "policy": policy, "events": "learned", "game_id": game_id},
+            gamelog.ingest_log(log, "bot", label=f"{EXP.name}-{policy}", extra={
+                "bot": {"run": EXP.name, "policy": policy, "events": EVENTS, "game_id": game_id},
                 "failure_reason_reported": (rec.get("flags") or {}).get("failure_reason"),
                 "final_status": rec.get("final_status")})
     except Exception as exc:  # logging must never stop the experiment
@@ -164,11 +170,22 @@ async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=36)
     ap.add_argument("--no-checkpoint", action="store_true")
+    ap.add_argument("--exp", default="exp1", help="experiment name; exp2 = robustness check with keyword story choices")
     a = ap.parse_args()
+    global EXP, RESULTS, PIDFILE, EVENTS, PLAN
+    if a.exp != "exp1":
+        EXP = HERE / "runs" / a.exp
+        RESULTS, PIDFILE = EXP / "results.jsonl", EXP / "supervisor.pid"
+        EXP.mkdir(parents=True, exist_ok=True)
+    if a.exp == "exp2":
+        EVENTS = "heuristic"
+        PLAN = {p: 80 for p in ("skillv2", "skillv1", "skill", "laylow", "safe", "report")}
 
     PIDFILE.write_text(str(os.getpid()))
     print(f"killed {kill_orphans()} orphaned processes", flush=True)
-    imported = import_legacy()
+    imported = import_legacy() if a.exp == "exp1" else 0
+    if not RESULTS.is_file():
+        RESULTS.touch()
     if imported:
         print(f"imported {imported} earlier games", flush=True)
     done = done_ids()
@@ -182,7 +199,7 @@ async def main() -> None:
     state = {"since": 0, "last": time.monotonic(), "running": False}
 
     async def maybe_checkpoint(force: bool = False) -> None:
-        if a.no_checkpoint or state["running"]:
+        if a.no_checkpoint or state["running"] or a.exp != "exp1":
             return
         due = state["since"] >= CHECKPOINT_EVERY_GAMES or time.monotonic() - state["last"] >= CHECKPOINT_EVERY_S
         if force or due:

@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RESULTS = HERE / "runs" / "exp1" / "results.jsonl"
+RESULTS2 = HERE / "runs" / "exp2" / "results.jsonl"
 OUT = HERE / "results"
 BRANCH = "overnight-2026-10-26"
 sys.path.insert(0, str(HERE))
@@ -30,10 +31,10 @@ from experiments import PLAN  # noqa: E402
 HEALTH_COSTING = ("High-intensity work", "Skill learning")
 
 
-def load() -> list[dict]:
+def load(path: Path = RESULTS) -> list[dict]:
     recs = []
-    if RESULTS.is_file():
-        for line in RESULTS.read_text(encoding="utf-8").splitlines():
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
             try:
                 recs.append(json.loads(line))
             except json.JSONDecodeError:
@@ -149,6 +150,12 @@ Score excl. event-caused = mean score after removing games whose ending is attri
 
 Rules: Trust crisis counts as quarterly-caused if the policy's quarterly actions added hidden risk in that game (game-reported HiddenRisk on the chosen options), otherwise event-caused. Blackout or Breakdown counts as quarterly-caused if a Health-costing Energy action (High-intensity work or Skill learning) was taken in the last two quarters, otherwise event-caused. Broke is event-caused (no quarterly action costs Wealth). Dismissal and other endings are mixed: reviews depend on growth that both shape.
 
+## Robustness check (exp2: keyword story choices instead of the learned table)
+
+{policy_table(load(RESULTS2)) if load(RESULTS2) else "Not run yet."}
+
+If the order of the main policies is the same here, the quarterly conclusions do not depend on how story choices are made.
+
 ## Raw mechanics output
 
 ```text
@@ -157,6 +164,10 @@ Rules: Trust crisis counts as quarterly-caused if the policy's quarterly actions
 """
     (REPO / "MECHANICS_DRAFT.md").write_text(text)
     (OUT / "exp1_summary.md").write_text(f"# Experiment 1 summary ({now})\n\n{policy_table(recs)}\n")
+    r2 = load(RESULTS2)
+    if r2:
+        (OUT / "exp2_summary.md").write_text(f"# Experiment 2 summary: keyword story choices ({now})\n\n"
+                                             f"{policy_table(r2)}\n")
 
 
 def write_progress(recs: list[dict], now: str, git_status: str) -> None:
@@ -164,6 +175,9 @@ def write_progress(recs: list[dict], now: str, git_status: str) -> None:
     bad = Counter(r.get("policy") for r in recs if r.get("status") != "ok")
     rows = "\n".join(f"| {p} | {by[p]} / {n} | {bad[p]} |" for p, n in PLAN.items())
     total, target = sum(by[p] for p in PLAN), sum(PLAN.values())
+    r2 = Counter(r.get("policy") for r in load(RESULTS2))
+    exp2_line = (f"Experiment 2 (robustness, keyword story choices): {sum(r2.values())} / 480 games "
+                 f"({dict(r2)})." if r2 else "Experiment 2 (robustness): starts after experiment 1.")
     (REPO / "PROGRESS.md").write_text(f"""# Overnight progress
 
 Last update: **{now}** (UTC). Games recorded: **{total} / {target}**.
@@ -171,6 +185,8 @@ Last update: **{now}** (UTC). Games recorded: **{total} / {target}**.
 | Policy | Recorded / target | Timeout or error |
 | --- | --- | --- |
 {rows}
+
+{exp2_line}
 
 Last checkpoint git: {git_status}
 
@@ -198,6 +214,8 @@ CHECKPOINT_MSG = "Checkpoint: bot experiment results (rolling, amended each time
 def git_checkpoint(now: str) -> str:
     """Keep exactly one rolling checkpoint commit at the branch tip, so the public history stays clean."""
     paths = ["MECHANICS_DRAFT.md", "PROGRESS.md", "tools/bot/results/exp1_games.csv", "tools/bot/results/exp1_summary.md"]
+    if (OUT / "exp2_summary.md").is_file():
+        paths.append("tools/bot/results/exp2_summary.md")
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
 
     def git(*args, timeout=60):
