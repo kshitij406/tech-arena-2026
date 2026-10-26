@@ -36,8 +36,8 @@ Round 1 cutoff is **24:00 Tuesday 27 Oct (00:00 GMT 28 Oct)**, not tonight. Plan
 
 ## Needs your decision
 
-1. **Approve paid run 1** when the key arrives (put it in `vendor/techarena-career-sim/.env` yourself).
-2. **Squash commit on `main`.** It leaves out the Checkpoint commit's MECHANICS_DRAFT, PROGRESS and CSV, but **keeps** its two small tables `tools/bot/results/exp1_summary.md` and `exp2_summary.md`, because DEV_LOG and MECHANICS cite them. Say if you want those out too. Not pushed. Delete `overnight-2026-10-26` once you confirm.
-3. **More stale candidates** I did not delete (outside the scope you named): `docs/design.md` (pre-brief draft), `skills/` (v0 drafts), `mock_env/` + `eval/` + `scripts/` (mock-era setup), `docs/notes/session-handover.md`.
+1. **Paid run 1 approved** for when the key arrives (put it in `vendor/techarena-career-sim/.env` yourself).
+2. **Squash commit on `main`.** It leaves out the Checkpoint commit's MECHANICS_DRAFT, PROGRESS and CSV, but **keeps** its two small tables `tools/bot/results/exp1_summary.md` and `exp2_summary.md`, because DEV_LOG and MECHANICS cite them. Say if you want those out too. Pushed. `overnight-2026-10-26` stays on the remote until after 2 November.
+3. **Done after review:** pre-release setup deleted (`docs/design.md`, `skills/`, `mock_env/`, `eval/`, `scripts/`, handover note). Search guard added (`.ignore`, `.rgignore`, `CLAUDE.md`). Still unused but kept: `config/`, `requirements.txt`, root `.env.example`.
 4. **Pre-publication only:** scrub the `tools/bot/bot.py` keyword lists (now including the new `PERF_WARN`) and `docs/brief/`.
 5. **Process note:** one unfiltered `grep` this morning walked `tools/bot/runs/`, which holds the engine's per-game state DBs. Nothing was printed or used; it's logged in DEV_LOG.

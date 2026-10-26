@@ -2,8 +2,8 @@
 
 ## Ownership (may change)
 
-- **Kshitij**: setup, JiuwenSwarm integration, mock environment, evaluation scripts.
-- **Rutvi**: skill strategy content (`skills/`), `docs/design.md`.
+- **Kshitij**: setup, JiuwenSwarm integration, bot and analysis tools.
+- **Rutvi**: skill strategy content (`solution/skills/`), design docs (`solution/design/`).
 - **Both**: review before every submission.
 
 ## Branches and PRs
@@ -13,15 +13,15 @@
 - Open a PR into `main`; the other person reviews. Small PRs, one topic each.
 - Commit messages: imperative, say what and why. No secrets: `.env` is gitignored, update `.env.example` instead.
 
-## Changing the skill
+## Changing a Skill
 
-1. Edit `skills/career-survival/SKILL.md`, bump `version:` in the frontmatter.
-2. `scripts/install_skill.sh`
-3. Run the same seeds as the previous version (`scripts/run_episode.sh --seed N`), compare with `eval/summarise.py`.
-4. Put the comparison in the PR description.
+1. Edit `solution/skills/<name>/SKILL.md`; keep `solution/design/*` consistent.
+2. `python3 tools/devtext_scan.py solution` must be clean; `uv run python -m career_sim_runner validate --submission solution` (in `vendor/techarena-career-sim`).
+3. For quarterly rule changes, benchmark the bot policy first (`tools/bot/experiments.py`); for anything else, paid runs per `RUN_PLAN.md`.
+4. Log the change and its evidence in `DEV_LOG.md`.
 
 ## Before a submission
 
-- Full run with `JW_PROFILE_OVERRIDE=default` on the competition model.
+- Full run with the official `make play` setup on the competition model.
 - Both reviewed the diff since the last submission.
 - See `docs/notes/day-one-checklist.md`.

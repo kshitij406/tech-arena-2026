@@ -1,0 +1,25 @@
+# Search exclusions (ripgrep, fd, ag and Claude Code's search read .ignore and .rgignore).
+# These paths hold engine state databases, engine package internals or raw engine state.
+# Fair-play rule: never search, open or read them. Keep .rgignore identical.
+
+# Bot experiments: per-game engine state DBs (server_state.sqlite3) and raw server logs
+tools/bot/runs/
+
+# Official runner state (engine DB, installs, raw outputs), at any depth
+.career_sim_runner/
+
+# Installed packages, including the engine and dataset packages
+.venv/
+vendor/**/.venv/
+**/site-packages/
+
+# Engine state and data files anywhere
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite
+*.db
+*.data
+
+# Raw engine logs and state saved from manual play
+gamelogs/raw/

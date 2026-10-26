@@ -27,6 +27,10 @@ dist/
 # Bot output: server state, raw per-game logs and dev dataset text, never published.
 # Curated summaries (tools/bot/results/*_summary.md) are tracked; regenerated raw outputs are not.
 tools/bot/runs/
+# Engine state databases anywhere
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
 tools/bot/results/*.csv
 tools/bot/results/mechanics_draft.md
 tools/bot/results/progress.md

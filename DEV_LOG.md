@@ -171,3 +171,9 @@ While searching the repo for an existing scan script, a `grep -ri secret tools â
 
 - Scrub `tools/bot/bot.py` keyword lists (`RISKY`, `SOUND`, `TIRING`, `PASSIVE`, `HR_LEVELS`, `PERF_WARN`), which contain short phrases from dev text.
 - Remove or replace `docs/brief/` (copy of the organisers' docs).
+
+### Repo cleanup and search guard (2026-10-26, after review)
+
+- Deleted the pre-release setup: `docs/design.md`, `skills/` (v0 drafts), `mock_env/`, `eval/`, `scripts/`, `docs/notes/session-handover.md`. Nothing in `tools/` or `RUN_PLAN.md` referenced them (there is no root Makefile). The README's general JiuwenSwarm notes from the handover moved to a README section; `CONTRIBUTING.md` now describes the current workflow.
+- Left in place, now unused: `config/` (overlays used only by the deleted `scripts/`), `requirements.txt` and the root `.env.example` (mock-era root venv), and stale references in `docs/notes/day-one-checklist.md` and `docs/notes/jiuwenswarm.md`.
+- Search guard after the grep incident: `.ignore` and `.rgignore` exclude `tools/bot/runs/`, `.career_sim_runner/`, every `.venv`/`site-packages`, `*.sqlite3`/`*.db`/`*.data` and `gamelogs/raw/`. Checked with `rg --no-ignore-vcs --files`: none of these paths are listed, while the runner source stays searchable. `CLAUDE.md` adds the rule: never read engine state or package internals, and always scope searches to named folders. `.gitignore` also covers `*.sqlite3*`.
