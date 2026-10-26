@@ -27,7 +27,7 @@ Reviews every six months decide the bonus, promotion and, if weak grades repeat,
 
 ### Why a hidden-risk ledger
 
-Risk control is a scored dimension, and accumulated risk is a failure direction. The handbook says a second serious incident ends the run. The risk measure itself is never shown in the stats. The agent therefore keeps its own ledger from what the game does show. It adds the HiddenRisk value printed on each quarterly option it takes. It counts story options it took that read as shortcuts, hiding problems or shifting blame. It reads the risk level implied by the monthly remarks, and it counts incidents. Rising risk triggers Defuse legacy risk and Lay low. After a first incident the rest of the run is played with much more caution.
+Risk control is a scored dimension, and accumulated risk is a failure direction. The handbook says a second serious incident ends the run. The risk measure itself is never shown in the stats. The agent therefore keeps its own ledger from what the game does show. It adds the HiddenRisk value printed on each quarterly option it takes. It counts story options it took that read as shortcuts, hiding problems or shifting blame. It reads the risk level implied by the monthly remarks, and it counts incidents. Moderate risk evidence (a risk total of 2, a high signal, or an incident in the last six months) triggers Defuse legacy risk and Lay low and reduce risk as the main action. Lay low is the cheap lever: it lowers hidden risk without spending Energy. After a first incident the rest of the run is played with much more caution.
 
 ### Why 1-point actions first, then Skill learning with recovery
 

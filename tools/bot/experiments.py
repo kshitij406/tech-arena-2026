@@ -33,7 +33,7 @@ sys.path.insert(0, str(REPO / "tools" / "gamelog"))
 
 # Policy -> number of games wanted. All use the same frozen story-choice table.
 PLAN = {p: 100 for p in ("safe", "mentor", "skill", "push", "report", "defuse", "laylow", "adaptive",
-                        "skillv1", "skill_laylow", "alt", "alt2", "skillv2", "skillv3", "skillv4", "skillv5")}
+                        "skillv1", "skill_laylow", "alt", "alt2", "skillv2", "skillv3", "skillv4", "skillv5", "skillv6")}
 PLAN["greedy"] = 45
 GAME_TIMEOUT_S = 1800
 CHECKPOINT_EVERY_S = 1800
@@ -179,7 +179,7 @@ async def main() -> None:
         EXP.mkdir(parents=True, exist_ok=True)
     if a.exp == "exp2":
         EVENTS = "heuristic"
-        PLAN = {p: 80 for p in ("skillv2", "skillv1", "skill", "laylow", "safe", "report")}
+        PLAN = {p: 80 for p in ("skillv2", "skillv1", "skill", "laylow", "safe", "report", "skillv4", "skillv6")}
 
     PIDFILE.write_text(str(os.getpid()))
     print(f"killed {kill_orphans()} orphaned processes", flush=True)

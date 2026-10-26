@@ -31,7 +31,7 @@ Of Skill, Network and Output (reviews and promotions weigh all three), the one t
 
 ## Output 3: wellbeing trend
 
-For Health and Dignity, mark rising, flat or falling over the last two quarter ends (from notes). Story events can cost Health several times in one month, and recovery actions only come at quarter ends. So a falling trend matters even when the value still looks fine.
+For Health and Dignity, mark rising, flat or falling over the last two quarter ends (from notes). Story events can cost Health several times a month while recovery comes only at quarter ends, so a falling trend matters even when the value looks fine.
 
 ## Output 4: review calendar
 
@@ -49,9 +49,9 @@ Keep three items in every note:
 - **Incidents `B`**: count of serious incidents, meaning messages that accumulated problems have blown up or caused real damage. The handbook says a second one ends the run on trust.
 
 Response:
-- R at 2 or more, or signal high: Defuse legacy risk this quarter and refuse shortcut options.
-- Signal crit, or R at 3 or more: treat as an emergency. Defuse first, Lay low and reduce risk as the main action, safest story options only.
-- **After the first incident (B1)**: much more caution for the rest of the run. Refuse every option with a risk cue even at a cost elsewhere, Defuse legacy risk at every quarter end until the signal is none, and keep R at 0.
+- R at 2 or more, or signal high: Defuse legacy risk this quarter, Lay low and reduce risk as the main action, and refuse shortcut options.
+- Signal crit, or R at 3 or more: treat as an emergency: the same actions, and safest story options only.
+- **After the first incident (B1)**: much more caution for the rest of the run. Refuse every option with a risk cue even at a cost elsewhere, Defuse legacy risk and Lay low at every quarter end for the next 6 months and until the signal is none, and keep R at 0.
 
 ## Near-limit behaviour for each failure direction
 

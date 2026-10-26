@@ -250,6 +250,15 @@ def p_skillv4(s, m, ctx):
     return e, main
 
 
+def p_skillv6(s, m, ctx):
+    """v2 with a middle risk trigger for Lay low: R 2+, signal high or an incident in the last 6 months."""
+    e, main = _v2(s, m, ctx, deadline_push=True)
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    if main == KEY and (ctx["risk"] >= 2 or ctx["signal"] >= 2 or inc_recent):
+        main = LAYLOW
+    return e, main
+
+
 def p_skillv5(s, m, ctx):
     """v2 with endgame protection from month 39: defuse, recover, lay low."""
     e, main = _v2(s, m, ctx, deadline_push=True)
@@ -269,6 +278,7 @@ def p_skillv3(s, m, ctx):
 
 
 POLICIES = {
+    "skillv6": p_skillv6,
     "skillv4": p_skillv4,
     "skillv5": p_skillv5,
     "skillv2": p_skillv2,

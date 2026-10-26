@@ -69,3 +69,13 @@ Evidence: experiment 1, about 1,100 bot games, 15 quarterly policies, all with t
 Tested and **not** adopted: Lay low as soon as any risk shows (`skillv4`, worse), endgame defuse-and-recover from month 39 (`skillv5`, no gain at about 50 games; see MECHANICS_DRAFT for the final numbers).
 
 Bot policy `skillv2` mirrors the v2 quarterly rules. Design docs and `VIDEO_SCRIPT.md` (question 2) updated to match.
+
+### v2.1 (solution/, 2026-10-26 night)
+
+| Change | Evidence |
+| --- | --- |
+| Lay low and reduce risk as the main action on moderate risk evidence: R 2+, a high risk signal, or an incident in the last 6 months (was: R 3+ or crit) | Experiment 1 (100 games each): `skillv6` 63% completion vs `skillv2` 61%, fewer event-caused endings. Experiment 2 (keyword story choices, 80 each): `skillv6` 9% vs `skillv2` 1%, best score excluding event-caused endings. Same in the good regime, clearly better in the risky one |
+| After a first incident: Defuse and Lay low at every quarter end for 6 months and until the signal is none | Same policy |
+
+Not adopted, with evidence: Lay low on any risk (`skillv4`: more dismissals), endgame protection from month 39 (`skillv5`: no score gain).
+Bot `skillv6` mirrors the v2.1 quarterly rules.

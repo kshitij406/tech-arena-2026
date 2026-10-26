@@ -38,7 +38,7 @@ First match wins:
 
 | Situation | Main action |
 | --- | --- |
-| R 3+, signal crit, or Health 4 or lower | Lay low and reduce risk |
+| R 2+, signal high or crit, an incident in the last 6 months, or Health 4 or lower | Lay low and reduce risk |
 | Network 4 or lower, or Dignity is the stat behind REC | Repair a key relationship |
 | Everything else: build and deadline quarters, after a weak grade, after a promotion | Apply for a key project |
 

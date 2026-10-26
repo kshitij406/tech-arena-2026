@@ -6,7 +6,7 @@ Qualitative conclusions about how the **development** simulation behaves, from o
 
 Confidence: **high** = consistent across many games and policies; **medium** = clear in aggregate but with exceptions or confounds; **low** = suggestive, small or noisy sample.
 
-Evidence base (as of the last refresh): about 900 bot games across 15 quarterly policies (`tools/bot/results/exp1_summary.md`), plus earlier exploratory batches (random and keyword story choices, about 300 games), and 2 manual games.
+Evidence base: experiment 1, 1,745 bot games across 17 quarterly policies, 100 per policy (`tools/bot/results/exp1_summary.md`); experiment 2, 640 games of 8 policies with keyword story choices (robustness check, `exp2_summary.md`); about 300 earlier exploratory games; 2 manual games.
 
 ## How the bot games were set up, and what they can and cannot tell us
 
@@ -42,18 +42,23 @@ Evidence base (as of the last refresh): about 900 bot games across 15 quarterly 
 - **Story choices are the main source.** Policies that never add risk through quarterly actions still have many trust crises. (high)
 - **The first serious incident resets the risk barometer; the second ends the run** (trust crisis). (high)
 - **The barometer warns, but not always in time**: before a first incident, the previous two monthly remarks were often at the "piled up" level, but in a large share of cases they were reassuring right up to the incident. (medium: about 600 incidents)
-- Lay low and reduce risk as the main action reduces trust crises noticeably at little cost; Defuse legacy risk helps less per Energy point. (medium)
+- Lay low and reduce risk as the main action reduces trust crises at little cost; Defuse legacy risk helps less per Energy point. Taking it on moderate risk evidence (risk total 2+, a high signal, or an incident in the last 6 months) is the best trade: taking it on any risk at all costs too much growth (more dismissals), and taking it only at high risk is too late when story choices are risky. (medium-high: experiments 1 and 2)
 
 ## Which quarterly choices pay off over 48 months (from policy comparison)
 
 Rank by completion and score excluding event-caused endings (see `tools/bot/results/exp1_summary.md` for the live table):
 
-- **Skill learning paired with Health recovery, with Apply for a key project as the main action, is the best simple policy.** It has the highest completion, the fewest D grades and the earliest promotions. (medium-high: about 60 games per policy, standard error about 6 points)
+- **Skill learning paired with Health recovery, with Apply for a key project as the main action, is the best simple policy** (58% completion; standard error about 5 points at 100 games). Our revised rules built on it reach 61 to 63%, against 53% for our first rules and 15% for the Output-push policy. (high for the ordering of good vs bad policies; medium for differences under 5 points)
 - **Keep Apply for a key project as the main action in nearly every quarter.** Policies that replace it before reviews (Report results, Lay low, alternating) promote less and are dismissed more. (medium)
 - **High-intensity work is a net loss.** The Output-push policy has by far the most quarterly-caused trust crises, and the greedy policy almost never finishes. (high)
 - **Mentorship as the default main action** gives more D grades than key project. (medium)
 - **Routine Defuse legacy risk** is roughly neutral: fewer incidents but slower growth. It is worth it when risk signals are up, not as a routine. (low-medium)
-- Our own Skill rules as a bot policy (`skillv1`) were mid-table; the revised candidates (`skillv2`, `skillv3`) follow the evidence above. Results in `MECHANICS_DRAFT.md`. (pending)
+- Our own Skill rules as bot policies: v1 53%; v2 (key project every quarter, Skill learning with recovery from month 9, 1-point Output push in the deadline quarter) 61%; v3 (v2 without the push) 53%; v4 (Lay low on any risk) 57%; v5 (v2 plus endgame defuse and recovery from month 39) 56%, no gain in score; **v6 (v2 plus Lay low on moderate risk evidence) 63%**, adopted as the Skill rules. (medium)
+- **Endgame protection from month 39 did not raise the ending score** in the dev game: the health, dignity and risk-control dimensions were already near their best for completed runs. (low-medium)
+
+## Robustness: does the ranking hold if story choices are worse?
+
+Experiment 2 replaces the learned story table with a crude keyword rule (closer to reading option text cold). Almost every game then ends early from story-driven trust crises (55 to 72 of 80 per policy), so it cannot rank most policies. Two results stand out: the always-Lay-low policy and v6 complete 8 to 9% against 1% for v2 and v1, and they score best excluding event-caused endings. **When story choices carry more risk, cheap risk reduction on the main action matters most.** That is why the Skill rules adopt the v6 trigger: it costs nothing measurable when story choices are good and helps clearly when they are not. (medium)
 
 ## What kills runs
 

@@ -176,7 +176,7 @@ def write_progress(recs: list[dict], now: str, git_status: str) -> None:
     rows = "\n".join(f"| {p} | {by[p]} / {n} | {bad[p]} |" for p, n in PLAN.items())
     total, target = sum(by[p] for p in PLAN), sum(PLAN.values())
     r2 = Counter(r.get("policy") for r in load(RESULTS2))
-    exp2_line = (f"Experiment 2 (robustness, keyword story choices): {sum(r2.values())} / 480 games "
+    exp2_line = (f"Experiment 2 (robustness, keyword story choices): {sum(r2.values())} / 640 games "
                  f"({dict(r2)})." if r2 else "Experiment 2 (robustness): starts after experiment 1.")
     (REPO / "PROGRESS.md").write_text(f"""# Overnight progress
 
