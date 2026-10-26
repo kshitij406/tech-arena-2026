@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Resumable queue of paid comparison runs (PAID: uses the API key; approved plan in DEV_LOG).
 # Each finished run appends one JSON line to results/run_queue.jsonl. Runs already in that file
-# with status done or aborted are skipped (an error is retried), so rerunning this script resumes the queue.
+# with status done or aborted are skipped (an error is retried; lines marked "placeholder" are ignored),
+# so rerunning this script resumes the queue.
 #
 #   setsid nohup tools/run_queue.sh >> results/logs/run_queue.log 2>&1 < /dev/null &   # start or resume, detached
 #
@@ -20,14 +21,26 @@ QUEUE=(
   "v4.2-A v4.2 04d24c1"
   "v4.3-A v4.3 e334fa0"
   "v4.2-B v4.2 04d24c1"
-  "v4.3-B v4.3 e334fa0"
+  "v4.4-A v4.4 71ba042"
   "v4.1-C v4.1 e0e89bf"
+  "v4.4-B v4.4 71ba042"
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
 flock -n 9 || { echo "$(date -u +%FT%TZ) another run_queue.sh is running; exiting"; exit 1; }
 
 log() { echo "$(date -u +%FT%TZ) $*"; }
+
+finished() {  # true if RUN_ID has a done or aborted line that is not a placeholder
+  python3 - "$RESULTS" "$1" <<'EOF'
+import json, sys
+try:
+    lines = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+except OSError:
+    lines = []
+sys.exit(0 if any(r.get("run_id") == sys.argv[2] and r.get("status") in ("done", "aborted") and not r.get("placeholder") for r in lines) else 1)
+EOF
+}
 
 stop_jiuwen() {
   pkill -INT -f 'jiuwenswarm-start --name career_emu' 2>/dev/null
@@ -61,7 +74,7 @@ trap 'ln -sfn ../../solution "$VENDOR/solution"; stop_jiuwen' EXIT
 
 for entry in "${QUEUE[@]}"; do
   read -r id ver commit <<<"$entry"
-  if grep "\"run_id\": \"$id\"" "$RESULTS" 2>/dev/null | grep -qE '"status": "(done|aborted)"'; then
+  if finished "$id"; then
     log "$id: already done or aborted in results, skipping"
     continue
   fi

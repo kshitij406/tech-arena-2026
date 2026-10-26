@@ -430,3 +430,17 @@ Left to do:
 2. **New queue:** `run_queue.sh` with QUEUE v4.4-A, v4.1-C, v4.4-B, and a skip check that ignores placeholder lines. Start it after PID 605566 exits.
 3. **Analysis for DEV_LOG:** run 1 vs v4.2-A at the month-6 review (stats, Health, Dignity, risk remarks, incidents, HiddenRisk, Energy and main actions in months 1 to 6, story choice types), and what REC(C) changed in v4.2-A's quarterly actions from months 6 to 17 compared with BAL.
 4. **MORNING.md:** v4.1 (run 1, C), v4.2 (A, B), v4.4 (A, B); recommend on the mean.
+
+### v4.4 (branch `v4.4` at `71ba042`, 2026-10-26 evening): no REC on a weak grade
+
+Approved by Kshitij after v4.2-A (47.43): from M6 to M17 the agent sat in REC(C) and REC(N2) while Skill, Network and Output stayed at what look like the entry-level limits, and the first promotion came only at M18. Built on v4.2.
+
+| Change | Where |
+| --- | --- |
+| REC fires only on low or falling Health or Dignity, or current risk evidence (risk signal `high` or `crit`, or an incident inside the caution window). A C or D grade, low Wealth, low Network or a performance warning never triggers REC | state-assessment Step 2; quarterly-plan Step 1; event-choice step 1 and REC mode rule |
+| A C or D makes the next deadline quarter a **performance push**: top-up of Network and Output while still rising (rule 2), points left to Prepare report materials, main action Apply for a key project (Repair a key relationship no longer overrides it there). After a D the survival rule stays | state-assessment Step 5; quarterly-plan Energy rule 2 and Step 5 line 4 |
+| **Capped** (new Energy rule 6): if no growth stat rose when last spent on, buy Mental recovery and Health recovery instead; keeping both high until the promotion is our own margin (the bot linked high Dignity and no recent incident to promotion; no numbers carried over) | quarterly-plan Step 3 |
+
+quarterly-plan trimmed to 1,095 words (Step 1 now points to state-assessment; two "Across the 48 months" lines shortened). Design doc updated. Validate: only `presentation.mp4` fails; dev-text scan clean.
+
+**Queue updated.** `tools/run_queue.sh` was replaced by rename (the running process keeps its own copy): queue v4.2-A, v4.3-A, v4.2-B, v4.4-A, v4.1-C, v4.4-B; the skip check ignores lines marked `"placeholder": true`. A detached waiter starts the new script when the old process (PID 605566) exits after v4.2-B.
