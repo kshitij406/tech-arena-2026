@@ -5,25 +5,29 @@ description: Plans the quarter-end turns of the Career Survival Agent game. It s
 
 # Quarterly plan
 
-At each quarter end you get 3 Energy (unused Energy is lost), then one optional main action. Plan both as one package. All numeric bands and time windows here are our own safety margins on the published scales, not simulation thresholds.
+At each quarter end you get 3 Energy (unused Energy is lost), then one optional main action. Plan both as one package. All bands and time windows here are our own safety margins on the published scales, not simulation thresholds.
 
 ## Step 1: mode check
 
-Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, whether you have ever been promoted, and whether a promotion came since the last quarter end.
+Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
 
 ## Step 2: read the options
 
-1. Each option shows its `energy_cost` and `status_updates` for this run. Use those numbers, not memory.
+1. Each option shows its `energy_cost` and `status_updates`. Use those numbers, not memory.
 2. A `HiddenRisk` entry is never visible in your stats: add a + to R, subtract a -.
 3. Gains on Health or Dignity already at 10 are wasted.
 
 ## Step 3: plan the 3 Energy points (first matching rule wins)
 
 1. **Health or Dignity in REC**: Health recovery and Mental recovery on whichever is lower, until both are above 5; any point left goes to Network maintenance.
-2. **Risk** (current risk evidence, inside the caution window, or R 2+): Defuse legacy risk (2) plus Health recovery or Network maintenance (1).
-3. **Just promoted** (a promotion since the last quarter end): Prepare report materials, Network maintenance, then Health recovery if Health is below 8, otherwise Prepare report materials.
-4. **Deadline quarter** (the last quarter end before `nextRev`): Prepare report materials, Network maintenance, then Prepare report materials again if Health and Dignity are both 7+, otherwise the recovery action for the lower one.
-5. **Growth default**: use it only if all are true:
+2. **Deadline quarter top-up** (the last quarter end before `nextRev`). Top up first:
+   - Network maintenance if Network is still rising;
+   - Prepare report materials if Output is still rising;
+   - "still rising" means it went up since the last quarter end, or the last action spent on it raised it (at the first quarter end, count both as rising);
+   - then the points left: Defuse legacy risk if 2 remain and there is current risk evidence or R is 2+; otherwise the recovery action for the lower of Health and Dignity.
+3. **Risk** (current risk evidence, inside the caution window, or R 2+): Defuse legacy risk (2) plus Health recovery or Network maintenance (1).
+4. **Just promoted** (a promotion since the last quarter end): Prepare report materials, Network maintenance, then Health recovery if Health is below 8, otherwise Prepare report materials.
+5. **Growth default** (not in a deadline quarter): use it only if all are true:
    - the opening quarters are over;
    - Health is 6+ and no lower than at the last quarter end;
    - no risk or performance warning since the last quarter end.

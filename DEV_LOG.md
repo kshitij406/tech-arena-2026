@@ -293,3 +293,33 @@ Remaining causes:
   - The bot's risk-filtered version failed because the bot's learned risk filter also discards Health-safe options; it is not a fair test of the Skill rule.
   - Suggest: approve (i) and (ii), then a third haiku retest of 2 games.
 - **(iii) Dignity rule** from the promotion analysis (above), still pending.
+
+### v4.1 (solution/, 2026-10-26 evening)
+
+Approved by Kshitij; candidates 3 and d bot-tested first (`tools/bot/results/exp7_summary.md`, 200 games each):
+
+| Policy | Completed | Mean score | Promoted before 3rd review | Dismissed | Trust crisis | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| v8 (Skills v4) | 55% | 47.5 | 68% | 43 | 45 | baseline |
+| v8d: deadline-quarter top-up of Network and Output while still rising | 61% | 49.2 | 70% | 43 | 34 | **adopted** |
+| v8e: active Dignity protection before the first promotion (Energy and story) | 55% | 46.9 | 65% | 56 | 34 | not adopted: protecting Dignity does not cause promotion; the earlier link was correlation |
+
+Applied:
+1. state-assessment Step 5: before any grade, expect the first review 6 months after the start (published six-monthly calendar).
+2. event-choice step 6 (new): growth filter until the first promotion. After the Health, risk and money filters, strike options that may cost Network or Output, unless that would strike everything.
+3. quarterly-plan Energy rule 2 (new, candidate d): in the deadline quarter, Network maintenance if Network is still rising and Prepare report materials if Output is still rising; "still rising" is detected in-run. Leftover points go to Defuse (risk) or recovery. No limit values in the Skill.
+
+#### Haiku retest on Skills v4.1 (stopped early: the competition key arrived)
+
+| Game | Months | Ending | Score | Grades | Promoted | Network / Output vs observed level limit at each review |
+| --- | --- | --- | --- | --- | --- | --- |
+| v41-g1 | 21 | trust crisis (incidents at months 17 and 21) | 23.2 | C C C | L2 at the 2nd review (M11) | M5 N0/3 O3/3; **M11 N3/3 O3/3**; M17 N6/7 O5/6 |
+| v41-g2 | 21+ (stopped alive) | not finished | – | C C C | L2 at the 2nd review (M11) | M5 N3/3 O3/3; M11 N2/3 O2/3; M17 N7/7 O3/6 |
+
+- **Promotion target met in both games:** promoted before the third review. On v3 and v4, all four haiku games had stayed at the entry level.
+- **No-dismissal target:** neither game was dismissed; g2 was stopped at month 21.
+- **New failure mode in g1:** trust crisis.
+  - Risk remarks turned high from month 12, and the agent followed the rules: Defuse plus Lay low at Q12, Q15 and Q18, and no risk-cue options.
+  - Hidden risk still built up through story options the cue table did not flag, so two incidents came at months 17 and 21.
+  - g2 also had an incident at month 17.
+  - This is the next thing to study, on paid-run logs too.

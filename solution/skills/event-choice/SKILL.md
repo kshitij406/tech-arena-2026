@@ -14,10 +14,11 @@ Story events give a situation and two to four options. Effects are not shown bef
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
 5. **Money filter.** If Wealth is 1 or lower, strike out options that cost money, unless that would strike out everything.
-6. **Mode rule.** From the options left, choose with the rule for your mode (below).
-7. **Tie-breakers**, if still tied (below).
-8. **Act** with a note in the run-loop schema. If the chosen option carries a risk cue, add 1 to R.
-9. **Measure** only when it matters (see Measuring).
+6. **Growth filter (until your first promotion).** Strike out options that may cost Network or Output, unless that would strike out everything.
+7. **Mode rule.** From the options left, choose with the rule for your mode (below).
+8. **Tie-breakers**, if still tied (below).
+9. **Act** with a note in the run-loop schema. If the chosen option carries a risk cue, add 1 to R.
+10. **Measure** only when it matters (see Measuring).
 
 ## Cue table
 
@@ -35,7 +36,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 
 These are our own general estimates, not game rules. Correct them with what you measure during the run.
 
-## Mode rules (step 6)
+## Mode rules (step 7)
 
 - **REC**: choose the option that best protects the stat behind REC (Health, Dignity, Network, Wealth or risk).
 - **BAL**: choose the option that advances the weakest growth stat without pushing Health or Dignity to 5 or lower.
@@ -49,7 +50,7 @@ Also, in every mode:
 5. In the last year before month 48, prefer the safest option unless a stat is clearly behind.
 6. Prefer long-term standing (trust, reputation, relationships) over a one-off gain.
 
-## Tie-breakers (step 7, in order)
+## Tie-breakers (step 8, in order)
 
 1. Protect the weaker of Health and Dignity.
 2. Avoid risk.

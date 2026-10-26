@@ -341,6 +341,42 @@ def p_skillv8a2(s, m, ctx):
     return out, main
 
 
+def _stalled(s, ctx, stat: str) -> bool:
+    """In-run detection only: the stat did not rise since the last quarter end at the same level."""
+    prev = ctx["quarters"][-1]["status"] if ctx["quarters"] else None
+    return prev is not None and prev.get("level") == s.get("level") and s[stat] <= prev[stat]
+
+
+def p_skillv8d(s, m, ctx):
+    """v8 plus the deadline top-up: in the deadline quarter, Energy goes first to whichever of Network and Output
+    is not stalled (Network maintenance, Prepare report materials); leftover to risk or recovery."""
+    e, main = _v8(s, m, ctx)
+    h, d = s["health"], s["dignity"]
+    if m % 6 != 3 or min(h, d) <= 4:
+        return e, main
+    top = [a for a, k in ((NET, "network"), (REPORT, "output")) if not _stalled(s, ctx, k)]
+    inc_recent = any(m - x <= 6 for x in ctx["incident_months"])
+    left = 3 - len(top)
+    rest = []
+    if left >= 2 and (ctx["signal"] >= 2 or inc_recent or ctx["risk"] >= 2):
+        rest = [DEFUSE]
+        left -= 2
+    rest += [HEALTH if h <= d else MENTAL] * left
+    return top + rest, main
+
+
+def p_skillv8e(s, m, ctx):
+    """v8 plus active Dignity protection before the first promotion: one Mental recovery whenever Dignity is
+    below the top band, and story choices weigh Dignity higher (see DIGNITY_POLICIES)."""
+    e, main = _v8(s, m, ctx)
+    if not ctx["promotions"] and s["dignity"] < 8 and MENTAL not in e:
+        for i in range(len(e) - 1, -1, -1):
+            if e[i] in (REPORT, NET, HEALTH) and not (e[i] == HEALTH and s["health"] <= 5):
+                e = e[:i] + [MENTAL] + e[i + 1:]
+                break
+    return e, main
+
+
 def p_skillv8b(s, m, ctx):
     return _v8(s, m, ctx)  # story-choice change only: see PROTECT_LOW_POLICIES
 
@@ -367,6 +403,8 @@ POLICIES = {
     "skillv8a2": p_skillv8a2,
     "skillv8b": p_skillv8b,
     "skillv8c": p_skillv8c,
+    "skillv8d": p_skillv8d,
+    "skillv8e": p_skillv8e,
     "skillv8b2": p_skillv8b2,
     "skillv7": p_skillv7,
     "skillv6": p_skillv6,
@@ -440,13 +478,17 @@ def value(delta: dict, s: dict) -> float:
     return v
 
 
+# Policies that weigh Dignity higher in story choices before the first promotion.
+DIGNITY_POLICIES = {"skillv8e"}
+
 # Policies that, before the first promotion, avoid story options that cost the lower of Network and Output.
 # skillv8b2 applies it only after a risk filter (as event-choice does: risk filter first, then preferences).
 PROTECT_LOW_POLICIES = {"skillv8b", "skillv8b2"}
 RISK_FIRST_POLICIES = {"skillv8b2"}
 
 
-def learned_choice(choices: list[dict], status: dict, protect_low: bool = False, risk_first: bool = False) -> dict:
+def learned_choice(choices: list[dict], status: dict, protect_low: bool = False, risk_first: bool = False,
+                   dignity_boost: bool = False) -> dict:
     low = "Network" if status["network"] <= status["output"] else "Output"
 
     def score(c):
@@ -456,6 +498,8 @@ def learned_choice(choices: list[dict], status: dict, protect_low: bool = False,
         mean = {s: v / k["n"] for s, v in k["delta"].items()}
         risk = k["risk"] / k["rn"] if k["rn"] else 0
         penalty = 20 if protect_low and mean.get(low, 0) < 0 else 0
+        if dignity_boost and status["dignity"] < 10:
+            penalty -= 1.7 * mean.get("Dignity", 0)  # Dignity weighs 2.5 instead of 0.8
         return value(mean, status) - 6 * risk - penalty
 
     if risk_first:
@@ -566,7 +610,8 @@ async def play(g: Game, policy: str, events: str, rng: random.Random, learn: boo
             elif events == "learned":
                 c = learned_choice(choices, status,
                                    protect_low=policy in PROTECT_LOW_POLICIES and not rec["promotions"],
-                                   risk_first=policy in RISK_FIRST_POLICIES and not rec["promotions"])
+                                   risk_first=policy in RISK_FIRST_POLICIES and not rec["promotions"],
+                                   dignity_boost=policy in DIGNITY_POLICIES and not rec["promotions"])
             else:
                 c = rng.choice(choices)
         if ph in ("energy", "main"):

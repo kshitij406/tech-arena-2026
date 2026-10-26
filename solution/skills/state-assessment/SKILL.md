@@ -57,7 +57,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 ## Step 5: review calendar
 
 1. Quarter ends are months 3, 6, 9 … 48. A review and promotion window follow every 6 months.
-2. Note the month a grade actually arrives in `events`. The next review is expected 6 months after that month: write it as `nextRev`.
+2. Before any grade has arrived, expect the first review 6 months after the start (the published six-monthly review calendar). After that, note the month each grade actually arrives in `events`; the next review is expected 6 months later. Write it as `nextRev`.
 3. The **build quarter** is the first quarter end after a review: grow and recover.
 4. The **deadline quarter** is the last quarter end before `nextRev`: push Output.
 5. Grades:

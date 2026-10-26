@@ -188,6 +188,8 @@ async def main() -> None:
         PLAN = {"skillv8": 200, "skillv8a2": 200}
     if a.exp == "exp6":  # candidate b with the risk filter applied first, paired with v8
         PLAN = {"skillv8": 200, "skillv8b2": 200}
+    if a.exp == "exp7":  # candidate d (deadline top-up) and e (active Dignity protection), each vs v8
+        PLAN = {"skillv8": 200, "skillv8d": 200, "skillv8e": 200}
 
     PIDFILE.write_text(str(os.getpid()))
     print(f"killed {kill_orphans()} orphaned processes", flush=True)
