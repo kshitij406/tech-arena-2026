@@ -16,9 +16,15 @@ OUTPUTS="$VENDOR/.career_sim_runner/career_emu/outputs"
 WT="$(dirname "$REPO")/TechArena-variants"
 RESULTS="$REPO/results/run_queue.jsonl"
 LOGDIR="$REPO/results/logs"
-# Daily spend cap (UTC day, runner-reported cost). Run 1 (2026-10-26, USD 0.86) ran outside the queue.
-DAY_CAP_USD=10
-CAP_OVERRIDE="2026-10-26:12"   # one approved extra run on 26 Oct (v4.7-A; v4.6-A never started)
+# Spend guards (runner-reported cost; Kshitij, 26 Oct evening):
+# - session cap: all spend dated 26 or 27 Oct (through the Round 1 freeze) stays within USD 15;
+# - reserve: total spend ever stays within USD 22, keeping USD 28 of the USD 50 for Round 2 and the final;
+# - time: no new run starts at or after 15:30 GMT on 27 Oct.
+# Run 1 (26 Oct, USD 0.86) ran outside the queue.
+SESSION_DAYS="2026-10-26,2026-10-27"
+SESSION_CAP_USD=15
+TOTAL_CAP_USD=22
+NO_START_AFTER="2026-10-27T15:30:00Z"
 OUTSIDE_SPEND="2026-10-26:0.86"
 # run_id version commit
 QUEUE=(
@@ -29,6 +35,12 @@ QUEUE=(
   "v4.1-C v4.1 e0e89bf"
   "v4.7-A v4.7 ee91fe1"
   "v4.7-B v4.7 ee91fe1"
+  "v4.2-C v4.2 04d24c1"
+  "v4.7-C v4.7 ee91fe1"
+  "v4.1-D v4.1 e0e89bf"
+  "v4.7-D v4.7 ee91fe1"
+  "v4.2-D v4.2 04d24c1"
+  "v4.1-E v4.1 e0e89bf"
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
@@ -36,26 +48,30 @@ flock -n 9 || { echo "$(date -u +%FT%TZ) another run_queue.sh is running; exitin
 
 log() { echo "$(date -u +%FT%TZ) $*"; }
 
-over_budget() {  # true if today's spend plus the costliest run so far would pass the daily cap
-  python3 - "$RESULTS" "$DAY_CAP_USD" "$OUTSIDE_SPEND" "$CAP_OVERRIDE" <<'EOF'
+over_budget() {  # prints the reason and returns true if the next run must not start
+  python3 - "$RESULTS" "$SESSION_DAYS" "$SESSION_CAP_USD" "$TOTAL_CAP_USD" "$NO_START_AFTER" "$OUTSIDE_SPEND" <<'EOF'
 import json, sys, time
-results, cap, outside = sys.argv[1], float(sys.argv[2]), sys.argv[3]
-today = time.strftime("%Y-%m-%d", time.gmtime())
-oday, _, ocap = sys.argv[4].partition(":")
-if oday == today:
-    cap = float(ocap)
+results, days, session_cap, total_cap, no_start_after, outside = sys.argv[1:7]
+days = days.split(",")
 try:
     lines = [json.loads(l) for l in open(results) if l.strip()]
 except OSError:
     lines = []
-costs = [r.get("cost_usd") or 0 for r in lines if not r.get("placeholder")]
-spent = sum(r.get("cost_usd") or 0 for r in lines if not r.get("placeholder") and str(r.get("ended", "")).startswith(today))
+runs = [r for r in lines if not r.get("placeholder")]
+costs = [r.get("cost_usd") or 0 for r in runs]
 day, _, amount = outside.partition(":")
-if day == today:
-    spent += float(amount)
+total = sum(costs) + float(amount)
+session = sum(r.get("cost_usd") or 0 for r in runs if str(r.get("ended", ""))[:10] in days) + (float(amount) if day in days else 0)
 est = max(costs + [2.5])
-print(f"spent today USD {spent:.2f}, next run estimate USD {est:.2f}, cap USD {cap:.2f}", file=sys.stderr)
-sys.exit(0 if spent + est > cap else 1)
+now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+print(f"session spend USD {session:.2f} of {float(session_cap):.2f}; total USD {total:.2f} of {float(total_cap):.2f}; next run estimate USD {est:.2f}", file=sys.stderr)
+if now >= no_start_after:
+    print(f"time stop: no new run after {no_start_after}"); sys.exit(0)
+if session + est > float(session_cap):
+    print(f"session cap: USD {session:.2f} + {est:.2f} would pass USD {float(session_cap):.2f}"); sys.exit(0)
+if total + est > float(total_cap):
+    print(f"reserve: USD {total:.2f} + {est:.2f} would pass USD {float(total_cap):.2f} (USD 28 kept)"); sys.exit(0)
+sys.exit(1)
 EOF
 }
 
@@ -102,13 +118,15 @@ trap 'ln -sfn ../../solution "$VENDOR/solution"; stop_jiuwen' EXIT
 
 for entry in "${QUEUE[@]}"; do
   read -r id ver commit <<<"$entry"
-  if over_budget; then
-    log "daily cap: USD $DAY_CAP_USD would be exceeded by the next run; stopping (rerun tomorrow to resume)"
-    break
-  fi
   if finished "$id"; then
     log "$id: already done or aborted in results, skipping"
     continue
+  fi
+  if reason="$(over_budget)"; then
+    skipped=""
+    for e in "${QUEUE[@]}"; do read -r sid _ _ <<<"$e"; finished "$sid" || skipped="$skipped $sid"; done
+    log "stopping before $id: $reason. Planned runs not started:$skipped"
+    break
   fi
   started="$(date -u +%FT%TZ)"
   dir="$WT/$ver-$commit"
@@ -117,7 +135,8 @@ for entry in "${QUEUE[@]}"; do
     log "$id: worktree $dir is not at $commit"; record "$id" "$ver" "$commit" "$started" error "worktree not at commit" ""; continue
   fi
   ln -sfn "$dir/solution" "$VENDOR/solution"
-  fails="$(cd "$VENDOR" && uv run python -m career_sim_runner validate --submission solution 2>&1 | grep '^\[FAIL\]' | grep -v 'presentation.mp4')"
+  # the runner's own pre-play check (no video needed); the CLI validate stops at the missing video first
+  fails="$(cd "$VENDOR" && uv run python -c 'from pathlib import Path; from career_sim_runner.validate import validate_submission as v; r = v(Path("solution"), require_presentation=False); print("; ".join(f"{c.name}: {c.detail}" for c in r.checks if not c.ok))' 2>&1)"
   if [[ -n "$fails" ]]; then
     log "$id: validate failed: $fails"; record "$id" "$ver" "$commit" "$started" error "validate: $fails" ""; continue
   fi

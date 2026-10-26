@@ -125,7 +125,7 @@ def stop_runner() -> None:
     out = subprocess.run(["pgrep", "-f", "-x", r".*python[0-9.]* -m career_sim_runner play .*"], capture_output=True, text=True).stdout
     for pid in out.split():
         try:
-            os.kill(int(pid), signal.SIGINT)
+            os.kill(int(pid), signal.SIGTERM)  # the runner ignores SIGINT (seen when stopping v4.4-B)
         except OSError:
             pass
 
