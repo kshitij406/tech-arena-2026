@@ -337,3 +337,29 @@ Session `46af9d75…`, label `v6.2-haiku-g4`. It completed 48 months, scored 59.
 - **Skill learning:** none. Rule 6 held at M42 (N 36 and O 25, both unchanged from M39, at L4, Health 10, risk low), but the marks were `=`, and the player chose PR, PR, NM.
 
 **Reading:** the caution-window duty and incident counting now work. Trend marks and the 4-quarter-end count still drift in long stretches with no Defuse, and the window example halved the false yes count.
+
+## v6.2 final (a6a96b3, tag `v6.2-candidate` moved here): worked note example
+
+Note format only, no rule changes. career-run-loop gains the example `qe S20 N9 O9 trend S+ Nlim Olim | lastDefuse M18 (QE+4) duty QE M30 | nextRev M33 (3) win no`, plus the line "trend marks use only `+` and `lim`, unlike Step 4's `=` and `-`". It replaces the earlier `M9 … (3) win no` example. Wording trims: the six-dimension list in the intro (also in `public_rules.md`), and the priority 3, two-calls, `logs://` and token-discipline lines. Words: career-run-loop 1,100. Dev-text scan clean; validate OK on a scratch copy.
+
+### v6.2 Haiku game 5 (free subagent, not the official platform)
+
+Session `7e519eb1…`, label `v6.2-haiku-g5`. It completed 48 months, scored 61.5, grades CCCBBBBA, final level L4. Promotions: L2 at M12, L3 at M24, L4 at M30. No incidents (the engine logged 0; B stayed 0).
+- **Trend marks:**
+  - Only `+` and `lim` were used; one malformed `lim+?` at M6.
+  - Against the `qe` numbers, the marks are right everywhere except M48: N 35→36 and O 24→26 were marked `lim`.
+- **lastDefuse count:**
+  - Correct at M3–M12 (none QE+1 to QE+4), M30–M36 and M45, and reset at each Defuse.
+  - Wrong at M21 (QE+3, should be 1).
+- **Duties:**
+  - Missed at M12: QE+4 was written, but the note said `duty none`.
+  - Paid at M15, M18, M24, M27 (high signals), M39 (QE+4) and M42 (high signal at M41); Defuse also at M48.
+  - The notes kept a stale `high-risk` from M28 to M36 (engine signal below 2), and the player did not act on it.
+- **Skill learning:**
+  - M36 (SL + HR): rule 6 did not hold (trend S+ N+ O+).
+  - M45 (SL + NM): rule 6 held (N and O `lim`, at L4, risk low). Correct.
+  - At M42 rule 6's marks held, but the signal was high, so the risk duty came first. Correct.
+- **Window:** 40 false `yes`.
+- **Broken:** nothing. No early death and no action errors. The notes were well formed apart from `lim+?` and a stray `R2?`.
+
+v6 is frozen at `v6.2-candidate` (a6a96b3). The paid runs approved for tonight were cancelled by Kshitij before anything was queued; the queue file in main is unchanged.
