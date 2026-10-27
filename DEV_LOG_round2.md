@@ -301,3 +301,39 @@ Session `46a7d709…`, label `v6.1-haiku-g3`. It completed 48 months, scored 62.
 - The window false-yes problem at 3 months to review is unchanged.
 
 No change applied.
+
+## v6.2 (2026-10-27, ee6ad35, tag `v6.2-candidate`): mechanical fixes
+
+Approved by Kshitij.
+
+**Why the caution-window Defuse was missed in game 3.** No precedence rule overrode it.
+- At M24, the player had reset B to 0, so the window was lost.
+- At M42, the note said `duty none`, because 6.5 did not count the caution window as a duty (it sat separately in 6.4). Energy rule 4 should have fired but was not applied.
+- A latent gap also existed: at a deadline quarter inside the window, rule 3 outranks rule 4.
+
+Fix: each quarter end inside the caution window is now an owed risk duty in 6.5. That makes it Energy rule 1, which outranks every other rule. The Defuse clause in 6.4 was removed.
+
+Other changes:
+- Only `+` or `lim` are valid trend marks; no change is `lim`.
+- Before the first Defuse the note reads `lastDefuse none (QE+<n>)`, counted from month 0, and the 4-quarter-end duty applies from month 0.
+- B is a running total that never decreases.
+- Note example: `M9 … nextRev M12 (3) win no`. The window rule text is unchanged.
+- Trims, wording only.
+
+Words: state-assessment 1,100, career-run-loop 1,097. Dev-text scan clean; validate OK on a scratch copy.
+
+### v6.2 Haiku game 4 (free subagent, not the official platform)
+
+Session `46af9d75…`, label `v6.2-haiku-g4`. It completed 48 months, scored 59.8, grades CCBBBBBA, final level L5. Promotions: L2 at M12, L3 at M18, L4 at M30, L5 at M48.
+- **Marks other than `+` or `lim`:** `=` and `-` appear at M6–12, M18–21, M27–33 and M39–48. The player keeps using the Health and Dignity notation from Step 4.
+- **lastDefuse count:**
+  - Correct from M3 to M24 (none QE+1, none QE+2, M9 +0, +1, M15 +0, M18 +0, +1, +2).
+  - From M27 it stalls: +2, +3, +3, +3, +3, +4, +4, +4, where the true values are 3 to 10.
+- **Duties:**
+  - Paid: M9 (high signal at M7–8; main action stayed the key project before the first promotion, which is correct), M15 (engine incident at M13 and crit signal), M18 (caution window).
+  - Missed: the 4-quarter-end duty, owed from M30 to M48. The count stalled, and even when the note reached QE+4 (M42 to M48) it said `duty none`.
+- **Incidents:** 1 counted, matching the 1 the engine logged (M13). B stayed at 1.
+- **Window:** 27 false `yes`, down from 43. M27, M39 and M45 are correct at `(3) win no`; M9, M15, M21 and M33 are still `yes`.
+- **Skill learning:** none. Rule 6 held at M42 (N 36 and O 25, both unchanged from M39, at L4, Health 10, risk low), but the marks were `=`, and the player chose PR, PR, NM.
+
+**Reading:** the caution-window duty and incident counting now work. Trend marks and the 4-quarter-end count still drift in long stretches with no Defuse, and the window example halved the false yes count.
