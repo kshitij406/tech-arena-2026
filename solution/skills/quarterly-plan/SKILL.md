@@ -54,7 +54,7 @@ Hard rules:
 
 1. **Health 4 or lower**: Lay low and reduce risk.
 2. **Not yet promoted, up to month 12**: Apply for a key project, whatever the risk position (Energy rule 2 handles risk), unless its shown effects add HiddenRisk. After month 12 without a promotion, use lines 3 to 5.
-3. **Current risk evidence** (risk signal `high` or `crit` now, or an incident inside the caution window): Lay low and reduce risk. A stale signal or R alone never counts.
+3. **Current risk evidence** (risk signal `high` or `crit` now, or an incident inside the caution window): Lay low and reduce risk. A stale signal or R alone never counts, except under the no-remark fallback in `state-assessment` Step 1.5.
 4. **Network low, or Dignity is the REC reason**: Repair a key relationship.
 5. **Otherwise**: Apply for a key project, including the deadline quarter, after a weak grade and after a promotion.
 
