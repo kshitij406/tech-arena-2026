@@ -121,3 +121,11 @@ Player: claude-haiku, **not official platform**. Records are labelled round2-v5.
 - Upper bound counting every free alternative (whole game): g1 19, g2 5 in 21 months.
 
 **g2's trust crisis.** The risk signal was `high` from month 2 and stayed high through M13, then `crit` at M13 and M20. The agent took Defuse and Lay low, and v4.1's Haiku g1 died the same way. Nothing links it to the window: the window choices in g2 were all low-risk. The hidden risk most likely came from story options the cue table does not flag, the open problem from v4.1. Not investigated further here.
+
+## v5.2 frozen for paid runs (Kshitij, 27 Oct about 01:00 UTC)
+
+- **Frozen** at `bb42736` (tag `v5.2-freeze`). No Skill edits until the paid run has been analysed. Later commits on this branch are logs only, and the Skills at the head are identical to `bb42736`.
+- **Approved:** 1 paid run of `bb42736` on Tue 27 Oct, started by 14:00 UK and finished before 19:00. Pinned worktree: `~/TechArena-variants/v5.2-bb42736` (detached). Before starting, check that no other paid run (for example scripts-v5-B) is using the shared `career_emu` instance.
+- **Report:** months survived and end reason; score; first-review Network and Output against the L1 highs, and the promotion month; window field correctness in months 4–5 and 10–11; token total.
+
+**Known issue (not fixed, by decision):** false `win yes` in deadline-quarter months outside the window. In v5.2-g2 at M9 and M21, the note shows `(3) win yes`, which contradicts its own arithmetic. Story turns in those months come before the quarter end, so a false yes there strikes options the window should not strike. The paid run will show whether DeepSeek does the same.
