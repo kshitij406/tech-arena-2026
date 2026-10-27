@@ -197,3 +197,32 @@ Finding (previous entry): in 12 of the 18 months where the tester's own note sho
 - **C. Risk evidence before the deadline top-up.** The Energy rules put the deadline-quarter top-up (rule 2) before risk (rule 3), and the top-up left room for Defuse only when 2 points remained. At M45 (deadline quarter, signal `high`) that meant top-ups even if the risk rules had been read. Now rule 2 is **Risk evidence** (signal `high` or `crit`, or an incident in the caution window): Defuse plus Health recovery or Network maintenance, even in the deadline quarter. The R 2+-only case stays below the top-up (rule 4), so routine deadline quarters are unchanged. The main action's "(Energy rule 2 handles risk)" now points at the risk rule. Trade-off: with a high signal before a review, the Output/Network top-up is lost; before the first review (M6) that touches the promotion pattern from Round 1 (v4.4-A had a high-level remark at M4). Trim: "After a D grade" in "Across the 48 months" now points to `state-assessment` Step 5 instead of repeating it. Words: quarterly-plan 1,149 → 1,138. `skills_design.md` updated.
 
 Checks after A–C: dev-text scan clean (same 21-game bot corpus on Rutvi's Mac, same pre-existing info lines; rerun on Kshitij's corpus before submitting); pre-play check passes; all four front matters intact. Words since G1–G5: career-run-loop 999 → 995, event-choice 1,096 → 1,074, quarterly-plan 1,158 → 1,138, state-assessment 1,155 → 1,133 (still over the 1,100 guide: state-assessment and quarterly-plan). Not tested on any model. Suggested check for the next game or paid run: count notes with signal `high`/`crit` whose mode is not REC (zero expected after B).
+
+## Haiku test game on v5.2 + G1–G5 + A–C (27 Oct, Rutvi's Mac, no paid run)
+
+Same setup as the G1–G5 game: plain `skill-tester` (claude-haiku, **not official platform**), main's guard pointed temporarily at this worktree's Skills (checked first) and restored with `git checkout` after the game. One `new_game`, 202 observe / 201 take_action, 0 `check_latest_logs`. Record: `gamelogs/games/2026-10-27_subagent_45f93436…json` (label round2-v5-AC-g1, on Rutvi's Mac).
+
+| Months | Ending | Score | Grades | Promotions (review month) | Incidents |
+| --- | --- | --- | --- | --- | --- |
+| **48** | completed | **65.8** (risk control 10.0, health & dignity 15.0, network 6.0) | C B B B B B B A | L2 M5, L3 M11, L4 M23, L5 M47 | 0 |
+
+**Fix B check: every note with signal `high` or `crit` shows REC.** 39 of 39 notes, in all 7 months with a `high` signal (12, 24–26, 31, 33, 42; no `crit`). In the previous game, 6 of 18 such months showed REC. No note had `high` with BAL.
+
+**Quarter ends on risk evidence (fix C):**
+
+| Quarter end | Kind | Signal / reason | Energy | Main action |
+| --- | --- | --- | --- | --- |
+| M12 | build | `high` | Defuse + Health recovery | Lay low |
+| M24 | build | `high` | Defuse + Health recovery | Lay low |
+| M27 | **deadline** (review M29) | `low`, caution window (self-counted incident) | Defuse + Network maintenance | Lay low |
+| M33 | **deadline** (review M35) | `high` | Defuse + Health recovery | Lay low |
+| M42 | build | `high` | Defuse + Network maintenance | Lay low |
+
+Other quarter ends with signal `none`/`low` took the normal plans (for example M9 and M45 deadline top-ups with 3× Prepare report materials and the key project). Grades at the reviews after the risk deadline quarters stayed B (M29, M35); the level stayed L4 from M23 to M47.
+
+**Slips:**
+- At M26 the agent set B1 from story text, but the game recorded no incident. That opened a caution window it then followed at M27 (more cautious than needed, no harm visible).
+- M30, the second quarter end of that window, took Skill learning + Prepare report materials and the key project; by `state-assessment` Step 6.4 it should have been Defuse and Lay low.
+- 22 notes dropped the `L<level>` field (schema slip, as in earlier games).
+
+One Haiku game with different event draws; the score is in the range of the v5.2 Haiku games (63.8 and above). It shows fix B working on this model; whether DeepSeek needs it is open until a paid run's notes are checked the same way.
