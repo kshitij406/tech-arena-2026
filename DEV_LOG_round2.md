@@ -41,7 +41,7 @@ Compared with v4.1's two Haiku games (DEV_LOG "Haiku retest on Skills v4.1"): v4
 - **Cost taken while a costless option existed (rule ignored):**
   - g1 M4: a fair rating at a friend's expense, Network −2, when recusing cost nothing. Refilled before M5.
   - g1 M16: the strongest principled refusal (Network −2) over a version costing Network −1 with Output +1.
-  - g1 M29: a quality lecture (Network −2) over admitting the process was too rigid (Network +1). This was the last-year–style "principled" preference again.
+  - g1 M29: a quality lecture (Network −2) over admitting the process was too rigid (Network +1). The note reads it as principled.
   - g1 M47: the boundary option (protect family weekend, Network −1, Output −1) at Health 10, when the delivery option cost only Health. The note cites "final year": the last-year "prefer the safest" preference beat the window rule, which is exactly what rule 1 forbids.
   - g2 M22: own visibility at a peer's expense (Network −1) when a neutral answer cost nothing. This is the new peer note, not applied. Refilled before M23.
 - **No safe option (after the risk filter):** g1 M10–M11, the window that cost g1 its M11 promotion. The mentoring follow-ups (the other option was blame-shifting), a code-review block (the alternatives read as risk cues), and a refusal to leak to a competitor (boundary, Network −1; the alternative was gossip). Network fell from 7 to 3 across the window. That leaves the analysis' NS class unfixed by these two changes.
