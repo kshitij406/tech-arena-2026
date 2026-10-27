@@ -9,7 +9,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 
 ## Steps (do every step, in order)
 
-1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next.
+1. **Mode check.** Take the mode from `state-assessment` Step 2. It is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; risk signal `high` or `crit`, or an incident inside the caution window; a warning since the last quarter end; a C or D grade with the deadline quarter next.
 2. **Read every option** and estimate its effect on each stat with the cue table below.
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
@@ -45,11 +45,10 @@ Our own estimates, not game rules; correct them with what you measure. Also ours
 
 Also, in every mode:
 1. Before the first quarter end no recovery action exists yet: choose the option least likely to cost Health.
-2. Inside the caution window after an incident, or with the risk signal `high` or `crit`, never take a risk-cue option (step 4 already removed them; do not add one back).
-3. With Network low, prefer cooperative options even at a small cost elsewhere.
-4. After a D grade, until the next review: prefer options that grow Output or make your work visible.
-5. In the last year before month 48, prefer the safest option unless a stat is clearly behind.
-6. Prefer long-term standing (trust, reputation, relationships) over a one-off gain.
+2. With Network low, prefer cooperative options even at a small cost elsewhere.
+3. After a D grade, until the next review: prefer options that grow Output or make your work visible.
+4. In the last year before month 48, prefer the safest option unless a stat is clearly behind.
+5. Prefer long-term standing (trust, reputation, relationships) over a one-off gain.
 
 ## Pre-review window
 

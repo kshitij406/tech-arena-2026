@@ -9,7 +9,7 @@ At each quarter end you get 3 Energy (unused Energy is lost), then one optional 
 
 ## Step 1: mode check
 
-Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
+Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; risk signal `high` or `crit`, or an incident inside the caution window; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
 
 ## Step 2: read the options
 
@@ -73,7 +73,7 @@ Notes on the main action:
 
 ## Across the 48 months
 
-1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, and aim to be promoted early. Pair Skill learning with recovery only when the growth default applies.
+1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, and aim to be promoted early.
 2. **After a D grade**: our policy is to treat the next review as survival-critical. Push Output and visibility, and avoid optional risk until it has passed. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`).
 3. **Middle years**: each review is a deadline. Grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
 4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
@@ -81,4 +81,4 @@ Notes on the main action:
 
 ## Reference
 
-`reference/public_rules.md` restates the published tables (actions, salary, grades, failure directions). Read it only if you have not seen the employee handbook in this game.
+Read `reference/public_rules.md` (the published tables) only if you have not seen the employee handbook in this game.

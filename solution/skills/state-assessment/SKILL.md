@@ -31,7 +31,7 @@ REC (recover) if **any** line is true:
 2. Health or Dignity has fallen at two quarter ends in a row.
 3. Wealth is 0 or lower.
 4. Network is low: it is 0, it fell at two quarter ends in a row, or it is below half its highest value at your current level.
-5. There is current risk evidence (Step 1.5).
+5. The risk signal is `high` or `crit`, or an incident is inside the caution window (or the Step 1.5 fallback applies).
 6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
 7. The last grade was C or D and the next quarter end is the deadline quarter.
 
@@ -89,9 +89,3 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 
 1. Expectations rise with the level. If visible stats drop around the promotion, take the new values as the baseline (not a mistake).
 2. Rebuild Output and Network straight away (see `quarterly-plan`).
-
-## Opening phase (the first two quarter ends)
-
-1. Recovery only arrives at quarter ends: protect wellbeing in story choices.
-2. Take no 2-point action that costs Health or Dignity.
-3. Aim to be promoted early.
