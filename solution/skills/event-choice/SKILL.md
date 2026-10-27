@@ -14,7 +14,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
 5. **Money filter.** If Wealth is 1 or lower, strike out options that cost money, unless that would strike out everything.
-6. **Growth filter (until your first promotion, and in every pre-review window).** Strike out options that may cost Network or Output, unless that would strike out everything.
+6. **Growth filter (until your first promotion or month 12, whichever comes first, and in every pre-review window).** Strike out options that may cost Network or Output, unless that would strike out everything.
 7. **Mode rule.** From the options left, choose with the rule for your mode (below).
 8. **Tie-breakers**, if still tied (below).
 9. **Act** with a note in the run-loop schema. If the chosen option carries a risk cue, add 1 to R.

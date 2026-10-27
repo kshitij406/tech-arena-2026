@@ -72,7 +72,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 1. Current risk evidence: Defuse legacy risk at the next quarter end and refuse every risk-cue option.
 2. Signal `crit`: also take only the safest story options.
 3. R at 2 or more (our margin) without current evidence: Defuse legacy risk at the next quarter end. Do not lay low for R alone.
-4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion the key project comes first).
+4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion and up to month 12 the key project comes first).
 
 ## Step 7: near-limit checks
 
