@@ -19,6 +19,8 @@ Take the result of `state-assessment`. The mode is REC if any is true: Health or
 
 ## Step 3: plan the 3 Energy points (first matching rule wins)
 
+The rules assume the published costs (2 or 1 of 3 Energy). If the observation shows other costs or another budget, keep the same priorities in the same order and buy what the shown Energy allows.
+
 1. **Health or Dignity in REC**: Health recovery and Mental recovery on whichever is lower, until both are above 5; any point left goes to Network maintenance.
 2. **Deadline quarter top-up** (the last quarter end before `nextRev`). Top up first:
    - Network maintenance if Network is still rising;
