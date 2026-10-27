@@ -21,3 +21,32 @@ Choices made while applying it:
 Checks: words event-choice 1,099, state-assessment 1,065, quarterly-plan 1,095 (unchanged), career-run-loop 989 (unchanged). `python3 tools/devtext_scan.py solution`: clean. Runner `validate` on a scratch copy with a 1-byte placeholder video: all four checks OK (on the worktree itself only `presentation.mp4` is missing, as on main).
 
 Test setup: `~/.claude/agents/skill-tester-r2v5.md` (haiku, same prompt as `skill-tester`, Skills path = this worktree) with `tools/hooks/skill_tester_r2v5_guard.py` (five game tools and Read under this worktree's `solution/skills/` only; checked: a Read of main's Skills is denied).
+
+## Haiku test games on v5 (2026-10-27, no paid runs)
+
+Player: claude-haiku through the dev MCP server, **not official platform** (not deepseek-v4-flash, no IDENTITY.md, no JiuwenSwarm prompt). First message: the runner's `play_headless.md` plus one line giving the Skills path.
+
+Setup note: the new `skill-tester-r2v5` agent type was not loaded until after the games had started. So the games ran on the existing `skill-tester`, with main's `tools/hooks/skill_tester_guard.py` pointed **temporarily** at this worktree's `solution/skills/` only (a Read of main's Skills was denied, checked before the games). It was restored with `git checkout` straight after; main's tree is clean. Neither game read anything outside the worktree's Skills: both report that IDENTITY.md was blocked. Records: `gamelogs/games/2026-10-27_subagent_76ac8ab7…json` (label round2-v5-g1) and `…6433d6db…json` (round2-v5-g2), ingested with `--player "claude-haiku, not official platform"`. Untaken options were read from the testers' own transcripts; their effects come from our gamelog records.
+
+| Game | Months | Ending | Score | Grades | Promotions (review month) | Network / Output going into each review vs the highest seen at that level in these two games |
+| --- | --- | --- | --- | --- | --- | --- |
+| v5-g1 | **48** | completed, 0 incidents | **68.0** | C C B B B A A A | L2 M5, L3 M17, L4 M23, L5 M47 | M5 N3 O3 (L1 6/3); M11 **N3/7 O6/7**; M17 N7/7 O5/7; M23 N22/21 O16/16; M29 N30/36 O20/30; M35 N36/36 O26/30; M41 N37/36 O26/30; M47 N34/36 O25/30 |
+| v5-g2 | **48** | completed, 0 incidents | **70.1** | C B B B B A A B | L2 M5, L3 M11, L4 M23, L5 M41 | M5 N4 O3; M11 N7/7 O8/7; M17 N21/21 **O7/16**; M23 N21/21 O16/16; M29 N35/36 O21/30; M35 N36/36 O25/30; M41 N35/36 O27/30; M47 N37/41 O33/34 |
+
+Compared with v4.1's two Haiku games (DEV_LOG "Haiku retest on Skills v4.1"): v41-g1 21 months, trust crisis, 23.2; v41-g2 48 months, 52.2; both first promoted at M11. On v5 **both games were promoted at the first review (M5)**, both completed, and both ended at L5 (68.0, 70.1). n = 2, a different model and different event draws, so this does not isolate the window rule.
+
+**Did the window rule fire?** The agent never named the window ("window" and "pre-review" appear in no note or reasoning text). "Growth filter" is named 4 times in g1 and 2 times in g2. Choices inside the windows (story choices in the two months after each deadline quarter end):
+- **Followed, Network over Output:** g1 M11 (mentoring intensity: took Output +2, Network −2, note "growth filter: protect Output"); g1 M46 and g2 M47 (declined an optional organiser role: Output up, Network down).
+- **Followed, no costly option chosen:** most window choices in g2 (M5, M17, M23, M41 windows: almost no Network or Output losses).
+- **Cost taken while a costless option existed (rule ignored):**
+  - g1 M4: a fair rating at a friend's expense, Network −2, when recusing cost nothing. Refilled before M5.
+  - g1 M16: the strongest principled refusal (Network −2) over a version costing Network −1 with Output +1.
+  - g1 M29: a quality lecture (Network −2) over admitting the process was too rigid (Network +1). This was the last-year–style "principled" preference again.
+  - g1 M47: the boundary option (protect family weekend, Network −1, Output −1) at Health 10, when the delivery option cost only Health. The note cites "final year": the last-year "prefer the safest" preference beat the window rule, which is exactly what rule 1 forbids.
+  - g2 M22: own visibility at a peer's expense (Network −1) when a neutral answer cost nothing. This is the new peer note, not applied. Refilled before M23.
+- **No safe option (after the risk filter):** g1 M10–M11, the window that cost g1 its M11 promotion. The mentoring follow-ups (the other option was blame-shifting), a code-review block (the alternatives read as risk cues), and a refusal to leak to a competitor (boundary, Network −1; the alternative was gossip). Network fell from 7 to 3 across the window. That leaves the analysis' NS class unfixed by these two changes.
+
+**Ambiguities the agent hit:**
+1. **No formal escalation vs Network over Output** (g1 M22): the only options were escalating to senior leadership (Network −2, Output +1) or coordinating privately (Network +2, Output −1). Rule 2 forbids the first and rule 3 prefers it. The agent escalated. Promoted anyway at M23.
+2. **Last-year preference vs window** (g1 M47): the agent read "prefer the safest option" as allowing a Network and Output cost. Rule 1 says preferences cannot bring back a struck option, but the agent did not apply it there.
+3. No conflict seen with the Health or risk filters. The risk filter correctly outranked the window (g1 M10–M11).
