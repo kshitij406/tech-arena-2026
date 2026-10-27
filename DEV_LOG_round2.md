@@ -50,3 +50,14 @@ Compared with v4.1's two Haiku games (DEV_LOG "Haiku retest on Skills v4.1"): v4
 1. **No formal escalation vs Network over Output** (g1 M22): the only options were escalating to senior leadership (Network −2, Output +1) or coordinating privately (Network +2, Output −1). Rule 2 forbids the first and rule 3 prefers it. The agent escalated. Promoted anyway at M23.
 2. **Last-year preference vs window** (g1 M47): the agent read "prefer the safest option" as allowing a Network and Output cost. Rule 1 says preferences cannot bring back a struck option, but the agent did not apply it there.
 3. No conflict seen with the Health or risk filters. The risk filter correctly outranked the window (g1 M10–M11).
+
+## v5.1 (2026-10-27): window tie-break rules and a per-turn window field
+
+Kshitij's three edits before any paid run:
+1. **event-choice window rule 2:** prefer a private or low-key option to a formal escalation, even at an Output cost of 1, unless Output is at the highest seen at the current level. "Its level's limit" becomes the agent's own record of the highest Output seen at that level, because no limit values may go in the Skill. The rule only matters when Output is below that high.
+2. **event-choice window rule 3:** the last-year "safest option" preference wins only when the safer option avoids a Health cost or crisis risk; otherwise the window wins.
+3. **state-assessment result line:** it now always ends with the required field `Pre-review window: yes/no (next review month N)`. So the field can be seen every turn (and in the official notes), the run-loop note schema carries it as `nextRev M<month> win <yes or no>`. That adds about 2 words per note.
+
+Trims to stay under 1,100 words (no rule removed): the intro sentence on event frequency, a shorter follow-up step 1, and the two notes merged into the "our own estimates" line. Words: career-run-loop 996, event-choice 1,098, quarterly-plan 1,095, state-assessment 1,080. Dev-text scan clean; validate OK on a scratch copy with a placeholder video.
+
+Tooling: main's `tools/hooks/skill_tester_guard.py` now takes `--agent` and `--skills` (or `SKILL_TESTER_AGENT` / `SKILL_TESTER_SKILLS`); the defaults are unchanged (main `d57012c`, not pushed). `skill-tester-r2v5` calls it with this worktree's Skills, so the branch's own guard copy is removed. Checked: main's Skills are denied to r2v5, Bash is denied, worktree Skills are allowed, and plain `skill-tester` is unchanged.

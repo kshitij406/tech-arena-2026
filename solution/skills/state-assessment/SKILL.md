@@ -5,7 +5,7 @@ description: Works out the current play mode (REC, BAL or PUSH), the weakest gro
 
 # State assessment
 
-Work through the steps in order. Result: one short line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`. Then use `event-choice` or `quarterly-plan`.
+Work through the steps in order. Result: one short line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`, always ending with the required field `Pre-review window: yes/no (next review month N)` (Step 5). Then use `event-choice` or `quarterly-plan`.
 
 Every number and time window here is **our own safety margin** on the published scales, not a simulation threshold (those are not published).
 

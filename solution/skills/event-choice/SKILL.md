@@ -5,7 +5,7 @@ description: Chooses one option for a monthly story event in the Career Survival
 
 # Event choice
 
-Story events give a situation and two to four options. Effects are not shown before you choose, and they are real trade-offs: an honest or helpful option can still cost Health, Network or Output. Decide from the text in front of you, never from recognising a particular event. Story events come up to three times a month while recovery comes only at quarter ends, so every story choice can move your stats and your hidden risk.
+Story events give a situation and two to four options. Effects are not shown before you choose, and they are real trade-offs: an honest or helpful option can still cost Health, Network or Output. Decide from the text in front of you, never from recognising a particular event.
 
 ## Steps (do every step, in order)
 
@@ -35,9 +35,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 | **Risk cue**: shortcut, cover-up, bending rules, blame-shifting, or "bet it won't happen" (accepting a known problem in the hope it never surfaces) | Can look good on visible stats now; carries hidden risk that can surface later |
 | Costs money | Wealth - |
 
-Our notes: taking visibility at a peer's expense likely costs Network. A low-key version of a helpful gesture can avoid a cost.
-
-These are our own general estimates, not game rules. Correct them with what you measure during the run.
+Our own estimates, not game rules; correct them with what you measure. Also ours: taking visibility at a peer's expense likely costs Network; a low-key version of a helpful gesture can avoid a cost.
 
 ## Mode rules (step 7)
 
@@ -56,9 +54,10 @@ Also, in every mode:
 ## Pre-review window
 
 From the deadline quarter end until that review's grade arrives (`state-assessment` Step 5):
-1. The growth filter (step 6) ranks above the mode rule and the in-every-mode preferences: they never bring back an option it struck. The Health, risk and money filters still rank above it.
-2. Take on no optional new commitment and start no formal escalation.
-3. If every option costs something, prefer losing Network over losing Output (our policy).
+1. The growth filter (step 6) ranks above the mode rule and the in-every-mode preferences: they never restore an option it struck. Steps 3 to 5 still rank above it.
+2. Take on no optional new commitment and start no formal escalation. Prefer a private or low-key option to it, even at an Output cost of 1, unless Output is at your highest seen at this level.
+3. The last-year preference wins only when the safer option avoids a Health cost or crisis risk; otherwise the window wins.
+4. If every option costs, prefer losing Network over losing Output (our policy).
 
 ## Tie-breakers (step 8, in order)
 
@@ -69,7 +68,7 @@ From the deadline quarter end until that review's grade arrives (`state-assessme
 
 ## Follow-up steps
 
-1. If an event comes back with another step, now or in a later month, treat it as a new decision with the current stats: start again at step 1.
+1. Treat each follow-up step, now or later, as a new decision with the current stats: start again at step 1.
 2. Do not double down on an earlier choice that is now costing you. In a follow-up the open, repairing option is usually right.
 
 ## Measuring
