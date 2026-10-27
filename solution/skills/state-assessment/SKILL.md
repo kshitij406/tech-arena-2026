@@ -1,6 +1,6 @@
 ---
 name: state-assessment
-description: Works out the current play mode (REC, BAL or PUSH), the weakest growth stat, the wellbeing trend, the review calendar and the hidden-risk position in the Career Survival Agent game. Use before every event choice and quarterly plan, and at once when `events` show a grade, promotion, warning, risk remark or incident.
+description: Works out the play mode, weakest growth stat, wellbeing trend, review calendar and hidden-risk position in the Career Survival Agent game. Use before every event choice and quarterly plan, and at once when `events` show a grade, promotion, warning, risk remark or incident.
 ---
 
 # State assessment
@@ -17,7 +17,7 @@ Every number and time window here is **our own safety margin** on the published 
    - Risk building or serious: `high`.
    - Harm close at hand: `crit`.
    - A remark more worrying than the previous one counts at least as `high`.
-2. **Incidents `B`**: only harm caused by your own earlier risk (legacy risk blowing up) is one; ordinary story setbacks are not. In that same note add 1 to B, add 2 to R and start the caution window. A second serious blow-up ends the run (confirm in `show_employee_handbook`).
+2. **Incidents `B`**: only harm caused by your own earlier risk (legacy risk blowing up) is one; ordinary story setbacks are not. B is a running total that never decreases. In that note add 1 to B and 2 to R, and start the caution window. A second serious blow-up ends the run (confirm in `show_employee_handbook`).
 3. **Caution window**: from an incident until two quarter ends have passed.
 4. **Risk total `R`** (start at 0, never below 0):
    - add the `HiddenRisk` shown in each quarterly option you take (negative subtracts);
@@ -48,7 +48,7 @@ Otherwise BAL (balanced), the normal mode.
 1. Of Skill, Network and Output, take the one that grew least over the last two quarter ends.
 2. If feedback names one, take that one.
 3. If two are close and a review is next, take Output.
-4. **Growth trend** (each quarter end, before any Energy is spent): record the current stats as `qe S<n> N<n> O<n>`. Mark each `+` if higher than the previous `qe` record at this level, else `lim` (this level's limit). At a level's first quarter end all are `+`. Set the marks once; never change them after spending.
+4. **Growth trend** (each quarter end, before any Energy is spent): record the current stats as `qe S<n> N<n> O<n>`. Mark each `+` if higher than the previous `qe` record at this level, else `lim`. Only `+` or `lim` are valid: no change is `lim`. At a level's first quarter end all are `+`. Set marks once; never change them after spending.
 
 ## Step 4: wellbeing trend
 
@@ -71,9 +71,9 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 
 1. Current risk evidence: refuse every risk-cue option.
 2. Signal `crit`: also take only the safest story options.
-3. R at 2 or more: Defuse at the next quarter end, but do not lay low for R alone.
-4. Inside the caution window: refuse every risk-cue option and add no new risk. Defuse at each quarter end in the window, and Lay low as the main action.
-5. **Risk duty**: owed after any `high` or `crit` signal or incident, and when the `lastDefuse` count reaches QE+4 (our margin). Pay it with Defuse legacy risk at the very next quarter end, even if the signal has eased. A promotion, a new level or the key project never cancels it, even before the first promotion. Note `duty QE M<month>` while owed, else `duty none`.
+3. R at 2 or more: Defuse at the next quarter end (never Lay low for R alone).
+4. Inside the caution window: refuse every risk-cue option, add no new risk, and Lay low as the main action.
+5. **Risk duty**: owed after any `high` or `crit` signal or incident, at each quarter end inside the caution window, and when the `lastDefuse` count reaches QE+4 (our margin, counted from month 0). Pay it with Defuse legacy risk at the next quarter end, even if the signal has eased. A promotion, a new level or the key project never cancels it, even before the first promotion. Note `duty QE M<month>` while owed, else `duty none`.
 
 ## Step 7: near-limit checks
 
@@ -84,7 +84,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 | Repeated weak reviews | any C or D, or a year in one level unpromoted | Output push (Step 5.5), key project every quarter, no new risk |
 | Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options |
 | Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level |
-| Skill behind expectations | feedback about capability, or Network and Output at `lim` | Skill learning with Health recovery; rotation if Skill is far behind |
+| Skill behind expectations | feedback about capability, or Network and Output at `lim` | Skill learning with Health recovery; rotation if far behind |
 
 ## After a promotion
 

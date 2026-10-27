@@ -16,10 +16,10 @@ You play a new hire for 48 simulated months. The ending is scored on career leve
 
 ## Setup (once per game)
 
-1. The game tools are in your tool list with names ending in `new_game`, `observe`, `take_action`, `check_latest_logs` and `show_employee_handbook`. Call them directly; search for them only if they are missing from your tool list.
+1. The game tools are in your tool list with names ending in `new_game`, `observe`, `take_action`, `check_latest_logs` and `show_employee_handbook`. Call them directly; search for them only if they are missing.
 2. Load `state-assessment`, `event-choice` and `quarterly-plan` once each. Reload one only if it is no longer in your context.
 3. Call `show_employee_handbook` at most once per game. If you have not seen it, `quarterly-plan/reference/public_rules.md` restates the public rules.
-4. Call `new_game` exactly once and print `SESSION_ID=<id>`. If you already have a session id (for example after a continuation message), never call `new_game` again.
+4. Call `new_game` exactly once and print `SESSION_ID=<id>`. If you already have a session id, never call `new_game` again.
 
 ## Turn protocol
 
@@ -60,9 +60,9 @@ Every note, story or quarterly, uses this one form, at most 50 words:
 - MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
 - At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
 - Risk total, risk signal, incidents and `win` (pre-review window) are defined in `state-assessment`.
-- Months to review = `nextRev` minus this month, recomputed every turn (`state-assessment` Step 5.4).
+- Months to review = `nextRev` minus this month, recomputed every turn (`state-assessment` Step 5.4). Deadline-quarter example: `M9 … nextRev M12 (3) win no`.
 - `qe` and `trend` (`state-assessment` Step 3.4): set at each quarter end before spending, then carried unchanged.
-- `duty` and `lastDefuse` (`M-` before the first Defuse): `state-assessment` Step 6.5. `QE+<count>` = quarter ends since then, recomputed at each quarter end.
+- `duty` and `lastDefuse`: `state-assessment` Step 6.5. `QE+<count>` = quarter ends since the last Defuse, recomputed at each quarter end; before the first, write `lastDefuse none (QE+<n>)` counted from month 0.
 - Months to review, `win`, `qe`, `trend`, `duty` and `lastDefuse` with its count are required in every note.
 - Add ` | L: <option or action type> <effects>` only when you have just measured something new.
 
