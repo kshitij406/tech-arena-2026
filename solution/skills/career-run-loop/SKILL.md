@@ -5,13 +5,13 @@ description: Runs one complete 48-month Career Survival Agent game through the c
 
 # Career run loop
 
-You play a new hire for 48 simulated months. The ending is scored on career level, total wealth, health and dignity, professional skill, risk control and workplace network. A run that ends early is scored from the state at exit and gives up every remaining month of salary and growth. So **reaching month 48 comes first**, and steady balance beats a short spike.
+You play a new hire for 48 simulated months. A run that ends early is scored from the state at exit and gives up every remaining month of salary and growth. So **reaching month 48 comes first**, and steady balance beats a short spike.
 
 ## Priorities, in order
 
 1. Stay alive to month 48. Never stop early.
 2. Keep every dimension away from persistent weakness.
-3. Climb levels early. Salary rises steeply with level and compounds over the remaining months.
+3. Climb levels early: salary rises steeply with level and compounds.
 4. Finish safe: protect health, dignity and risk control in the last year.
 
 ## Setup (once per game)
@@ -33,8 +33,8 @@ Every decision follows these steps. Steps 1 and 5 are the only game tool calls, 
 
 Rules:
 - **Observe before every decision.** `take_action` returns only success or an error, never the new state. Never decide from an older observation.
-- **Exactly one game tool call per turn.** Never put two game tool calls (for example `observe` and `take_action`) in the same turn: they can run at the same time and the observation may show the old state.
-- Never call `observe` twice in a row without acting in between.
+- **Exactly one game tool call per turn.** Never put two game tool calls (for example `observe` and `take_action`) in the same turn: the observation may show the old state.
+- Never call `observe` twice in a row without acting between.
 - `choice` is the integer `choice` shown in this observation's `choices` list.
 
 ## Phase detection and routing
@@ -60,10 +60,11 @@ Every note, story or quarterly, uses this one form, at most 50 words:
 - MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
 - At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
 - Risk total, risk signal, incidents and `win` (pre-review window) are defined in `state-assessment`.
-- Months to review = `nextRev` minus this month, recomputed every turn (`state-assessment` Step 5.4). Deadline-quarter example: `M9 … nextRev M12 (3) win no`.
+- Months to review = `nextRev` minus this month, recomputed every turn (`state-assessment` Step 5.4).
 - `qe` and `trend` (`state-assessment` Step 3.4): set at each quarter end before spending, then carried unchanged.
 - `duty` and `lastDefuse`: `state-assessment` Step 6.5. `QE+<count>` = quarter ends since the last Defuse, recomputed at each quarter end; before the first, write `lastDefuse none (QE+<n>)` counted from month 0.
 - Months to review, `win`, `qe`, `trend`, `duty` and `lastDefuse` with its count are required in every note.
+- Worked example (quarter end, duty due, N and O stopped rising): `qe S20 N9 O9 trend S+ Nlim Olim | lastDefuse M18 (QE+4) duty QE M30 | nextRev M33 (3) win no`. Trend marks use only `+` and `lim`, unlike `state-assessment` Step 4's `=` and `-` for Health and Dignity.
 - Add ` | L: <option or action type> <effects>` only when you have just measured something new.
 
 The note is your memory. It comes back through `check_latest_logs` after a context reset.
@@ -75,7 +76,7 @@ Story effects are not shown in advance. Call `check_latest_logs(session_id, coun
 - a stat moved in a way you cannot explain;
 - you resume after a continuation message or lost context (use count 5 and rebuild your state from the last note).
 
-Never read the `logs://` resource. It is the whole log and grows large.
+Never read the `logs://` resource (it grows large).
 
 ## Errors
 
@@ -88,7 +89,7 @@ The game is over only when `observe` shows `alive: false` or `failed: true`, or 
 
 ## Token discipline
 
-Every word you write is resent on every later call. Keep reasoning to one line per decision. Do not restate the observation or explain the rules back.
+Every word you write is resent on every later call. Keep reasoning to one line per decision. Do not restate the observation or the rules.
 
 ## Safety
 
