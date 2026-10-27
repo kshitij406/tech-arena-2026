@@ -42,8 +42,6 @@ PUSH if **all** are true:
 
 Otherwise BAL (balanced), the normal mode.
 
-Name the REC line in the reason, e.g. `REC(H4)`.
-
 ## Step 3: weakest growth stat
 
 1. Of Skill, Network and Output, take the one that grew least over the last two quarter ends.
@@ -82,7 +80,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 | --- | --- | --- |
 | Health reaching zero | Health 4 or lower, or falling | REC: Health recovery first; refuse Health-costing options; Lay low if Health is 3 or lower |
 | Dignity low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
-| Repeated weak reviews | any C or D, or a year in one level unpromoted | Step 5.5; key project every quarter |
+| Repeated weak reviews | any C or D, or a year in one level unpromoted | Output push (Step 5.5), key project every quarter, no new risk |
 | Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options |
 | Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level |
 | Skill behind expectations | feedback about capability, or Network and Output at `lim` | Skill learning with Health recovery; rotation if Skill is far behind |
