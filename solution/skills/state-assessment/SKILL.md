@@ -30,7 +30,7 @@ REC (recover) if **any** line is true:
 1. Health or Dignity is 4 or lower.
 2. Health or Dignity has fallen at two quarter ends in a row.
 3. Wealth is 0 or lower.
-4. Network is 2 or lower.
+4. Network is low: it is 0, it fell at two quarter ends in a row, or it is below half its highest value at your current level.
 5. There is current risk evidence (Step 1.5).
 6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
 7. The last grade was C or D and the next quarter end is the deadline quarter.
@@ -81,7 +81,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 | Health reaching zero | Health 4 or lower, or falling | REC: Health recovery first; refuse Health-costing options; Lay low if Health is 3 or lower |
 | Dignity low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
 | Repeated weak reviews | any C or D; no promotion while `duration_in_level` passes a year | Output push with 1-point actions in the deadline quarter, key project every quarter, no new risk |
-| Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options |
+| Network at zero for long | Network low (Step 2.4) | Network maintenance every quarter; cooperative options |
 | Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level (salary is the steady income) |
 | Skill behind expectations | feedback about capability | Skill learning with Health recovery; rotation if Skill is far behind |
 

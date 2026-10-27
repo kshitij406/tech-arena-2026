@@ -9,7 +9,7 @@ At each quarter end you get 3 Energy (unused Energy is lost), then one optional 
 
 ## Step 1: mode check
 
-Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
+Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
 
 ## Step 2: read the options
 
@@ -55,7 +55,7 @@ Hard rules:
 1. **Health 4 or lower**: Lay low and reduce risk.
 2. **Not yet promoted at all**: Apply for a key project. Before the first promotion this is the default every quarter, whatever the risk position (Energy rule 2 handles risk).
 3. **Current risk evidence** (risk signal `high` or `crit` now, or an incident inside the caution window): Lay low and reduce risk. A stale signal or R alone never counts.
-4. **Network 4 or lower, or Dignity is the REC reason**: Repair a key relationship.
+4. **Network low, or Dignity is the REC reason**: Repair a key relationship.
 5. **Otherwise**: Apply for a key project, including the deadline quarter, after a weak grade and after a promotion.
 
 Notes on the main action:

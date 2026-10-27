@@ -152,3 +152,9 @@ Run via `tools/run_queue.sh` (one new entry; the spend guards, validate and watc
 - The first review was passed anyway: Network and Output were already at the L1 highs at M5, so the missed M4 did not cost anything this time.
 
 v5.2 against v4.1 on DeepSeek: this one run (64.92) sits within v4.1's four (72.29, 60.90, 56.59, 71.86; mean 65.41) and was promoted at M6. One run cannot separate them.
+
+## Generality fixes G1–G5 on v5.2 (Rutvi, 27 Oct)
+
+Why: the official docs say evaluation data and parameters are not published, and Skill guidance must still apply when "parameter values, or the evaluation dataset" change (`docs/brief/competition-rules.rst`, `packages.rst`). A review of v5.2 against the published rules found rules sized on dev values. One commit per fix on top of `36805d5`. No paid run; untested on any model yet.
+
+- **G1 Network bands.** "Network 2 or lower" (REC) and "Network 4 or lower" (Repair as main action) were picked from dev entry-level values, but Network has no published scale (bot games end with Network in the 30s). Now one definition in `state-assessment` Step 2.4, used everywhere: **Network low** = 0 (the published failure direction), fell at two quarter ends in a row, or below half its highest value at the current level. Trade-off on dev: v4.1's early REC(N2) at M3 (in runs that were promoted at M6) now fires only if Network fell or halved, and Repair fires less after the first promotion.
