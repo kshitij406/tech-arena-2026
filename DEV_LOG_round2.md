@@ -132,3 +132,16 @@ In v5.3, fix 2 backfired. Every deadline-quarter month (3, 9, 15, 21) was marked
 - Trims inside Step 5, no rule removed: "actually", "our policy is to", "the next review is expected" → "the next is due", "until it has passed" → "until it passes".
 
 state-assessment is 1,100 words. No other Skill changed. The dev-text scan is clean and `validate_submission(require_presentation=False)` is OK, both on a scratch copy. Also: the `skill-tester-r2v53` description now names round2-v53, and `docs/RUN_v53_HAIKU.md` uses that agent with no environment variables.
+
+## v6 (2026-10-27, branch `v6` from `15f8be2`): Skill at the level limit, risk duty
+
+Source: `docs/V6_ANALYSIS.md` on branch `v6-analysis`, top changes 1 and 2. The window rule and the story filter are unchanged.
+- **state-assessment Step 3.4, growth trend.** At each quarter end, for Skill, Network and Output: `+` if the stat rose since the last quarter end at this level, else `lim` (this level's limit). All three reset to `+` at the first quarter end and after a promotion.
+- **quarterly-plan Energy rule 6, Skill at the level limit** (from L3 on). When Network and Output are both `lim`, Health is 6+ and not falling, and the risk signal is `none` or `low`: Skill learning (2), plus Health recovery if Health is below 8, else Network maintenance. The deadline top-up spends its leftover points on Skill learning when this rule applies.
+- **state-assessment Step 6.5, risk duty.** After any `high` or `crit` signal, Defuse at the very next quarter end, even if the signal has eased, and even before the first promotion. Also Defuse at least once every 4 quarter ends (our margin).
+- **quarterly-plan Energy rule 1, risk duty.** Defuse (2), plus Health recovery if in REC, else Network maintenance.
+  - It outranks the Health-first rule (now rule 2); Health still gets the third point.
+  - Before the first promotion the duty is paid in Energy, and the main action stays the key project.
+- **Trims, no rule removed.** quarterly-plan Step 1 now points to state-assessment for the REC list, "still rising" points to Step 3.4, "After a D grade" points to Step 5.5, and two duplicate lines were dropped. state-assessment's wording was shortened; the duplicate opening-phase 2-point rule stays in quarterly-plan's hard rules.
+
+Words: quarterly-plan 1,100, state-assessment 1,100. Dev-text scan clean; validate OK on a scratch copy.
