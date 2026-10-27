@@ -63,3 +63,23 @@ Trims to stay under 1,100 words (no rule removed): the intro sentence on event f
 Tooling: main's `tools/hooks/skill_tester_guard.py` now takes `--agent` and `--skills` (or `SKILL_TESTER_AGENT` / `SKILL_TESTER_SKILLS`); the defaults are unchanged (main `d57012c`, not pushed). `skill-tester-r2v5` calls it with this worktree's Skills, so the branch's own guard copy is removed. Checked: main's Skills are denied to r2v5, Bash is denied, worktree Skills are allowed, and plain `skill-tester` is unchanged.
 
 Correction (same day): the session had cached `skill-tester-r2v5` with its old hook path, so the first two v5.1 games were blocked before `new_game` (no session created, nothing played). `tools/hooks/skill_tester_r2v5_guard.py` is back as a 5-line wrapper that runs main's guard with `--agent skill-tester-r2v5 --skills <this worktree>/solution/skills`. Checked: worktree Skills are allowed, main's Skills are denied, game tools pass. Both games were relaunched.
+
+## Haiku test games on v5.1 (2026-10-27, no paid runs, `skill-tester-r2v5`)
+
+Player: claude-haiku, **not official platform**. Agent `skill-tester-r2v5` with its own guard (main's guard via the wrapper); main was not edited. Records are labelled round2-v5.1-g1 (`44a2e531…`) and round2-v5.1-g2 (`c0c74726…`).
+
+| Game | Months | Score | Grades | Promotions (review month) | First review: Network / Output (L1 high 3 / 3) |
+| --- | --- | --- | --- | --- | --- |
+| v5.1-g1 | 48, completed | 66.9 | C C C B B B A A | L2 M5, L3 M23, L4 M29, L5 M47 | N3 O3, promoted |
+| v5.1-g2 | 48, completed | 55.7 (risk control 4 of 10) | C B B B B A A A | L2 M5, L3 M11, L4 M23 | N3 O3, promoted |
+
+**(a) Window field.** `win yes/no` was present in **every note**: 203 of 203 in g1, 206 of 206 in g2. **The value was often wrong.** Of the 16 story months inside a window (the two months after each deadline quarter end), g1 marked 10 as `yes` and g2 marked 10. **Both games wrote `win no` in months 4–5, before the first review**, the window that matters most. g1 also missed the M23 and M29 windows; g2 missed M5, M11 and M47. The agent wrote `nextRev M6` with `win no` at M4–M5, so "the last quarter end before `nextRev`" was not read as M3. The first-review stats were at the L1 highs anyway, so these two promotions owe nothing to the window rule.
+
+**(b) Costly choices when a free option existed** (a free option has no Network, Output or Health cost in our effect records, and its text carries no risk cue; I judged the risk cues by hand):
+- Inside a window: **g1 4** (M4 a project handed to someone else, M17, M22 forced ranking with recusal free, M35 CI suite) and **g2 4** (M17 blame-shift, M22 forced ranking, M23 a leak where a private message was free, which is exactly rule 2, and M46 mentoring). Several more window costs had only risk-cue alternatives (g1 M11, M35 award, M47).
+- Whole game, counting every alternative without an N/O/H cost even if it reads as a risk cue: g1 18 and g2 20. That is an upper bound; many of those alternatives are quiet acceptance or cover-ups.
+- v5 games for comparison (same method, window only): g1 4, g2 1. No improvement.
+
+**(c)** Both games were promoted at the first review with Network 3 and Output 3 (the L1 highs).
+
+**Reading:** the field is followed as a format but computed wrongly, and the principled-option habit (fair rating, refusing, reporting) still beats the growth filter in the window. A window definition the agent can check is needed: for example `win yes` when `nextRev` is 2 months away or fewer, or the grade has not yet arrived. Not applied; awaiting Kshitij.
