@@ -19,12 +19,12 @@ LOGDIR="$REPO/results/logs"
 # Spend guards (runner-reported cost; Kshitij, 26 Oct evening):
 # - session cap: all spend dated 26 or 27 Oct (through the Round 1 freeze) stays within USD 19;
 # - reserve: total spend ever stays within USD 22, keeping USD 28 of the USD 50 for Round 2 and the final;
-# - time: no new run starts at or after 15:30 GMT on 27 Oct.
+# - time: no new run starts at or after 17:30 GMT on 27 Oct (was 15:30; moved for v5.4-A).
 # Run 1 (26 Oct, USD 0.86) ran outside the queue.
 SESSION_DAYS="2026-10-26,2026-10-27"
 SESSION_CAP_USD=19
 TOTAL_CAP_USD=22
-NO_START_AFTER="2026-10-27T15:30:00Z"
+NO_START_AFTER="2026-10-27T17:30:00Z"   # v5.4-A: Kshitij 27 Oct, start by 17:30 UK (GMT), finish before 19:00
 OUTSIDE_SPEND="2026-10-26:0.86"
 # run_id version commit [planner: also check the planner call and the Energy bought at M3, M6, M12]
 QUEUE=(
@@ -43,6 +43,7 @@ QUEUE=(
   "v4.2-E v4.2 04d24c1"   # replaces v4.2-C (false projection abort at M6); dropped after the v4.1 freeze
   "scripts-v5-A scripts-v5 3fa811a planner"   # platform test: does DeepSeek call the planner and follow it
   "v5.2-A v5.2 bb42736"   # Round 2 candidate, frozen v5.2; 1 run approved by Kshitij 27 Oct
+  "v5.4-A v5.4 15f8be2"   # Round 2 candidate, frozen v5.4 (branch round2-v53); 1 run approved by Kshitij 27 Oct
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
