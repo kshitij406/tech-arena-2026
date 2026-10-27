@@ -99,3 +99,26 @@ Edits:
 - **Note schema:** `nextRev M<month> (<months to review>) win <yes or no>`, e.g. `nextRev M6 (2) win yes`.
 
 Trims to fit, no rule removed: "(those are not published)", the trailing "Then use …", and two cross-reference wordings. Words: career-run-loop 999, event-choice 1,094, quarterly-plan 1,095, state-assessment 1,095. Dev-text scan clean; validate OK (scratch copy with a placeholder video).
+
+## Haiku test game on v5.3 (2026-10-27, no paid runs, `skill-tester-r2v53`)
+
+Guard test first: a Read of main's `state-assessment/SKILL.md` was denied ("Read outside …/round2-v53/solution/skills/ is not allowed for skill-tester-r2v53"); the worktree copy was allowed and contains "month 0 is the start". Record: `gamelogs/games/2026-10-27_subagent_003efb4e…json` (label round2-v5.3-g1, `--player "claude-haiku, not official platform"`).
+
+| Game | Months, end | Score | Grades | Promotions | First review |
+| --- | --- | --- | --- | --- | --- |
+| v5.3-g1 | 24, dismissed (second weak review) | 18.8 | C C D D | none (L1 throughout) | N3 O1, not promoted |
+
+**(a) First-review month: fixed.** `nextRev M6` with months to review 5, 4, 3 in months 1–3. After each grade the notes switch to M12, M18 and M24.
+
+**(b) Window field: the old miss is fixed, but there is a new error the other way.** Every window month (4–5, 10–11, 16–17, 22–23) was `win yes`, 8 of 8, and none of them had a false `no`. Months 6–8, 12–14 and 18–20 were correctly `no`. But **25 notes say `win yes` when months to review is 3**: from the second story turn of M3, M9, M15 and M21 through that month's Energy and main actions. The M3 Energy note says "deadline top-up", so the agent seems to merge the deadline quarter end with the window. The rule says 2 or less.
+
+**(c) The run failed on Output, not on the window.** At the first review it had Network 3 and Output 1 (the L1 highs are N3 O3), and was graded C. Output never went above 3. The HR risk signal stayed at "piled up" from M4 to M16 and was never defused. Energy rule 1 (Health recovery, with leftover points going to Network) won every quarter in REC, and before the first promotion the key project outranks lay low. Old risks blew up at M17 (B1, grade D), and the second D at M24 ended the run.
+
+**Rule conflicts reported by the tester:**
+1. The run-ending rule (repeated weak reviews) appears only via the handbook, which it never called. "C: push Output harder" does not say that a second weak grade ends the run.
+2. quarterly-plan Energy rule 1 (Health first, leftover to Network) outranks rule 3 (defuse risk), while state-assessment 6.1 says defuse at the next quarter end.
+3. "Push Output harder in the deadline quarter" against rule 1's leftover-to-Network wording.
+4. Key project before the first promotion outranks lay low, so a high or critical risk signal never triggers lay low at L1.
+5. The "piled up" risk remark is not mapped; it was read as `high` (the "building" cue), which kept the mode at REC for about 20 months.
+
+**Reading:** the v5.3 date fix works, but the window needs a one-line clarification ("3 months to review is no, even at the deadline quarter end"). The bigger problem is that this game never treated Output as the review driver while in REC, and it let risk pile up. Not applied; awaiting Kshitij.
