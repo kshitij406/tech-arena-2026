@@ -59,7 +59,7 @@ The Skills contain no event names, quoted situations, dataset outcomes, unpublis
 | Risk | Mitigation in the Skills |
 | --- | --- |
 | The agent stops before month 48 | Never stop until the game's own end flags; if a turn would end, observe. The manifest instruction repeats this and stays in the system prompt. |
-| Token growth: ~460 calls, history resent every call; token efficiency (tokens per month survived) is 10% of the automated score | Two calls per decision, one line of reasoning, notes under 40 words, logs only after close calls, never the full log, Skills loaded once and kept short. |
+| Token growth: ~460 calls, history resent every call; token efficiency (tokens per month survived) is 10% of the automated score | Two calls per decision, one line of reasoning, notes under 50 words, logs only after close calls, never the full log, Skills loaded once and kept short. |
 | Stale state or malformed actions | Observe before every decision; one game call per turn; choice numbers only from the current observation; retry once, then the safest valid option. |
 | Hidden risk building silently | Risk ledger in every note; risk-cue options filtered out before any preference; Defuse on a rising ledger; Lay low on current evidence; a fixed caution window after an incident. |
 | Early collapse of Health or Dignity | A numbered Health filter in event-choice that runs before any preference; opening-quarters ban on 2-point Health or Dignity costs; Skill learning only while Health holds; Health-protective story choices before the first quarter end; recover mode on trends, not only on values. |

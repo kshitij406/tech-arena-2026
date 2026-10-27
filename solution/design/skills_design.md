@@ -27,7 +27,7 @@ Each Skill is under about 1,100 words. A loaded Skill body stays in the conversa
 - Turn protocol as five numbered steps: observe; read `events` and update the state; **mode check**; decide with the Skill for the phase; act. **Observe before every decision**, because `take_action` returns no state; **exactly one game tool call per turn**, because calls in the same turn may run concurrently and return a stale state; never two observes in a row.
 - Phase detection from the observation's structure (game over, Energy phase, main action phase, story event, acknowledgement) and routing to the right Skill.
 - Reading the `events` text each turn (salary, remarks, grades, promotions, warnings, incidents) and passing it to `state-assessment`.
-- One note schema for every action, story or quarterly: `M<month> L<level> <MODE> H D S N O W | R<risk> <signal> B<incidents> | G<grade> nextRev M<month> | <reason>`, under 40 words. REC carries its reason (`REC(H4)`); at a quarter end the reason field also carries the plan (`E:PR,NM,HR main:KeyProj`).
+- One note schema for every action, story or quarterly: `M<month> L<level> <MODE> H D S N O W | R<risk> <signal> B<incidents> | G<grade> nextRev M<month> | trend S N O | duty lastDefuse | <reason>`, under 50 words. REC carries its reason (`REC(H4)`); at a quarter end the reason field also carries the plan (`E:PR,NM,HR main:KeyProj`).
 - When to measure (`check_latest_logs` with a small count) and when not to (never the full log resource).
 - Error recovery: observe, retry once, then the safest valid option; never `new_game`.
 - End detection from the game's own flags; never stop before it.

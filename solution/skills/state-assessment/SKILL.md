@@ -1,11 +1,11 @@
 ---
 name: state-assessment
-description: Works out the current play mode (REC, BAL or PUSH), the weakest growth stat, the wellbeing trend, the review calendar and the hidden-risk position in the Career Survival Agent game. Use before every event choice and quarterly plan, and at once whenever observe's events text shows a review grade, a promotion, a warning, a risk remark or a serious incident.
+description: Works out the current play mode (REC, BAL or PUSH), the weakest growth stat, the wellbeing trend, the review calendar and the hidden-risk position in the Career Survival Agent game. Use before every event choice and quarterly plan, and at once when `events` show a grade, promotion, warning, risk remark or incident.
 ---
 
 # State assessment
 
-Work through the steps in order. Result: one line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`, ending with the required field `Pre-review window: yes/no (next review month N)` (Step 5).
+Result: one line, always ending with the required field `Pre-review window: yes/no (next review month N)` (Step 5).
 
 Every number and time window here is **our own safety margin** on the published scales, not a simulation threshold.
 
@@ -13,15 +13,16 @@ Every number and time window here is **our own safety margin** on the published 
 
 1. **Risk signal = the most recent remark about risk** in `events`. Older remarks never count.
    - Reassuring or silent on risk: `none`.
-   - It mentions risk as small or passing: `low`.
-   - It describes risk as building or serious: `high`.
-   - It describes harm as close at hand: `crit`.
+   - Risk small or passing: `low`.
+   - Risk building or serious: `high`.
+   - Harm close at hand: `crit`.
    - A remark more worrying than the previous one counts at least as `high`.
-2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. A second serious blow-up ends the run (confirm in `show_employee_handbook`).
+2. **Incidents `B`**: any message that a problem has blown up or done real damage is an incident, however it is worded. In that same note add 1 to B, add 2 to R and start the caution window. A second serious blow-up ends the run (confirm in `show_employee_handbook`).
 3. **Caution window**: from an incident until two quarter ends have passed.
 4. **Risk total `R`** (start at 0, never below 0):
    - add the `HiddenRisk` shown in each quarterly option you take (negative subtracts);
-   - add 1 for each story option you take that carries a risk cue (see `event-choice`).
+   - add 1 for each story option you take that carries a risk cue (see `event-choice`);
+   - update R in the note of the action that changed it.
 5. **Current risk evidence**: risk signal `high` or `crit`, or an incident inside the caution window. Nothing else counts.
 
 ## Step 2: mode
@@ -32,7 +33,7 @@ REC (recover) if **any** line is true:
 3. Wealth is 0 or lower.
 4. Network is 2 or lower.
 5. There is current risk evidence (Step 1.5).
-6. A warning about health, dignity, performance, relationships, money or risk has arrived since the last quarter end.
+6. Any warning has arrived since the last quarter end.
 7. The last grade was C or D and the next quarter end is the deadline quarter.
 
 PUSH if **all** are true:
@@ -47,7 +48,7 @@ Otherwise BAL (balanced), the normal mode.
 1. Of Skill, Network and Output, take the one that grew least over the last two quarter ends.
 2. If feedback names one, take that one.
 3. If two are close and a review is next, take Output.
-4. **Growth trend** (each quarter end): for Skill, Network and Output write `+` if it rose since the last quarter end at this level, else `lim` (this level's limit), e.g. `trend S+ Nlim Olim`. At the first quarter end and after a promotion, all are `+`.
+4. **Growth trend** (each quarter end): for Skill, Network and Output write `+` if it rose since the last quarter end at this level, else `lim` (this level's limit). At the first quarter end and after a promotion, all are `+`.
 
 ## Step 4: wellbeing trend
 
@@ -68,18 +69,18 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 
 ## Step 6: risk response
 
-1. Current risk evidence: refuse every risk-cue option (Defuse: see 5).
+1. Current risk evidence: refuse every risk-cue option.
 2. Signal `crit`: also take only the safest story options.
-3. R at 2 or more (our margin): Defuse at the next quarter end, but do not lay low for R alone.
-4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion the key project comes first).
-5. **Risk duty**: after any `high` or `crit` signal, Defuse legacy risk at the very next quarter end, even if the signal has eased and before the first promotion; and at least once every 4 quarter ends (our margin). Write `duty` in the note when due.
+3. R at 2 or more: Defuse at the next quarter end, but do not lay low for R alone.
+4. Inside the caution window: refuse every risk-cue option and add no new risk. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion the key project comes first).
+5. **Risk duty**: owed after any `high` or `crit` signal or incident, and when `lastDefuse` is 4 quarter ends old (our margin). Pay it with Defuse legacy risk at the very next quarter end, even if the signal has eased. A promotion, a new level or the key project never cancels it, even before the first promotion. Note `duty QE M<month>` while owed, else `duty none`.
 
 ## Step 7: near-limit checks
 
 | Direction | Early sign | Response |
 | --- | --- | --- |
 | Health reaching zero | Health 4 or lower, or falling | REC: Health recovery first; refuse Health-costing options; Lay low if Health is 3 or lower |
-| Dignity low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
+| Dignity low for long | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
 | Repeated weak reviews | any C or D, or a year in one level unpromoted | Output push (Step 5.5), key project every quarter, no new risk |
 | Network at zero for long | Network 2 or lower | Network maintenance every quarter; cooperative options |
 | Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level |
