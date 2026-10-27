@@ -8,6 +8,7 @@ Every version change, the log evidence behind it, and the result. Input for the 
 | --- | --- | --- | --- | --- |
 | 2026-10-26 | Discovery: manual dev game through MCP, no model | 0 | 0.00 | 0.00 |
 | 2026-10-26 | Paid run 1 (Skills v4.1, commit e0e89bf) | 74,578,286 | 0.86 (runner-reported `total_cost`; list price without cache discount would be 3.79) | 0.86 |
+| 2026-10-27 | v5.2-A (Round 2 candidate v5.2, `bb42736`, queue run; total before it USD 13.27 incl. all queue runs, see results/run_queue.jsonl) | 71,676,401 | 2.15 (runner-reported) | 15.42 |
 
 Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
 
@@ -16,6 +17,7 @@ Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-fla
 | Version | Date | Change | Survived (months) | quantitative_score | Dimensions | Failure cause | Tokens/month | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | v4.1 (e0e89bf) | 2026-10-26 | paid run 1, no change | 48 (completed) | 72.29 | level 15.0, wealth 9.12, health & dignity 15.0, skill 14.5, risk 10.0, network 8.67 | none | 1,553,714 (token score 57.9) | USD 0.86 |
+| v5.2 (bb42736) | 2026-10-27 | v5.2-A: boundary cue + pre-review window (branch round2-v5) | 48 (completed) | 64.92 | level 15.0, wealth 6.68, health & dignity 14.25, skill 15.0, risk 5.0, network 9.0 | none | 1,493,258 (token score 60.3) | USD 2.15 |
 
 ## Versions
 
