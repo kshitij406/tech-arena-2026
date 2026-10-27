@@ -164,3 +164,10 @@ Why: the official docs say evaluation data and parameters are not published, and
 - **G5 Energy plans fit the shown costs.** The Energy rules are written as packages such as "Defuse (2) plus Health recovery (1)", which assume the published costs and a budget of 3. Costs and budget are published, but evaluation parameters are not. One sentence in `quarterly-plan` Step 3 (and `skills_design.md`): if the shown costs or budget differ, keep the priorities in order and buy what the shown Energy allows. No change on dev.
 
 Checks after G1–G5: see the next entry.
+
+## Checks after G1–G5 (27 Oct)
+
+- **Dev-text scan: clean** (exit 0) against 1,019 dev texts and 128 titles from 21 bot games ingested on Rutvi's Mac (this machine has no copy of the main `gamelogs/` corpus, so rerun the scan on Kshitij's machine before submitting). The info lines (`in front of you`, `at the same time`, `put off`, `risk and`) were all there before G1–G5.
+- **Pre-play check passes** (`validate_submission(..., require_presentation=False)`).
+- **Words:** `state-assessment` 1,095 → 1,155, `quarterly-plan` 1,095 → 1,158, `event-choice` 1,094 → 1,096, `career-run-loop` unchanged. Two Skills are now over the 1,100-word guide. About 125 words in all ≈ 80k tokens per 48-month run (≈ 1.7k per month, about 0.1%).
+- **Not tested:** no Haiku or paid game yet. G1 and G3 can change behaviour on dev (G1: fewer early REC(Network) and Repair choices; G3: only in runs not promoted by M12). G2, G4 and G5 should not change dev behaviour.
