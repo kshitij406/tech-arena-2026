@@ -55,15 +55,15 @@ In the Energy phase each `take_action` buys **one** Energy action. Keep going (o
 
 Every note, story or quarterly, uses this one form, at most 50 words:
 
-`M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> (<months to review>) win <yes or no> | trend S<t> N<t> O<t> | duty <QE M<month> or none> lastDefuse M<month> | <reason, 3 to 8 words>`
+`M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> (<months to review>) win <yes or no> | qe S<n> N<n> O<n> trend S<t> N<t> O<t> | duty <QE M<month> or none> lastDefuse M<month> (QE+<count>) | <reason, 3 to 8 words>`
 
 - MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
 - At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
 - Risk total, risk signal, incidents and `win` (pre-review window) are defined in `state-assessment`.
 - Months to review = `nextRev` minus this month, recomputed every turn (`state-assessment` Step 5.4).
-- `trend`: `+` or `lim` per stat (`state-assessment` Step 3.4), updated at each quarter end and carried between.
-- `duty` and `lastDefuse` (`M-` before the first Defuse): `state-assessment` Step 6.5.
-- Months to review, `win`, `trend`, `duty` and `lastDefuse` are required in every note.
+- `qe` and `trend` (`state-assessment` Step 3.4): set at each quarter end before spending, then carried unchanged.
+- `duty` and `lastDefuse` (`M-` before the first Defuse): `state-assessment` Step 6.5. `QE+<count>` = quarter ends since then, recomputed at each quarter end.
+- Months to review, `win`, `qe`, `trend`, `duty` and `lastDefuse` with its count are required in every note.
 - Add ` | L: <option or action type> <effects>` only when you have just measured something new.
 
 The note is your memory. It comes back through `check_latest_logs` after a context reset.
