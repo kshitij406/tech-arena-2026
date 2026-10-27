@@ -132,3 +132,24 @@ In v5.3, fix 2 backfired. Every deadline-quarter month (3, 9, 15, 21) was marked
 - Trims inside Step 5, no rule removed: "actually", "our policy is to", "the next review is expected" → "the next is due", "until it has passed" → "until it passes".
 
 state-assessment is 1,100 words. No other Skill changed. The dev-text scan is clean and `validate_submission(require_presentation=False)` is OK, both on a scratch copy. Also: the `skill-tester-r2v53` description now names round2-v53, and `docs/RUN_v53_HAIKU.md` uses that agent with no environment variables.
+
+## Haiku test game on v5.4 (2026-10-27, no paid runs, `skill-tester-r2v53`)
+
+Record: `gamelogs/games/2026-10-27_subagent_976e34a4…json` (label round2-v5.4-g1).
+
+| Game | Months, end | Score | Grades | Promotions | First review |
+| --- | --- | --- | --- | --- | --- |
+| v5.4-g1 | 24, dismissed (second weak review) | 19.7 | C C D D | none (L1 throughout) | N3 O3 (at the L1 highs), graded C, not promoted |
+
+**nextRev:** M6 with months to review 5, 4 and 3 in months 1–3. Then M12, M18 and M24.
+
+**Window, `win yes` at 3 or more months to review: 8 notes, down from 25 in v5.3.**
+- All 7 notes in M9 say `yes` at 3, including the Energy and main actions. Those notes also carry `REC(C,deadline)`, so after a C grade the deadline-quarter push still leaks into the window field.
+- The first story note in M15 also says `yes` at 3.
+- M3 and M21 were fully correct (`no`).
+
+Months 3–12 are correct except M9: M3 `no`, M4–5 `yes`, M6–8 `no`, M10–11 `yes`, M12 `no`. Months 21–24 are all correct: M21 `no`, M22–23 `yes`, and M24 has no decisions because the run ended at that review. No window month was marked `no`.
+
+**Outcome:** Network and Output were already at the L1 highs at the first review, yet the grade was C. Old risks blew up in the M8–9 quarter (B1). Output never went above 3 in 24 months. The second weak review at M24 ended the run. Again the window field is not what loses games; reviews do, at L1 with Output capped at 3.
+
+**Tester-reported unclear rules:** key project vs lay low under current risk before the first promotion (quarterly-plan 5.2/5.3, state-assessment 6.4); whether the M12 grade counts as a review grade; whether the review month itself can be the deadline quarter; Energy rule 2 (deadline top-up) vs rule 3 (risk/caution); the timing of the REC line for a C grade. It never called `show_employee_handbook`.
