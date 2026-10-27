@@ -145,3 +145,33 @@ Source: `docs/V6_ANALYSIS.md` on branch `v6-analysis`, top changes 1 and 2. The 
 - **Trims, no rule removed.** quarterly-plan Step 1 now points to state-assessment for the REC list, "still rising" points to Step 3.4, "After a D grade" points to Step 5.5, and two duplicate lines were dropped. state-assessment's wording was shortened; the duplicate opening-phase 2-point rule stays in quarterly-plan's hard rules.
 
 Words: quarterly-plan 1,100, state-assessment 1,100. Dev-text scan clean; validate OK on a scratch copy.
+
+### v6 review fix (c0e2814)
+
+Diff review of `15f8be2..bbd4f5b`. Every number in the changed lines already appears in the 15f8be2 Skills, or is a published level name (L3), or is labelled our margin ("every 4 quarter ends"). The D-grade text and the opening 2-point rule are still reachable: Step 5.5, and quarterly-plan hard rule 1, which handles every Energy phase.
+
+One meaning was lost, and it is now restored. The weak-reviews row had become "Step 5.5; key project every quarter". That dropped "no new risk" for C grades, and it left the "a year unpromoted" trigger pointing at a step that only covers grades. The row now reads "Output push (Step 5.5), key project every quarter, no new risk". To fit the word limit, the "Name the REC line" sentence was removed; career-run-loop already says it.
+
+Left as it is: "still rising" now means trend `+` only, and the old fallback ("or the last action spent on it raised it") is gone. This is intended for v6.
+
+Words: state-assessment 1,096, quarterly-plan 1,100. Dev-text scan clean (run from a scratch copy of the script, since the worktree has no gamelogs). Validate OK on a scratch copy.
+
+Guard: `skill-tester-v6` is blocked reading the round2-v53 state-assessment, and allowed reading the v6 copy (line 75 is "Risk duty").
+
+### v6 Haiku smoke game (free subagent, not the official platform)
+
+Session `8c84d3c6…`, label `v6-haiku-g1`. It completed 48 months, scored 55.4, grades CCBBBBBA, final level L4. Promotions: L2 at M12, L3 at M18, L4 at M30. There was one incident (M29). Hidden risk from quarterly actions: −5.
+- **Calendar:** `nextRev` was M6 for M1–3, with `win no`. M4–5 were `win yes`, which is correct. But the months-to-review field shows `(6)` in every note all game. One flag was wrong: M32 says `win yes` at 4 months to review.
+- **Trend marks:** none were written at any quarter end. The note schema in career-run-loop has no trend field.
+- **Skill learning:** never chosen. From M36 on, Network (about 34–36) and Output (about 24–26) were flat at L4, so rule 6 should have fired at M39 and M45 (deadline top-up leftover) and possibly M42. Skill still finished at 86, all from story events.
+- **Risk reduction:**
+  - M36: Defuse + Lay low, after high signals at M34–35 (correct).
+  - M42: Defuse, with the note "duty" (late: the duty was due at M39 after M36–37).
+  - M48: Defuse + Lay low, under the last-year rule.
+- **Missed duties:** the crit signal at M28 and the incident at M29 got no Defuse at M30 or M33. The agent marked "risk duty" at M29, then let "just promoted" win at M30. B stayed 0 and R stayed 0 in the notes all game. There was no Defuse at all before M36, so the 4-quarter-end clause was never applied.
+- **Conflicts reported:** none.
+
+**Reading:** the v6 rules don't take hold unless they are carried in the note. Candidate fixes, not applied and waiting on Kshitij:
+1. Add `trend S? N? O?` and `duty` to the note schema.
+2. Make the months-to-review count explicit at every note.
+3. Check incident counting (B) against "turned into actual damage" messages.
