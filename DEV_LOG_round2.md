@@ -171,3 +171,19 @@ Checks after G1–G5: see the next entry.
 - **Pre-play check passes** (`validate_submission(..., require_presentation=False)`).
 - **Words:** `state-assessment` 1,095 → 1,155, `quarterly-plan` 1,095 → 1,158, `event-choice` 1,094 → 1,096, `career-run-loop` unchanged. Two Skills are now over the 1,100-word guide. About 125 words in all ≈ 80k tokens per 48-month run (≈ 1.7k per month, about 0.1%).
 - **Not tested:** no Haiku or paid game yet. G1 and G3 can change behaviour on dev (G1: fewer early REC(Network) and Repair choices; G3: only in runs not promoted by M12). G2, G4 and G5 should not change dev behaviour.
+
+## Haiku test game on v5.2 + G1–G5 (27 Oct, Rutvi's Mac, no paid run)
+
+Player: claude-haiku via plain `skill-tester`, **not official platform**. As before, main's `tools/hooks/skill_tester_guard.py` was pointed **temporarily** at this worktree's `solution/skills/` (checked first: worktree Skills allowed, main's Skills and other files denied) and restored with `git checkout` straight after the game. One `new_game`, 196 observe / 196 take_action, 0 `check_latest_logs`, 1 Read denied by the guard. Record: `gamelogs/games/2026-10-27_subagent_296fa414…json` (label round2-v5-G1G5-g1, on Rutvi's Mac).
+
+| Months | Ending | Score | Grades | Promotions | Incidents |
+| --- | --- | --- | --- | --- | --- |
+| 47 | **trust crisis** (second incident) | 47.5 (risk control 0) | C C B B B B A | L2, L3, L4 (first seen in notes at M12, M18, M30); final L4 | M18, M47 |
+
+**G1 (Network low).** Fired as written at L1: REC(N1) at M2, M3 and M5, after Network fell from 3 to 1 (below half its level high). At M11 Network was 2 with a level high of 3, so the mode stayed BAL; the old "Network 2 or lower" would have given REC there. At M18, just after the promotion to L3, the agent wrote `REC(N4,warn?)`; by G1 that was not Network low (N4 was the L3 high so far), so either a warning fired it or the rule was misread. From L3 on, Network climbed to the 30s and never counted as low, so Repair never came up (the old "Network 4 or lower" would not have fired there either).
+
+**G3 (month-12 limit).** Not exercised. The first promotion came at the M11 review, so the growth filter and the pre-promotion key project ended at the promotion, as before G3. Key project every quarter from M3 to M15, then Lay low at M18.
+
+**What lost the game: not G1–G5.** The risk signal was `high` in every note from M40 to M46, yet the mode stayed BAL, and the M42 and M45 quarter ends took the key project plus Health recovery / Prepare report materials. That breaks unchanged rules: signal `high` is current risk evidence → REC (`state-assessment` Step 2.5), Defuse at the next quarter end (Step 6.1), and Lay low as the main action (`quarterly-plan` Step 5.3), plus the last-year rule to stop adding risk. R also stayed 0 all game: the agent never added 1 for a risk-cue story option (passive "say nothing" options in M40–M45, for example). The second incident came at M47 after the signal reached `crit`. G2 and G4 did not come into play (the remark was there every month).
+
+One game, Haiku, different event draws: it says nothing yet about G1–G5's effect on score. The adherence gap (signal `high` with no REC for seven months) is the finding to act on.
