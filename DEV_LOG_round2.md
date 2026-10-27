@@ -223,3 +223,81 @@ Session `0529a194…`, label `v6-haiku-g2`. It completed 48 months, scored 65.4,
 - **Conflicts reported:** none.
 
 **Reading:** the fields work, the 4-quarter-end clause doesn't take hold, and the incident wording now over-counts. The `win yes` at 3 months comes back whenever the deadline quarter is close in the text. Rule 6's both-`lim` condition did not trigger in this game. No change applied.
+
+## v6.1 (2026-10-27, dd27e26): numbers in the note for trend and duty, narrower incidents
+
+Approved by Kshitij. Changes from 84fbc19:
+- **state-assessment 3.4:** at each quarter end, before spending, record `qe S<n> N<n> O<n>`. Mark `+` if higher than the previous `qe` at this level, else `lim`. All are `+` at a level's first quarter end. Marks are set once.
+- **career-run-loop note:** carries `qe … trend …` and `lastDefuse M<month> (QE+<count>)`, recomputed at each quarter end.
+- **6.5:** the 4-quarter-end duty is due at QE+4.
+- **1.2:** an incident is only harm from your own earlier risk (legacy risk blowing up), not an ordinary story setback.
+- **Step 5:** the window rule and the deadline-quarter definition are identical to 15f8be2. The C-grade line differed and is restored ("C: a warning. Push Output harder in the next deadline quarter."). The intro line (Result example) also differs but is outside Step 5, so it was left as is.
+- **Trims, each already stated in quarterly-plan:** "Lay low if Health is 3 or lower" (main action 1 already lays low at 4 or lower) and the caution-window "before your first promotion" aside (main action 5.2).
+
+Words: state-assessment 1,098, career-run-loop 1,090. Dev-text scan clean; validate OK on a scratch copy.
+
+### v6.1 Haiku game 3 (free subagent, not the official platform)
+
+Session `46a7d709…`, label `v6.1-haiku-g3`. It completed 48 months, scored 62.8, grades CBBBBABA, final level L5. Promotions: L2 at M6, L3 at M12, L4 at M24, L5 at M48. The engine logged one incident (M38).
+- **Fields:** `qe` and `trend` in 204/204 notes; the `lastDefuse` count in 189/204.
+- **qe records and marks (S N O):**
+
+| QE | qe | Marks |
+| --- | --- | --- |
+| M3 | 6 3 3 | + + + |
+| M6 (first at L2) | 11 7 4 | + + + |
+| M9 | 16 7 5 | + **=** + |
+| M12 (first at L3) | 24 3 5 | + + + |
+| M15 | 36 11 10 | + + + |
+| M18 | 42 16 15 | + + + |
+| M21 | 41 20 12 | lim + lim |
+| M24 (first at L4) | 44 17 15 | + + + |
+| M27 | 55 22 18 | + + + |
+| M30 | 69 30 19 | + + + |
+| M33 | 79 35 21 | + + + |
+| M36 | 83 35 23 | + **=** + |
+| M39 | 88 36 21 | + + lim |
+| M42 | 94 36 23 | + **=** + |
+| M45 | 104 35 25 | + lim + |
+| M48 (first at L5) | 109 40 26 | + + + |
+
+  The marks match the numbers everywhere except N at M9, M36 and M42: the record was unchanged, so the mark should be `lim`, but the player wrote `=`.
+- **Rule 6 (N and O both `lim`):** never held, and no Skill learning was chosen. That is correct.
+- **lastDefuse count:**
+  - M3–M18: stuck at `M- (QE+0)` (should be 1 to 6), so the duty owed from M12 was missed until M21.
+  - M27: shows QE+1 (should be 2).
+  - Correct at M24, M30, M33, M36, M42, M45 and M48.
+- **Duties:**
+  - Missed: the 4-quarter-end duty owed from M12, until M21; the caution-window Defuse at M24 and M42.
+  - Paid: M21 (high signal at M19–20), M33 (QE+4, after one Report prep point), M39 (the engine incident at M38).
+  - Extra: Defuse at M45, because R was 2 (6.3).
+- **Incidents:** the player counted 2 against 1 in the engine. M20 was a story setback counted as an incident, and B went back to 0 by M24. M38 was the real legacy-risk blow-up, counted correctly.
+- **Window:** 43 false `yes` notes, all at 3 months to review in deadline-quarter months.
+- **Energy by quarter end:**
+
+| Quarter end | Energy | Main |
+| --- | --- | --- |
+| M3 | HR, NM, PR | KeyProj |
+| M6 | HR, PR, NM | KeyProj |
+| M9 | PR, PR, NM | KeyProj |
+| M12 | NM, NM, PR | mentorship |
+| M15 | NM, PR, PR | KeyProj |
+| M18 | PR, PR, PR | KeyProj |
+| M21 | DF, PR | LayLow |
+| M24 | NM, PR, NM | KeyProj |
+| M27 | NM, PR, HR | KeyProj |
+| M30 | PR, PR, NM | KeyProj |
+| M33 | PR, DF | KeyProj |
+| M36 | NM, PR, PR | KeyProj |
+| M39 | DF, HR | LayLow |
+| M42 | NM, PR, PR | KeyProj |
+| M45 | PR, DF | KeyProj |
+| M48 | HR, NM, PR | LayLow |
+
+**Reading:**
+- The `qe` record works: the marks follow the numbers, apart from `=` used for "no change".
+- The count works once a Defuse exists. It needs a rule for `M-`: count quarter ends from the start.
+- The incident wording halved the false count but did not remove it, and B does not stick.
+- The window false-yes problem at 3 months to review is unchanged.
+
+No change applied.
