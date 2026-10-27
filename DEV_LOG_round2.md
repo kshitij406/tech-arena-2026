@@ -129,3 +129,26 @@ Player: claude-haiku, **not official platform**. Records are labelled round2-v5.
 - **Report:** months survived and end reason; score; first-review Network and Output against the L1 highs, and the promotion month; window field correctness in months 4–5 and 10–11; token total.
 
 **Known issue (not fixed, by decision):** false `win yes` in deadline-quarter months outside the window. In v5.2-g2 at M9 and M21, the note shows `(3) win yes`, which contradicts its own arithmetic. Story turns in those months come before the quarter end, so a false yes there strikes options the window should not strike. The paid run will show whether DeepSeek does the same.
+
+## Paid run v5.2-A (27 Oct 01:05–01:58 UTC, `bb42736`, approved by Kshitij to start at once)
+
+Run via `tools/run_queue.sh` (one new entry; the spend guards, validate and watchdog all applied; the vendor `solution` link was restored afterwards). Before starting: no other run_queue, make play or JiuwenSwarm process was running.
+
+| | |
+| --- | --- |
+| Months / end | **48, completed** |
+| Score | **64.92** (level 15.0, wealth 6.68, health & dignity 14.25, skill 15.0, risk control 5.0, network 9.0) |
+| Grades | C C B B A A B B (M6 … M48) |
+| Promotions | **L2 M6**, L3 M12, L4 M18, L5 M36 |
+| First review | going in Network 3, Output 3 = the L1 highs (3/3); promoted at M6 on a C |
+| Tokens | 71,676,401 = 1,493,258 per month (token score 60.3); v4.1's runs ran about 1.55M per month |
+| Cost | USD 2.15 (runner); total spend now **USD 15.42** |
+| Other | 0 turn ends mid-run, 0 mode-slot violations; one missed deadline top-up flagged (M9) |
+
+**Window field:**
+- **Months 10–11: correct** (`nextRev M12 (2mo) win yes`, `(1mo) win yes`).
+- **Months 4–5: 1 of 2.** At month 1 DeepSeek set `nextRev M7`: it read "6 months after the start" as month 1 + 6. Its arithmetic was then right, but on the wrong `nextRev`: M4 `(3mo) win no`, M5 `(2mo) win yes`. The grade arrived at M6 as usual, and from then on `nextRev` was right (M12, M18 …).
+- Haiku used M6 every time. This is a second known issue, **not fixed** (frozen). The likely fix is to state that the start is month 0, or to give the first review explicitly as the month-6 quarter end.
+- The first review was passed anyway: Network and Output were already at the L1 highs at M5, so the missed M4 did not cost anything this time.
+
+v5.2 against v4.1 on DeepSeek: this one run (64.92) sits within v4.1's four (72.29, 60.90, 56.59, 71.86; mean 65.41) and was promoted at M6. One run cannot separate them.
