@@ -19,9 +19,9 @@ Every number and time window here is **our own safety margin** on the published 
    - A remark more worrying than the previous one counts at least as `high`.
 2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending (confirm in `show_employee_handbook`).
 3. **Caution window**: after an incident, the window lasts until two quarter ends have passed.
-4. **Risk total `R`** (start at 0, never below 0):
-   - add the `HiddenRisk` value shown in `status_updates` of each quarterly option you take (a negative value subtracts);
-   - add 1 for each story option you take that carries a risk cue (see `event-choice`).
+4. **Risk total `R`** (start at 0, never below 0). R counts risky choices, not their size:
+   - each quarterly option you take whose `status_updates` show a positive `HiddenRisk`: add 1; a negative one: subtract 1;
+   - each story option you take that carries a risk cue (see `event-choice`): add 1.
 5. **Current risk evidence** means: risk signal `high` or `crit`, or an incident inside the caution window. Nothing else counts, and a stale remark never counts.
 
 ## Step 2: mode

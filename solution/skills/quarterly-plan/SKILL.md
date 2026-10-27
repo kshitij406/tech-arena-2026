@@ -14,7 +14,7 @@ Take the result of `state-assessment`. The mode is REC if any is true: Health or
 ## Step 2: read the options
 
 1. Each option shows its `energy_cost` and `status_updates`. Use those numbers, not memory.
-2. A `HiddenRisk` entry is never visible in your stats: add a + to R, subtract a -.
+2. A `HiddenRisk` entry is never visible in your stats: for an option you take, add 1 to R if it is positive and subtract 1 if negative, whatever its size.
 3. Gains on Health or Dignity already at 10 are wasted.
 
 ## Step 3: plan the 3 Energy points (first matching rule wins)
