@@ -175,3 +175,51 @@ Session `8c84d3c6…`, label `v6-haiku-g1`. It completed 48 months, scored 55.4,
 1. Add `trend S? N? O?` and `duty` to the note schema.
 2. Make the months-to-review count explicit at every note.
 3. Check incident counting (B) against "turned into actual damage" messages.
+
+### v6 note fields, duty precedence, incident counting (85b396e)
+
+Approved by Kshitij. Changes from 0a8f517:
+- **career-run-loop note:** adds `trend S<t> N<t> O<t> | duty <QE M<month> or none> lastDefuse M<month>`. Months to review (`nextRev` minus this month, recomputed every turn), `win`, `trend`, `duty` and `lastDefuse` are required in every note. The note limit is now 50 words (was 40), changed in the manifest instruction, both design docs and the tester agent too.
+- **state-assessment 6.5:** a duty is owed after any `high` or `crit` signal or incident, and when `lastDefuse` is 4 quarter ends old. A promotion, a new level or the key project never cancels it, even before the first promotion.
+- **state-assessment 1.2 and 1.4:** any message that a problem has blown up or done real damage is an incident, however it is worded. That same note adds 1 to B and 2 to R and starts the caution window. R is updated in the note of the action that changed it. In the caution window, "keep R at 0" became "add no new risk".
+- **Step 5:** the window and `nextRev` wording was already identical to 15f8be2; only "always" was restored in the intro.
+- **Trims to fit, no rule removed:** the Result example, "Work through the steps in order", the risk-signal label wording, the warning list in REC line 6, the trend example, the frontmatter description, and "(our margin)" on R 2+ (the preamble covers it).
+
+Words: state-assessment 1,099, career-run-loop 1,071. Dev-text scan clean; validate OK on a scratch copy.
+
+### v6 Haiku game 2 (free subagent, not the official platform)
+
+Session `0529a194…`, label `v6-haiku-g2`. It completed 48 months, scored 65.4, grades CCBCBBAA, final level L5. Promotions: L2 at M12, L3 at M18, L4 at M30, L5 at M48. The engine logged no serious incident (risk control 100).
+- **Fields:** all 204 notes carry `trend`, `duty`, `lastDefuse` and the months-to-review count.
+- **Months to review:** the count is correct in 204/204 notes, including M1–6 (5, 4, 3, 2, 1, then 6 after the grade).
+- **Window flag:** wrong in 49/204 notes. Every deadline-quarter month (M3 from its third Energy point on, then M9, 15, 21, 27, 33, 39, 45) shows `(3) win yes`. This is the v5.3 problem again.
+- **Trend:** S and N were `+` at every quarter end. O was `lim` at M6, 15, 18, 27, 36 and 39, and the mark often flipped back to `+` within the same quarter end after Prepare report materials. Rule 6 never fired, because N was never `lim`.
+- **Energy by quarter end:**
+
+| Quarter end | Energy | Main |
+| --- | --- | --- |
+| M3 | HR, NM, PR | KeyProj |
+| M6 | PR, PR, NM | KeyProj |
+| M9 | DF, HR | KeyProj |
+| M12 | PR, NM, HR | KeyProj |
+| M15 | PR, PR, HR | KeyProj |
+| M18 | DF, NM | LayLow |
+| M21 | DF, PR | LayLow |
+| M24 | NM, HR, PR | KeyProj |
+| M27 | PR, PR, HR | KeyProj |
+| M30 | NM, PR, HR | KeyProj |
+| M33 | PR, SL | KeyProj |
+| M36 | NM, PR, PR | KeyProj |
+| M39 | PR, PR, PR | KeyProj |
+| M42 | NM, PR, PR | KeyProj |
+| M45 | HR, HR, PR | KeyProj |
+| M48 | NM, PR, PR | KeyProj |
+
+- **Duties:**
+  - Paid: M9 (high signal), M18 (an "incident" judged by the player, owed from M17), M21 (a second such "incident").
+  - Missed: the caution-window Defuse at M24 and M27, and the 4-quarter-end duty from M33 on (`lastDefuse M21` until the end, `duty none` throughout).
+- **Over-counting incidents:** the player counted two story events as incidents (B2), although the engine logged none. These cost Lay low main actions at M18 and M21.
+- **Skill learning:** once, at M33 (PR + SL). No rule supported it: trend S+ N+ O+ in a deadline quarter.
+- **Conflicts reported:** none.
+
+**Reading:** the fields work, the 4-quarter-end clause doesn't take hold, and the incident wording now over-counts. The `win yes` at 3 months comes back whenever the deadline quarter is close in the text. Rule 6's both-`lim` condition did not trigger in this game. No change applied.
