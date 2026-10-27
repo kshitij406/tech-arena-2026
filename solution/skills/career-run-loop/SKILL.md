@@ -27,7 +27,7 @@ Every decision follows these steps. Steps 1 and 5 are the only game tool calls, 
 
 1. Call `observe(session_id)`.
 2. Read the `events` text. If it shows anything new (grade, promotion, warning, risk remark, incident), update your state with `state-assessment`.
-3. **Mode check**: take the mode from `state-assessment` Step 2 (REC, BAL or PUSH) and the risk signal from the most recent risk remark only.
+3. **Mode check**: first set the risk signal from the most recent risk remark, then work out the mode afresh with `state-assessment` Step 2; never copy it from your last note. Signal `high` or `crit` means REC(risk).
 4. Find the phase (table below) and decide with the Skill it names. Write **one short line** of reasoning.
 5. Call `take_action(session_id, choice, notes)` with a note in the schema below.
 
@@ -47,7 +47,7 @@ Rules:
 | Any other event with choices (including a follow-up step of an earlier event) | Story event | `event-choice` |
 | A single choice that only continues | Acknowledgement | Take it |
 
-The `events` text carries salary, remarks from colleagues and HR, the review grade, promotions, warnings and serious incidents.
+The `events` text carries salary, remarks, grades, promotions, warnings and incidents.
 
 In the Energy phase each `take_action` buys **one** Energy action. Keep going (observe, act) until remaining Energy is 0 or you take the reserve option. The main action phase follows.
 
@@ -84,7 +84,7 @@ The game is over only when `observe` shows `alive: false` or `failed: true`, or 
 
 ## Token discipline
 
-Every word you write is resent on every later call. Keep reasoning to one line per decision. Do not restate the observation or explain the rules back.
+Every word you write is resent on every later call. Do not restate the observation or the rules.
 
 ## Safety
 
