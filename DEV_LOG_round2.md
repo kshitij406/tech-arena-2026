@@ -122,3 +122,13 @@ Guard test first: a Read of main's `state-assessment/SKILL.md` was denied ("Read
 5. The "piled up" risk remark is not mapped; it was read as `high` (the "building" cue), which kept the mode at REC for about 20 months.
 
 **Reading:** the v5.3 date fix works, but the window needs a one-line clarification ("3 months to review is no, even at the deadline quarter end"). The bigger problem is that this game never treated Output as the review driver while in REC, and it let risk pile up. Not applied; awaiting Kshitij.
+
+## v5.4 (2026-10-27): numeric window rule, no deadline-quarter wording beside it
+
+In v5.3, fix 2 backfired. Every deadline-quarter month (3, 9, 15, 21) was marked `win yes` at 3 months to review, probably because the clause about the deadline quarter sits right beside the window rule. state-assessment Step 5 only:
+- Kept fix 1 ("month 0 is the start, so the first review is due at month 6").
+- Removed ", not itself the pre-review window" from the deadline-quarter line, which now reads "push Output.".
+- Window rule replaced with Kshitij's wording: "Window = yes only when months to review is 0, 1 or 2, or the current month is at or past `nextRev` and that review's grade has not arrived. At 3 or more months to review it is no."
+- Trims inside Step 5, no rule removed: "actually", "our policy is to", "the next review is expected" → "the next is due", "until it has passed" → "until it passes".
+
+state-assessment is 1,100 words. No other Skill changed. The dev-text scan is clean and `validate_submission(require_presentation=False)` is OK, both on a scratch copy. Also: the `skill-tester-r2v53` description now names round2-v53, and `docs/RUN_v53_HAIKU.md` uses that agent with no environment variables.

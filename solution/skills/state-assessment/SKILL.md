@@ -57,14 +57,14 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 ## Step 5: review calendar
 
 1. Quarter ends are months 3, 6, 9 … 48. A review and promotion window follow every 6 months.
-2. Before any grade has arrived: month 0 is the start, so the first review is due at month 6, not month 7. After that, note the month each grade actually arrives in `events`; the next review is expected 6 months later. Write it as `nextRev`.
+2. Before any grade has arrived: month 0 is the start, so the first review is due at month 6, not month 7. After that, note the month each grade arrives in `events`; the next is due 6 months later. Write it as `nextRev`.
 3. The **build quarter** is the first quarter end after a review: grow and recover.
-4. The **deadline quarter** is the last quarter end before `nextRev`: push Output, not itself the pre-review window.
-   **Pre-review window** (show the arithmetic): months to review = `nextRev` minus the current month. Window = yes only if months to review is 2 or less, or the current month is at or past `nextRev` and that grade has not arrived.
+4. The **deadline quarter** is the last quarter end before `nextRev`: push Output.
+   **Pre-review window** (show the arithmetic): months to review = `nextRev` minus the current month. Window = yes only when months to review is 0, 1 or 2, or the current month is at or past `nextRev` and that review's grade has not arrived. At 3 or more months to review it is no.
 5. Grades:
    - S, A or B: keep the plan.
    - C: a warning. Push Output harder in the next deadline quarter.
-   - D: our policy is to treat the next review as survival-critical. Push Output and visibility and take no optional risk until it has passed.
+   - D: treat the next review as survival-critical. Push Output and visibility and take no optional risk until it passes.
 6. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`). Answer every weak grade at once.
 
 ## Step 6: risk response

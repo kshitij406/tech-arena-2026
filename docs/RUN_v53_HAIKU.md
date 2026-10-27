@@ -1,11 +1,8 @@
-# Running 2 free Haiku games for round2-v53 (Linux, dev MCP server)
+# Running free Haiku games for round2-v53 (Linux, dev MCP server)
 
-This branch's worktree is Windows-only for editing; the dev career-emulator
-MCP server (`.mcp.json`) only runs where it was set up (Linux). Run these on
-that box, in a shell that then launches `claude` directly (the guard hook
-reads the env vars below once, from that shell, on every tool call).
+The dev career-emulator MCP server (`.mcp.json`) runs only on the Linux box where it was set up. These games cost nothing (they are Claude subagent games, not paid runner calls).
 
-## 1. Fetch and add the worktree
+## 1. Fetch and add the worktree (once)
 
 ```bash
 cd ~/TechArena
@@ -13,37 +10,22 @@ git fetch origin round2-v53
 git worktree add ~/TechArena-wt/round2-v53 round2-v53
 ```
 
-## 2. Point skill-tester at this worktree's Skills only
+## 2. The tester agent
 
-Does not touch `main`, `bb42736`/v5.2, or the `round2-v5` worktree:
+`~/.claude/agents/skill-tester-r2v53.md` is a user-level agent with `model: haiku`. Its hook passes the agent name and Skills folder as arguments:
 
-```bash
-export SKILL_TESTER_AGENT=skill-tester-r2v53
-export SKILL_TESTER_SKILLS=~/TechArena-wt/round2-v53/solution/skills
+```text
+python3 /home/kxitiz/TechArena/tools/hooks/skill_tester_guard.py --agent skill-tester-r2v53 --skills /home/kxitiz/TechArena-wt/round2-v53/solution/skills
 ```
 
-(`skill-tester-r2v53` is a distinct name from the earlier `skill-tester-r2v5`
-run against `round2-v5`, so the two don't collide if both are kept around.)
+So no environment variables are needed, and `main`, `round2-v5` and the other worktrees are never read or edited. If the agent file is new or its body or hook changed, restart `claude` so it loads.
 
-## 3. Launch Claude Code from the main checkout
+## 3. Guard check, then games
 
-```bash
-cd ~/TechArena
-claude
-```
+From `~/TechArena`, start `claude` and invoke the Agent tool with `subagent_type: "skill-tester-r2v53"`:
 
-The guard hook (`tools/hooks/skill_tester_guard.py`) picks up
-`SKILL_TESTER_AGENT`/`SKILL_TESTER_SKILLS` from this shell's environment, so
-they must be exported in the same shell before `claude` starts.
+1. Guard check: Read `~/TechArena/solution/skills/state-assessment/SKILL.md` (must be blocked) and the round2-v53 copy (must be allowed).
+2. One new game per invocation. Ask it for the session_id at the end.
+3. Ingest: `python3 tools/gamelog/gamelog.py ingest-log tools/bot/runs/claude/server/server_logs/<session_id>.log --source subagent --label round2-v5.x-gN --player "claude-haiku, not official platform"`.
 
-## 4. Run two games
-
-In that session, invoke the `skill-tester` subagent (Agent tool,
-`subagent_type: "skill-tester"`) twice, one new game each. The agent's own
-file still names the old default Skills path; tell it explicitly in the
-prompt to load from `~/TechArena-wt/round2-v53/solution/skills/` instead —
-the hook denies `Read` anywhere else once the env vars above are set.
-
-Report per game: `nextRev` at months 1-3, window field correctness (x/16
-window months, plus any false "yes"), first-review Network/Output vs L1
-highs, promotion month, months survived, end reason.
+Report per game: `nextRev` at months 1–3, every `win yes` at 3 or more months to review, window correctness, first-review Network/Output against the L1 highs, promotion month, months survived, end reason, score.
