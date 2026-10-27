@@ -153,3 +153,26 @@ Months 3–12 are correct except M9: M3 `no`, M4–5 `yes`, M6–8 `no`, M10–1
 **Outcome:** Network and Output were already at the L1 highs at the first review, yet the grade was C. Old risks blew up in the M8–9 quarter (B1). Output never went above 3 in 24 months. The second weak review at M24 ended the run. Again the window field is not what loses games; reviews do, at L1 with Output capped at 3.
 
 **Tester-reported unclear rules:** key project vs lay low under current risk before the first promotion (quarterly-plan 5.2/5.3, state-assessment 6.4); whether the M12 grade counts as a review grade; whether the review month itself can be the deadline quarter; Energy rule 2 (deadline top-up) vs rule 3 (risk/caution); the timing of the REC line for a C grade. It never called `show_employee_handbook`.
+
+## v5.4-A paid run (2026-10-27, `15f8be2`, deepseek-v4-flash, approved by Kshitij)
+
+Skills frozen at `15f8be2`: `git diff 15f8be2 HEAD -- solution` is empty. Queue run 15:54–16:36 UK with the watchdog; no other run was using the instance. 0 take_action errors, 8 turn ends, notes average 22 words.
+
+| Run | Months, end | Score | Grades | Promotions | Tokens/month | Cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| v5.4-A | 48, completed | 65.66 | C B B B B B A B | L2 M6, L3 M12, L4 M24, L5 M42 | 1,488,406 (token score 60.5) | USD 0.81 runner-reported (71.4M tokens) |
+
+Dimensions: level 15.0, wealth 6.2, health & dignity 15.0, skill 14.12, risk 8.0, network 7.33. For comparison, v5.2-A scored 64.92 (risk 5.0, network 9.0).
+
+**nextRev:** M6 in months 1–3, written as "(5mo)", "(4mo)" and "(3mo)".
+
+**Window, months 3–12:**
+- M3 `no` in all 7 notes, including Energy and main. **No `win yes` at 3 or more months to review anywhere in the run.**
+- One false `no`: the first story note of M4 (2 months to review). The other two M4 notes are `yes`.
+- M5 `yes`. M6–8 `no`. M9's first note is `no`, and the rest drop the field (written as "deadline Q"). M10–11 `yes`. M12 `no` in 2 notes, then the field is dropped.
+
+**Field drift:** the `win` field is in 41 of 51 notes in months 1–12 but only 6 of 149 in months 13–48. Later notes write "pre-review" or "deadline Q" instead, and often drop `nextRev (n)`.
+
+**First review (M6):** S9 N3 O3 in month 5, all at the L1 highs. Grade C, but still promoted to L2 at M6.
+
+Spend: USD 15.42 + 0.81 = **USD 16.23** of 50 (USD 33.77 left).
