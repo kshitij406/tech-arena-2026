@@ -42,6 +42,7 @@ QUEUE=(
   "v4.2-D v4.2 04d24c1"
   "v4.2-E v4.2 04d24c1"   # replaces v4.2-C (false projection abort at M6); dropped after the v4.1 freeze
   "scripts-v5-A scripts-v5 3fa811a planner"   # platform test: does DeepSeek call the planner and follow it
+  "v5.2-A v5.2 bb42736"   # Round 2 candidate, frozen v5.2; 1 run approved by Kshitij 27 Oct
 )
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
