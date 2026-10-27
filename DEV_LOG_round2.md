@@ -99,3 +99,25 @@ Edits:
 - **Note schema:** `nextRev M<month> (<months to review>) win <yes or no>`, e.g. `nextRev M6 (2) win yes`.
 
 Trims to fit, no rule removed: "(those are not published)", the trailing "Then use …", and two cross-reference wordings. Words: career-run-loop 999, event-choice 1,094, quarterly-plan 1,095, state-assessment 1,095. Dev-text scan clean; validate OK (scratch copy with a placeholder video).
+
+## Haiku test games on v5.2 (2026-10-27, no paid runs, `skill-tester-r2v5`)
+
+Player: claude-haiku, **not official platform**. Records are labelled round2-v5.2-g1 (`750936a8…`) and round2-v5.2-g2 (`27eafbf2…`).
+
+| Game | Months | Ending | Score | Grades | Promotions (review month) | First review N / O (L1 high 3 / 3) |
+| --- | --- | --- | --- | --- | --- | --- |
+| v5.2-g1 | 48 | completed | 63.8 | C B B B B B A A | L2 M5, L3 M11, L4 M29 | N3 O3, promoted |
+| v5.2-g2 | **21** | **trust crisis** (blow-ups at M14 and M21) | 31.7 | C B B | L2 M5, L3 M11 | N3 O3, promoted |
+
+**Window field.**
+- g1: **16 of 16** window months correct and no false yes. The field is missing only in month 48, where it reads `nextRev none`, and one note carries the next month's number. Arithmetic is shown in every note.
+- g2: **6 of 6** window months reached were correct, all arithmetic right. There were **false yes in months 9 and 21**: the agent wrote `(3) win yes`, which contradicts its own arithmetic. Both were the deadline-quarter months, so it seems to mix up "deadline quarter" and "window".
+- v5.1 by comparison: 10 of 16 in each game, with months 4–5 wrong in both.
+
+**Costly choices in a window when a free option existed** (risk-cue and money-filter alternatives excluded by hand):
+- **g1, 3:** M11 a formal recognition note (Output −1), where doing something low-key later was free (the new note); M22 own visibility at a peer's expense (Network −1), where a neutral answer was free; M22 staying out of another team's incident (Network −2), where a short remote Q&A was free.
+- **g2, 2:** M11 escalating a credit dispute with evidence (Network −1), where dropping it was free; M17 the formal process (Output −1), where a private agreement was free.
+- Not counted: g1 M4 (the free option cost money at Wealth 1), g1 M16 (the free option was "bet it won't happen").
+- Upper bound counting every free alternative (whole game): g1 19, g2 5 in 21 months.
+
+**g2's trust crisis.** The risk signal was `high` from month 2 and stayed high through M13, then `crit` at M13 and M20. The agent took Defuse and Lay low, and v4.1's Haiku g1 died the same way. Nothing links it to the window: the window choices in g2 were all low-risk. The hidden risk most likely came from story options the cue table does not flag, the open problem from v4.1. Not investigated further here.
