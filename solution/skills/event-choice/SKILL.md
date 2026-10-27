@@ -53,7 +53,7 @@ Also, in every mode:
 
 ## Pre-review window
 
-From the deadline quarter end until that review's grade arrives (`state-assessment` Step 5):
+While the pre-review window is yes (`state-assessment` Step 5):
 1. The growth filter (step 6) ranks above the mode rule and the in-every-mode preferences: they never restore an option it struck. Steps 3 to 5 still rank above it.
 2. Take on no optional new commitment and start no formal escalation. Prefer a private or low-key option to it, even at an Output cost of 1, unless Output is at your highest seen at this level.
 3. The last-year preference wins only when the safer option avoids a Health cost or crisis risk; otherwise the window wins.

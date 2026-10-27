@@ -83,3 +83,19 @@ Player: claude-haiku, **not official platform**. Agent `skill-tester-r2v5` with 
 **(c)** Both games were promoted at the first review with Network 3 and Output 3 (the L1 highs).
 
 **Reading:** the field is followed as a format but computed wrongly, and the principled-option habit (fair rating, refusing, reporting) still beats the growth filter in the window. A window definition the agent can check is needed: for example `win yes` when `nextRev` is 2 months away or fewer, or the grade has not yet arrived. Not applied; awaiting Kshitij.
+
+## v5.2 (2026-10-27): window defined by arithmetic the agent shows
+
+Check of the v5.1 logs first (both games, testers' transcripts):
+- `nextRev` was M6 in every note in months 3, 4 and 5.
+- The first grade arrived in `events` at the first `observe` of month 6; from then on the notes show `nextRev M12`.
+- Month 3's story turns come before the M3 quarter end.
+
+So "months to review = `nextRev` − current month, yes if 2 or less" gives months 4 (2) and 5 (1). That is exactly the story months after the deadline quarter end, until the grade arrives. Month 3 gives 3, so no. In month 6 the grade has already arrived and `nextRev` = 12, so no. **No change to the number.** The "at or past `nextRev` with no grade yet" clause covers a late grade.
+
+Edits:
+- **state-assessment Step 5.4:** Kshitij's definition, verbatim, with "show the arithmetic".
+- **event-choice:** the window section now starts "While the pre-review window is yes".
+- **Note schema:** `nextRev M<month> (<months to review>) win <yes or no>`, e.g. `nextRev M6 (2) win yes`.
+
+Trims to fit, no rule removed: "(those are not published)", the trailing "Then use …", and two cross-reference wordings. Words: career-run-loop 999, event-choice 1,094, quarterly-plan 1,095, state-assessment 1,095. Dev-text scan clean; validate OK (scratch copy with a placeholder video).

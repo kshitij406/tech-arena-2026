@@ -55,7 +55,7 @@ In the Energy phase each `take_action` buys **one** Energy action. Keep going (o
 
 Every note, story or quarterly, uses this one form, at most 40 words:
 
-`M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> win <yes or no> | <reason, 3 to 8 words>`
+`M<month> L<level> <MODE> H<h> D<d> S<s> N<n> O<o> W<w> | R<risk total> <risk signal> B<incidents> | G<last grade> nextRev M<month> (<months to review>) win <yes or no> | <reason, 3 to 8 words>`
 
 - MODE is REC, BAL or PUSH (from `state-assessment`); for REC add the reason, for example `REC(H4)`.
 - At a quarter end, the reason field also carries the plan, for example `E:PR,NM,HR main:KeyProj`.
