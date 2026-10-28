@@ -16,15 +16,15 @@ OUTPUTS="$VENDOR/.career_sim_runner/career_emu/outputs"
 WT="$(dirname "$REPO")/TechArena-variants"
 RESULTS="$REPO/results/run_queue.jsonl"
 LOGDIR="$REPO/results/logs"
-# Spend guards (runner-reported cost; Kshitij, 26 Oct evening):
-# - session cap: all spend dated 26 or 27 Oct (through the Round 1 freeze) stays within USD 19;
-# - reserve: total spend ever stays within USD 22, keeping USD 28 of the USD 50 for Round 2 and the final;
-# - time: no new run starts at or after 17:30 GMT on 27 Oct (was 15:30; moved for v5.4-A).
+# Spend guards (runner-reported cost; Kshitij, 28 Oct):
+# - session cap: all spend dated 28 Oct stays within USD 8;
+# - reserve: total spend ever stays within USD 30 (reserve released for Round 2 and final runs; at least USD 5 of the key stays unspent);
+# - time: no new run starts at or after 17:30 UK (GMT) on 28 Oct.
 # Run 1 (26 Oct, USD 0.86) ran outside the queue.
-SESSION_DAYS="2026-10-26,2026-10-27"
-SESSION_CAP_USD=19
-TOTAL_CAP_USD=22
-NO_START_AFTER="2026-10-27T17:30:00Z"   # v5.4-A: Kshitij 27 Oct, start by 17:30 UK (GMT), finish before 19:00
+SESSION_DAYS="2026-10-28"
+SESSION_CAP_USD=8
+TOTAL_CAP_USD=30
+NO_START_AFTER="2026-10-28T17:30:00Z"
 OUTSIDE_SPEND="2026-10-26:0.86"
 # run_id version commit [planner: also check the planner call and the Energy bought at M3, M6, M12]
 QUEUE=(
@@ -44,7 +44,11 @@ QUEUE=(
   "scripts-v5-A scripts-v5 3fa811a planner"   # platform test: does DeepSeek call the planner and follow it
   "v5.2-A v5.2 bb42736"   # Round 2 candidate, frozen v5.2; 1 run approved by Kshitij 27 Oct
   "v5.4-A v5.4 15f8be2"   # Round 2 candidate, frozen v5.4 (branch round2-v53); 1 run approved by Kshitij 27 Oct
+  "v6-A v6 a6a96b3"   # tag v6.2-candidate; approved by Kshitij 28 Oct
+  "v6-B v6 a6a96b3"
+  "v5.4-B v5.4 15f8be2 gate"   # only if v6-A completed 48 months and v6-A, v6-B both ended before GATE_BY
 )
+GATE_BY="2026-10-28T16:30:00Z"
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
 flock -n 9 || { echo "$(date -u +%FT%TZ) another run_queue.sh is running; exiting"; exit 1; }
@@ -75,6 +79,20 @@ if session + est > float(session_cap):
 if total + est > float(total_cap):
     print(f"reserve: USD {total:.2f} + {est:.2f} would pass USD {float(total_cap):.2f} (USD 28 kept)"); sys.exit(0)
 sys.exit(1)
+EOF
+}
+
+gate_open() {  # v5.4-B: v6-A done with 48 months, v6-A and v6-B both ended before GATE_BY
+  python3 - "$RESULTS" "$GATE_BY" <<'EOF'
+import json, sys
+try:
+    lines = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+except OSError:
+    lines = []
+last = {r["run_id"]: r for r in lines if not r.get("placeholder") and r.get("run_id")}
+a, b = last.get("v6-A"), last.get("v6-B")
+ok = a and b and a.get("status") == "done" and a.get("months") == 48 and all(r.get("ended", "9") < sys.argv[2] for r in (a, b))
+sys.exit(0 if ok else 1)
 EOF
 }
 
@@ -124,6 +142,10 @@ for entry in "${QUEUE[@]}"; do
   if finished "$id"; then
     log "$id: already done or aborted in results, skipping"
     continue
+  fi
+  if [[ "$extra" == gate ]]; then
+    gate_open || { log "$id: gate closed (needs v6-A at 48 months, v6-A and v6-B ended before $GATE_BY); not started"; continue; }
+    extra=""
   fi
   if reason="$(over_budget)"; then
     skipped=""
