@@ -31,7 +31,7 @@ The rules assume the published costs (2 or 1 of 3 Energy). If the observation sh
 4. **Risk total** (R 2+): the same as rule 2.
 5. **Just promoted** (a promotion since the last quarter end): Prepare report materials, Network maintenance, then Health recovery if Health is below 8, otherwise Prepare report materials.
 6. **Growth default** (not in a deadline quarter): use it only if all are true:
-   - the opening quarters are over;
+   - the opening quarters (months 3 and 6) are over;
    - Health is 6+ and no lower than at the last quarter end;
    - no risk or performance warning since the last quarter end.
    Then: Skill learning (2) plus Health recovery (1).
@@ -42,7 +42,7 @@ The rules assume the published costs (2 or 1 of 3 Energy). If the observation sh
    - otherwise Prepare report materials.
 
 Hard rules:
-1. Opening quarters (the first two quarter ends, months 3 and 6): no 2-point action that costs Health or Dignity.
+1. Opening quarters (months 3 and 6): no 2-point action that costs Health or Dignity.
 2. High-intensity work only in PUSH, after leaving the entry level, with R at 0 and no incident yet, never two quarters running, and never if its shown effects add HiddenRisk.
 3. Never go two quarters in a row without Network maintenance unless rule 1 took every point.
 4. The reserve option only when every remaining action would hurt you.
