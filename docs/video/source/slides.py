@@ -1,4 +1,4 @@
-"""Slide content for the Round 1 video (Skills v4.1, tag round1).
+"""Slide content for the Round 2 video (Skills v5.4, tag round2-final).
 
 All slide text lives here (plain Python strings with light HTML), so
 tools/devtext_scan.py can check it. build.py renders it.
@@ -9,7 +9,7 @@ events). Aggregate results of our own experiments are allowed, labelled as ours.
 """
 
 TEAM = "PHP Security"
-FOOTER = "PHP Security · Career Survival Agent · Skills v4.1"
+FOOTER = "PHP Security · Career Survival Agent · Skills v5.4"
 
 
 def heading(n, q, title, sub=""):
@@ -21,7 +21,8 @@ SLIDES = [
     {"kind": "title",
      "title": "Career Survival Agent",
      "lines": ["Team PHP Security · Kshitij and Rutvi",
-               "JiuwenSwarm 0.2.4b3, single-agent mode · Skills v4.1"]},
+               "JiuwenSwarm 0.2.4b3, single-agent mode · Skills v5.4",
+               "Our local paid runs (not official): 65.66 · 76.88 · V54C_SCORE, mean V54_MEAN · Round 1 version: mean 65.4"]},
     # 2
     heading(2, "Question 1", "How we designed the Skills"),
     # 3
@@ -51,7 +52,7 @@ SLIDES = [
 """},
     # 5
     {"kind": "custom", "title": "A Skill is a numbered procedure", "html": """
-<div class="code clear"><div class="codehead">event-choice/SKILL.md (v4.1, excerpt)</div><pre>
+<div class="code clear"><div class="codehead">event-choice/SKILL.md (v5.4, excerpt)</div><pre>
 ## Steps (do every step, in order)
 
 1. **Mode check.** Take the mode from `state-assessment` Step 2. …
@@ -62,7 +63,8 @@ SLIDES = [
 4. **Risk filter.** Strike out every option with a risk cue. …
 5. **Money filter.** If Wealth is 1 or lower, strike out options
    that cost money, unless that would strike out everything.
-6. **Growth filter (until your first promotion).** …
+6. **Growth filter (until your first promotion, and in every
+   pre-review window).** …
 7. **Mode rule.** From the options left, choose with the rule
    for your mode (below).
 </pre></div>
@@ -70,63 +72,49 @@ SLIDES = [
     # 6
     heading(6, "Question 2", "What the logs taught us"),
     # 7
-    {"kind": "custom", "title": "Before and after, on free test players", "html": """
-<div class="ba">
-  <div class="bh"></div><div class="bh">Pattern</div><div class="bh"></div><div class="bh">Fix</div><div class="bh"></div><div class="bh">Result</div>
-  <div class="who">Cheaper<br>model</div>
-  <div class="cell bad">Too cautious; reviews one point short</div><div class="go">&#8594;</div>
-  <div class="cell">Deadline top&#8209;up · key&#8209;project default · latest risk signal</div><div class="go">&#8594;</div>
-  <div class="cell good">Promoted before the third review<br><small>0 of 4 before, 2 of 2 after</small></div>
-  <div class="who">Rule-based<br>bot</div>
-  <div class="cell bad">Hidden risk; long stay at entry level</div><div class="go">&#8594;</div>
-  <div class="cell">Risk ledger · deadline top&#8209;up</div><div class="go">&#8594;</div>
-  <div class="cell good">Completed 55% &#8594; 61%<br><small>200 games each</small></div>
+    {"kind": "custom", "title": "The first promotion is decided late", "html": """
+<div class="flow">
+  <span class="pill">Last quarter end</span><span class="sep">&#8594;</span>
+  <span class="pill warn">Story choices</span><span class="sep">&#8594;</span>
+  <span class="pill">Review</span>
 </div>
-<p class="label">Our development results</p>
+<p class="why">The plan has Network and Output where the review needs them. One or two story choices that cost either can miss the promotion.</p>
+<div class="fix"><span class="fixlabel">Fix in v5.4</span>
+  <ul><li>A pre-review window: story choices protect Network and Output first</li></ul>
+</div>
 """},
     # 8
-    {"kind": "custom", "title": "The mid-run stop", "html": """
-<div class="flow">
-  <span class="pill">Decided</span><span class="sep">&#8594;</span>
-  <span class="pill">Wrote a summary</span><span class="sep">&#8594;</span>
-  <span class="pill warn">Never called the action</span>
+    {"kind": "custom", "title": "Making the window work: three tries", "html": """
+<div class="steps4">
+  <div class="card bad"><div class="tag">Try 1</div>Window in words: often marked wrongly</div>
+  <div class="card"><div class="tag">Try 2</div>Arithmetic in every note: months to review</div>
+  <div class="card bad"><div class="tag">Try 2 slips</div>Counted from month 1: a month late. A deadline-quarter clause pulled that quarter in</div>
+  <div class="card good"><div class="tag">Try 3</div>Month 0 is the start; the extra clause removed</div>
 </div>
-<div class="fix"><span class="fixlabel">Fix in v4.1</span>
-  <ul><li>Observe instead of ending a turn</li><li>After a continuation, rebuild from the last note</li></ul>
-</div>
+<p class="label">Our development observations</p>
 """},
     # 9
-    {"kind": "custom", "title": "Variance comes from the first promotion", "html": """
-<div class="lanes">
-  <div class="lane good"><span class="dot">&#9679;</span><span class="step">First review</span><span class="sep">&#8594;</span>
-    <span class="step strong">Promoted on time</span><span class="sep">&#8594;</span><span class="step">Each review builds</span><span class="sep">&#8594;</span><span class="step">Growth</span></div>
-  <div class="lane bad"><span class="dot">&#9679;</span><span class="step">First review</span><span class="sep">&#8594;</span>
-    <span class="step strong">Missed</span><span class="sep">&#8594;</span><span class="step">Stuck at entry level</span><span class="sep">&#8594;</span><span class="step">Stall</span></div>
-</div>
-<p class="label">Illustration, not real data</p>
-"""},
+    {"kind": "heading", "q": "Replay", "title": "A v5.4 run, month 3 to the first review",
+     "sub": ""},
     # 10
-    {"kind": "custom", "title": "We tested our own theories", "html": """
-<div class="steps4">
-  <div class="card"><div class="tag">Theory</div>Recover mode after a weak grade holds us back</div>
-  <div class="card"><div class="tag">Test</div>Later versions removed it</div>
-  <div class="card bad"><div class="tag">Result</div>Those runs failed earlier</div>
-  <div class="card good"><div class="tag">Decision</div>Keep v4.1: best mean, not best single run</div>
+    {"kind": "custom", "title": "Tried and dropped", "html": """
+<div class="cards two cols">
+  <div class="card bad"><div class="tag">Tried</div>
+    <ul><li>Trend marks carried across quarters</li><li>A running count of risk reduction</li><li>A window that outranks every preference</li></ul></div>
+  <div class="card"><div class="tag">Why dropped</div>
+    <ul><li>Not applied reliably</li><li>Extra note fields: every later call longer</li></ul></div>
 </div>
-<p class="label">Our development results: v4.1 completed 4 of 4 paid runs</p>
+<p class="label">Our development observations</p>
 """},
     # 11
-    {"kind": "custom", "title": "Where the tokens go", "html": """
-<div class="bars">
-  <div class="row"><span class="name">Model reply before each action</span><span class="bar" style="width:100%"></span><span class="pct">42%</span></div>
-  <div class="row"><span class="name">Observation results</span><span class="bar" style="width:56.3%"></span><span class="pct">24%</span></div>
-  <div class="row"><span class="name">Fixed platform baseline</span><span class="bar" style="width:48.9%"></span><span class="pct">21%</span></div>
-  <div class="row"><span class="name">Model reply before observing</span><span class="bar" style="width:16.9%"></span><span class="pct">7%</span></div>
-  <div class="row"><span class="name">Skill bodies and handbook</span><span class="bar" style="width:11.2%"></span><span class="pct">5%</span></div>
-  <div class="row"><span class="name">Other</span><span class="bar" style="width:5.3%"></span><span class="pct">2%</span></div>
+    {"kind": "custom", "title": "The window lives in the note", "html": """
+<div class="note">
+  <div class="seg"><code>GC nextRev M6</code><span>grade, next review</span></div>
+  <div class="seg"><code>(2)</code><span>months to review</span></div>
+  <div class="seg"><code>win yes</code><span>pre-review window</span></div>
 </div>
-<p class="why">Reasoning length isn't controllable by a Skill.</p>
-<p class="label">Our development results: share of all tokens in one full run</p>
+<p class="why">Computed and written every turn, from the review calendar the game reports.</p>
+<p class="label">Invented example values</p>
 """},
     # 12
     heading(12, "Question 3", "Scripts and reference files"),
@@ -150,7 +138,7 @@ def plan(s):
     deadline = next_rev - m &lt;= 3
     ...
 </pre><div class="codehead out">Output (invented values)</div><pre class="out">MODE=BAL nextRev=M18 DEADLINE=yes ENERGY=NM,PR,HR MAIN=KeyProject</pre></div>
-<p class="why clear">Called and followed every quarter on the platform, but story-choice losses remained, so v4.1 keeps rules in Skills.</p>
+<p class="why clear">Called and followed every quarter on the platform, but story-choice losses remained, so this version keeps rules in Skills.</p>
 """},
     # 15
     heading(15, "Question 4", "How general and robust"),
@@ -158,7 +146,7 @@ def plan(s):
     {"kind": "custom", "title": "Options judged by kind", "html": """
 <div class="chips">
   <span class="chip">Principled</span><span class="chip">Cooperative</span><span class="chip">Developing ability</span>
-  <span class="chip">Effortful</span><span class="chip">Open delivery</span><span class="chip">Passive</span>
+  <span class="chip">Effortful</span><span class="chip">Open delivery</span><span class="chip">Boundary</span><span class="chip">Passive</span>
   <span class="chip">Hostile</span><span class="chip warn">Risky</span><span class="chip">Costs money</span>
 </div>
 <p class="why big">No event-specific logic.</p>
@@ -171,7 +159,7 @@ def plan(s):
   <div class="seg"><code>BAL</code><span>mode</span></div>
   <div class="seg"><code>H7 D8 S20 N9 O8 W5</code><span>visible stats</span></div>
   <div class="seg"><code>R1 low B0</code><span>risk, signal, incidents</span></div>
-  <div class="seg"><code>GB nextRev M24</code><span>grade, next review</span></div>
+  <div class="seg"><code>GB nextRev M24 (6) win no</code><span>grade, next review, window</span></div>
   <div class="seg"><code>key project, keep risk low</code><span>reason, 3 to 8 words</span></div>
 </div>
 <p class="why">Rebuilds the agent's state after a reset or restart.</p>
@@ -187,6 +175,7 @@ def plan(s):
   <div class="card bad"><div class="tag">Skills can't</div>
     <ul><li>Force compliance</li><li>Change model habits</li><li>Cap reasoning length</li><li>Make words free</li></ul></div>
 </div>
+<p class="why">A rule is followed when its state is computed and written in the note every turn.</p>
 """},
     # 20
     {"kind": "title", "title": "Thanks for watching", "lines": ["Team PHP Security"]},
