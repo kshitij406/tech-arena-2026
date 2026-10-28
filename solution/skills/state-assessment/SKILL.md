@@ -49,7 +49,7 @@ Write which REC line fired in the reason, for example `REC(H4)` or `REC(risk)`.
 
 1. Of Skill, Network and Output, take the one that grew least over the last two quarter ends.
 2. If feedback names one, take that one.
-3. If two are close and a review is next, take Output.
+3. If two are close before a review, take Output.
 
 ## Step 4: wellbeing trend
 
@@ -73,7 +73,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 1. Current risk evidence: Defuse legacy risk at the next quarter end and refuse every risk-cue option.
 2. Signal `crit`: also take only the safest story options.
 3. R at 2 or more (our margin), or warned this quarter, without current evidence: Defuse at the next quarter end, but do not lay low for these (except under the Step 1.5 fallback).
-4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion and up to month 12 the key project comes first).
+4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (the key project comes first before your first promotion up to month 12, and after a D until the next review).
 
 ## Step 7: near-limit checks
 
@@ -84,7 +84,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 | Repeated weak reviews | any C or D; no promotion while `duration_in_level` passes a year | Step 5 grades; `quarterly-plan` |
 | Network at zero for long | Network low (Step 2.4) | Network maintenance every quarter; cooperative options |
 | Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level (salary) |
-| Skill behind expectations | feedback about capability | Skill learning with Health recovery; rotation if Skill is far behind |
+| Skill behind expectations | feedback about capability | Skill learning with Health recovery |
 
 ## After a promotion
 

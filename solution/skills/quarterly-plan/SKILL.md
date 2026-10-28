@@ -55,7 +55,7 @@ Hard rules:
 
 1. **Health 4 or lower**: Lay low and reduce risk.
 2. **Not yet promoted, up to month 12**: Apply for a key project, whatever the risk position (Energy rule 2 handles risk), unless its shown effects add HiddenRisk. After month 12 without a promotion, use lines 3 to 5.
-3. **Current risk evidence** (risk signal `high` or `crit` now, or an incident inside the caution window): Lay low and reduce risk. A stale signal or R alone never counts, except under the no-remark fallback in `state-assessment` Step 1.5.
+3. **Current risk evidence** (risk signal `high` or `crit` now, or an incident inside the caution window): Lay low and reduce risk. A stale signal or R alone never counts, except under the no-remark fallback in `state-assessment` Step 1.5. After a D, until the next review, use line 5 (Energy rule 2 still defuses).
 4. **Network low, or Dignity is the REC reason**: Repair a key relationship.
 5. **Otherwise**: Apply for a key project, including the deadline quarter, after a weak grade and after a promotion.
 
@@ -72,10 +72,9 @@ Notes on the main action:
 ## Across the 48 months
 
 1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, and aim to be promoted early.
-2. **After a D grade**: treat the next review as survival-critical (our policy; `state-assessment` Step 5).
-3. **Middle years**: grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
-4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
-5. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
+2. **Middle years**: grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
+3. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
+4. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
 
 ## Reference
 
