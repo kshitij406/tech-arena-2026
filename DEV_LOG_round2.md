@@ -257,3 +257,7 @@ Mean 51.6 (v5.2 + G + A–C single earlier game: 65.8).
 3. **Network lost just before the first review (g2, g3; g1 too).** Before the M5 review every game took story options that cost Network: declining, refusing, leaving a channel, keeping distance. In g2 two of them were justified in the note by the pre-review window itself ("no new commitment", "low-key exit"). The window's rule 2 ("take on no optional new commitment") pushes towards refusals, which usually cost Network. g2 and g3 missed the first-review promotion.
 4. R stayed 0 in all three games (no story option was counted as a risk cue); incidents still came from story choices. Not addressed this round.
 5. g1 bought Skill learning at the M6 opening quarter end (hard rule 1). Single slip, not addressed.
+
+## v6 fixes (one commit each)
+
+- **V1. Risk signal resets on reassurance** (problem 1). `state-assessment` Step 1.1: the signal is the latest remark on how things stand for you, warning **or reassuring**; each new one replaces the signal, and it is never copied from the last note. `career-run-loop` Turn protocol step 3: set the signal from the latest remark (a reassuring one resets it to `none`); never copy the mode or the signal from the last note. Trims: "Story effects are not shown in advance" (run loop), shorter salary note in the wealth row. Words: state-assessment 1,133 → 1,130, career-run-loop 995 → 993.

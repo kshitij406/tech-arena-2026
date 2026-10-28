@@ -11,11 +11,11 @@ Every number and time window here is **our own safety margin** on the published 
 
 ## Step 1: risk position (do this first; the mode depends on it)
 
-1. **Risk signal = the most recent remark about risk** in `events`. Older remarks never count.
-   - The latest remark is reassuring or says nothing about risk: `none`.
-   - It mentions risk as small or passing: `low`.
-   - It describes risk as building or serious: `high`.
-   - It describes harm as close at hand: `crit`.
+1. **Risk signal = the latest remark on how things stand for you** in `events`, warning or reassuring. Each new one replaces the signal; never copy it from your last note.
+   - Reassuring, or all is well: `none`.
+   - Risk small or passing: `low`.
+   - Risk building or serious: `high`.
+   - Harm close at hand: `crit`.
    - A remark more worrying than the previous one counts at least as `high`.
 2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending (confirm in `show_employee_handbook`).
 3. **Caution window**: after an incident, the window lasts until two quarter ends have passed.
@@ -82,7 +82,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 | Dignity low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
 | Repeated weak reviews | any C or D; no promotion while `duration_in_level` passes a year | Output push with 1-point actions in the deadline quarter, key project every quarter, no new risk |
 | Network at zero for long | Network low (Step 2.4) | Network maintenance every quarter; cooperative options |
-| Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level (salary is the steady income) |
+| Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level (salary) |
 | Skill behind expectations | feedback about capability | Skill learning with Health recovery; rotation if Skill is far behind |
 
 ## After a promotion

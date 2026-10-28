@@ -27,7 +27,7 @@ Every decision follows these steps. Steps 1 and 5 are the only game tool calls, 
 
 1. Call `observe(session_id)`.
 2. Read the `events` text. If it shows anything new (grade, promotion, warning, risk remark, incident), update your state with `state-assessment`.
-3. **Mode check**: first set the risk signal from the most recent risk remark, then work out the mode afresh with `state-assessment` Step 2; never copy it from your last note. Signal `high` or `crit` means REC(risk).
+3. **Mode check**: first set the risk signal from the latest remark (a reassuring one resets it to `none`), then work out the mode afresh with `state-assessment` Step 2; never copy either from your last note. Signal `high` or `crit` means REC(risk).
 4. Find the phase (table below) and decide with the Skill it names. Write **one short line** of reasoning.
 5. Call `take_action(session_id, choice, notes)` with a note in the schema below.
 
@@ -66,7 +66,7 @@ The note is your memory. It comes back through `check_latest_logs` after a conte
 
 ## Measuring
 
-Story effects are not shown in advance. Call `check_latest_logs(session_id, count=3)` only when:
+Call `check_latest_logs(session_id, count=3)` only when:
 - an event choice was a close call or looked costly;
 - a stat moved in a way you cannot explain;
 - you resume after a continuation message or lost context (use count 5 and rebuild your state from the last note).
