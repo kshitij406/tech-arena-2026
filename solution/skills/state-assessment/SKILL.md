@@ -17,7 +17,7 @@ Every number and time window here is **our own safety margin** on the published 
    - Risk building or serious: `high`.
    - Harm close at hand: `crit`.
    - A remark more worrying than the previous one counts at least as `high`.
-2. **Incidents `B`**: add 1 for each message that problems have turned into actual damage. The in-game handbook lists a second serious blow-up as a run ending (confirm in `show_employee_handbook`).
+2. **Incidents `B`**: add 1 only when the `events` text reports actual damage to you. A story situation or option outcome never counts, however bad it sounds. The in-game handbook lists a second serious blow-up as a run ending (confirm in `show_employee_handbook`).
 3. **Caution window**: after an incident, the window lasts until two quarter ends have passed.
 4. **Risk total `R`** (start at 0, never below 0). R counts risky choices, not their size:
    - each quarterly option you take whose `status_updates` show a positive `HiddenRisk`: add 1; a negative one: subtract 1;
@@ -81,7 +81,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 | --- | --- | --- |
 | Health reaching zero | Health 4 or lower, or falling | REC: Health recovery first; refuse Health-costing options; Lay low if Health is 3 or lower |
 | Dignity low for a sustained period | Dignity 4 or lower, or falling | REC: Mental recovery and Network maintenance; Repair a key relationship |
-| Repeated weak reviews | any C or D; no promotion while `duration_in_level` passes a year | Output push with 1-point actions in the deadline quarter, key project every quarter, no new risk |
+| Repeated weak reviews | any C or D; no promotion while `duration_in_level` passes a year | Step 5 grades; `quarterly-plan` |
 | Network at zero for long | Network low (Step 2.4) | Network maintenance every quarter; cooperative options |
 | Wealth below zero for long | Wealth 1 or lower, or money worries in remarks | refuse options that cost money; protect the level (salary) |
 | Skill behind expectations | feedback about capability | Skill learning with Health recovery; rotation if Skill is far behind |
