@@ -50,9 +50,10 @@ QUEUE=(
   "v6-A v6 a6a96b3"   # tag v6.2-candidate; approved by Kshitij 28 Oct; false abort at M12 (watchdog slope bug)
   "v6-B v6 a6a96b3"   # aborted at M12, projected 2.19M under the 2.0M limit
   "v6-A2 v6 a6a96b3 tpm2.5"   # v6-A rerun; v6 context grows ~35% faster per call (note fields), limit 2.5M for v6 only
-  "v5.4-B v5.4 15f8be2 gate"   # only if v6-A2 completed 48 months and v6-A2, v6-B both ended before GATE_BY
+  "v5.4-B v5.4 15f8be2"   # Kshitij 28 Oct: no gate
+  "v6-C v6 a6a96b3 tpm2.5,gate"   # only if v5.4-B ended before GATE_BY
 )
-GATE_BY="2026-10-28T16:30:00Z"
+GATE_BY="2026-10-28T15:30:00Z"
 mkdir -p "$LOGDIR"
 exec 9>"$LOGDIR/run_queue.lock"
 flock -n 9 || { echo "$(date -u +%FT%TZ) another run_queue.sh is running; exiting"; exit 1; }
@@ -86,7 +87,7 @@ sys.exit(1)
 EOF
 }
 
-gate_open() {  # v5.4-B: v6-A2 done with 48 months, v6-A2 and v6-B both ended before GATE_BY
+gate_open() {  # v6-C: v5.4-B ended (any status) before GATE_BY
   python3 - "$RESULTS" "$GATE_BY" <<'EOF'
 import json, sys
 try:
@@ -94,8 +95,8 @@ try:
 except OSError:
     lines = []
 last = {r["run_id"]: r for r in lines if not r.get("placeholder") and r.get("run_id")}
-a, b = last.get("v6-A2"), last.get("v6-B")
-ok = a and b and a.get("status") == "done" and a.get("months") == 48 and all(r.get("ended", "9") < sys.argv[2] for r in (a, b))
+b = last.get("v5.4-B")
+ok = b is not None and b.get("ended", "9") < sys.argv[2]
 sys.exit(0 if ok else 1)
 EOF
 }
@@ -148,7 +149,7 @@ for entry in "${QUEUE[@]}"; do
     continue
   fi
   if [[ ",$extra," == *,gate,* ]]; then
-    gate_open || { log "$id: gate closed (needs v6-A2 at 48 months, v6-A2 and v6-B ended before $GATE_BY); not started"; continue; }
+    gate_open || { log "$id: gate closed (needs v5.4-B ended before $GATE_BY); not started"; continue; }
   fi
   tpm=2.0e6; [[ ",$extra," == *,tpm2.5,* ]] && tpm=2.5e6
   if reason="$(over_budget)"; then
