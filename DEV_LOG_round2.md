@@ -384,3 +384,10 @@ Approved by Kshitij on 28 Oct: today's session cap is USD 8, the total cap USD 3
 - So the 2.0M projection limit would cut every v6 run around M12. On the v5 runs the projection overstated the final figure: v5.4-A projected 1.54–1.75M after M12 and finished at 1.49M.
 - Kshitij approved 2.5M for v6 only (queue flag `tpm2.5`). The USD 5 cost limit is unchanged.
 - v6-A2 (rerun of v6-A) is queued with this limit. v5.4-B is now gated on v6-A2 reaching 48 months, with v6-A2 and v6-B both ended before 16:30 GMT.
+
+### v6-A2: aborted at M12 (projected cost USD 5.78 at list price, limit USD 5), still L1
+- **Game:** M6 review S9 N2 O2, graded C and not promoted. The M5 window notes show Network and Output falling from 3 to 2 in story choices. M12 was also C with no promotion. 0 action errors.
+- **Energy:** M3 and M6 bought HR, NM, PR, with the key project as the main action. No Defuse (`lastDefuse none (QE+0)`).
+- **Abort cause:** input jumped about +21k at call 68 and +22k at call 91, with 4 `skill_tool` calls in the run; v5.4-A had no jump over 15k. The 21-call window after the call-91 step read 1,849 per call, against 734 over the whole run. At the whole-run rate the projected cost is USD 3.46.
+- **Spend:** 6.7M tokens, USD 0.35 at most (list price).
+- **Across v6-A, v6-B and v6-A2:** v6-A and v6-A2 both missed the M6 promotion with Output 2 after M5 story choices.
