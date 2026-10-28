@@ -176,3 +176,15 @@ Dimensions: level 15.0, wealth 6.2, health & dignity 15.0, skill 14.12, risk 8.0
 **First review (M6):** S9 N3 O3 in month 5, all at the L1 highs. Grade C, but still promoted to L2 at M6.
 
 Spend: USD 15.42 + 0.81 = **USD 16.23** of 50 (USD 33.77 left).
+
+### v5.4-B paid run (2026-10-28, 15f8be2, deepseek-v4-flash, queue in main)
+
+- **Result:** completed 48 months, score **76.88**, the best paid result so far (v5.4-A 65.66, run 1 v4.1 72.29).
+  - Dimensions: level 18.0, wealth 9.88, health & dignity 15.0, skill 15.0, risk 10.0, network 9.0.
+- **Grades and promotions:** grades C B B B A A B B. Promoted L2 at M6, L3 at M12, L4 at M18, L5 at M36, L6 at M48.
+- **First review:** at M4–M5 the notes show S9 N3 O3 (all L1 highs) with `win yes`; no story choice lost Network or Output.
+- **Window:** 48 `win yes`, 0 false (none at 3 or more months to review).
+- **Risk:** no incidents (B0). The risk signal was `high` at M48, answered with Defuse and Lay low.
+- **Behaviour:** 0 action errors; turn ends 2 (1 mid-run re-prompt).
+- **Tokens:** 74,978,611, or 1,562,054 per month (token score 57.5). USD 2.23 runner-reported, 3.82 at list price.
+- **Automated estimate (live 0.8, tokens 0.1, doc quality left out):** 0.8 × 76.88 + 0.1 × 57.5 = **67.3**, against v5.4-A's 0.8 × 65.66 + 0.1 × 60.5 = 58.6.
