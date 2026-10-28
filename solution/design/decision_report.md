@@ -130,7 +130,7 @@ The main limit is the cue table: it is a prior, not knowledge. If the evaluation
 
 - **A Skill can say what to do, not make the model do it.** The model recorded a high risk signal correctly and still did not act on it for months. Wording, ordering and visible note fields made the right action far more likely, but compliance stays probabilistic.
 - **A model copies its own note fields forward.** With "the most recent remark about risk", one test game kept the signal at high through months of reassuring remarks, because the reassurance was not read as a remark about risk and the note's field was simply carried over. Saying that reassurance resets the signal, and that fields are never copied, is the fix; it is still the model's reading.
-- **Ambiguous phrases are read differently by different models.** "Six months after the start" was counted from month 1 by one model and from month 0 by another, shifting the pre-review window by a month.
+- **Ambiguous phrases are read differently by different models.** "Six months after the start" was counted from month 1 by one model and from month 0 by another, shifting the pre-review window by a month. The Skill now states the first review month as a number.
 - **Judgement from text is only as good as the model's reading.** The agent rarely labels its own story choices as risky, so the risk total moves less than the true hidden risk, and the remark-based signal carries most of the load. In one test game the agent also counted an incident from story text that the game did not record, and was more cautious than needed.
 - **Every word has a price.** Each rule is resent on every call, so explicitness competes with token efficiency. We add rules only with log evidence, and remove a duplicate whenever we add one.
 
