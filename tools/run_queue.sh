@@ -27,7 +27,7 @@ TOTAL_CAP_USD=30
 NO_START_AFTER="2026-10-28T17:30:00Z"
 # spend the queue's own lines record as 0: run 1 (outside the queue) and the aborted v6-A, v6-B (no score
 # report, so no runner cost; list-price upper bounds from the jiuwen logs, USD 0.52 and 0.37; v6-A2 0.35)
-OUTSIDE_SPEND="2026-10-26:0.86,2026-10-28:3.45"   # 28 Oct: v6-A, v6-B, v6-A2 (1.24) + v5.4-C aborted at M34 (2.21), list-price upper bounds
+OUTSIDE_SPEND="2026-10-26:0.86,2026-10-28:4.49"   # 28 Oct: v6-A, v6-B, v6-A2 (1.24) + v5.4-C aborted at M34 (2.21), list-price upper bounds; + v5.4-D manual run (1.04, runner-reported)
 # run_id version commit [flags, comma-separated: planner = also check the planner call and the Energy bought
 # at M3, M6, M12; gate = start only if gate_open; tpm2.5 = token projection limit 2.5M per month, not 2.0M,
 # and projected cost limit USD 6.50 at list price, not 5 (v6 only, Kshitij 28 Oct)]

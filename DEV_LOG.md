@@ -16,6 +16,7 @@ Every version change, the log evidence behind it, and the result. Input for the 
 | 2026-10-28 | v5.4-B (v5.4, `15f8be2`, queue run) | 74,978,611 | 2.23 (runner-reported; 3.82 at list price) | 19.70 |
 | 2026-10-28 | v6-C (v6.2, `a6a96b3`, queue run, 2.5M / USD 6.50 limits) | 67,857,218 | 2.01 (runner-reported; 3.46 at list price) | 21.71 |
 | 2026-10-28 | v5.4-C (v5.4, `15f8be2`, queue run): watchdog abort at M34, 3 consecutive observe calls | 43,053,466 | 2.21 (list-price upper bound; no score report, so no runner cost) | 23.92 |
+| 2026-10-28 | v5.4-D (v5.4, zipped Round 2 package, manual run: no watchdog, no queue) | 44,913,910 | 1.04 (runner-reported; 2.27 at list price) | 24.96 |
 
 Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
 
@@ -32,6 +33,7 @@ Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-fla
 | v5.4 (15f8be2) | 2026-10-28 | v5.4-B: second run of v5.4, no change | 48 (completed) | 76.88 | level 18.0, wealth 9.88, health & dignity 15.0, skill 15.0, risk 10.0, network 9.0 | none; final level L6 (promotions M6, M12, M18, M36, M48) | 1,562,054 (token score 57.5) | USD 2.23 |
 | v6.2 (a6a96b3) | 2026-10-28 | v6-C: first full v6 run | 48 (completed) | 59.48 | level 12.0, wealth 5.1, health & dignity 15.0, skill 11.37, risk 10.0, network 6.0 | none; missed M6 (S7: three window choices cost Skill) and M12 (O2, N lost to window refusals); L4 (M18, M24, M36) | 1,413,692 (token score 63.5) | USD 2.01 |
 | v5.4 (15f8be2) | 2026-10-28 | v5.4-C: third run of v5.4, no change | aborted at M34 by the watchdog (rule too strict); not a game result | n/a | n/a | three `observe` calls in 22 s at M34 with no action between (the Skills allow none in a row); before that M6 C, M12 B, M18 B, M24 B, M30 B, promotions M6 L2, M12 L3, M24 L4; one rejected Energy buy at M30 (Defuse with 1 Energy left); at M33 REC(risk), signal high, one incident | 43.1M over 34 months (1.27M/month) | USD 2.21 (upper bound) |
+| v5.4 (15f8be2) | 2026-10-28 | v5.4-D: fourth run of v5.4, no change; played from the unzipped Round 2 package | 48 (completed) | 72.96 | level 15.0, wealth 9.12, health & dignity 15.0, skill 15.0, risk 10.0, network 8.83 | none; grades C B B B A B A A, promotions M6 L2, M12 L3, M24 L4, M42 L5; 0 take_action errors, 0 turn ends, max 1 observe in a row | 935,706 (token score 82.6) | USD 1.04 |
 
 ## Versions
 
@@ -599,4 +601,12 @@ v4.1 is the Round 1 version; v4.2 cannot overtake it (v4.1 four runs, mean 65.41
 - **Late risk (evidence for the late-risk rule in v5.6):** at M33 the agent was in REC(risk) with a high risk signal and one incident, laying low. v6-C showed the same build-up late in the run ("risks have piled up" at M48).
 - **Tokens:** 43.1M over 286 calls, 1.27M per month to M34. **Cost:** no score report, so no runner cost; USD 2.21 at list price as the upper bound, added to `OUTSIDE_SPEND` in `tools/run_queue.sh`.
 - **v5.4 mean:** still two completed runs (65.66 and 76.88, mean 71.27); no 3-run mean. Spend USD 23.92 of 50 (session 28 Oct: USD 7.69 of 8).
+
+### v5.4-D (28 Oct, 16:56 to 17:46 UTC): manual run of the zipped Round 2 package, completed, 72.96
+
+- **Setup:** Kshitij ran it by hand to match the official conditions as closely as possible: no watchdog, no queue, the runner pointed at the unzipped `php-security-round2-NOVIDEO-test.zip` (Skills identical to `round2-final`, `15f8be2`). Watched read-only; nothing was stopped or changed.
+- **Result:** 48 months, **72.96** (level 15.0, wealth 9.12, health & dignity 15.0, skill 15.0, risk 10.0, network 8.83). Grades C B B B A B A A; promoted at M6 (L2), M12 (L3), M24 (L4), M42 (L5). Clean: 0 take_action errors, 0 mid-run turn ends, never more than one observe in a row. Missed deadline top-ups (our analyser's definition): M15, M21, M33, M39.
+- **Tokens:** 44.9M, **936k per month**, token score **82.6**, against about 1.5M per month (57.5 to 60.5) in v5.4-A and v5.4-B; the context grew more slowly throughout (75k per call at M12 against about 118k), with no reset or compression drop. Same Skills, so this is run-to-run variation, not a change.
+- **Cost:** USD 1.04 runner-reported, USD 2.27 at list price. Spend USD 24.96 of 50; 28 Oct session USD 8.73, over the USD 8 session cap (manual run, Kshitij's decision). Not yet in `OUTSIDE_SPEND` in `tools/run_queue.sh`, which counts only queue lines plus that list.
+- **v5.4, three completed runs:** 65.66, 76.88, 72.96, **mean 71.83** (Round 1 version: 65.41 over four). v5.4-C (watchdog abort at M34) has no score.
 
