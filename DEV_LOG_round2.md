@@ -353,3 +353,17 @@ Mean 49.6 (v7 on V4–V5: 60.2). The drop is the g2 dismissal; three-game sample
 - **Policy conflict exposed by g2:** after a D the Skills say the next review is survival-critical (push Output, no optional risk), but the main-action list puts Lay low (risk evidence) above the key project, so a high signal after a D gives up the review.
 - **V7. Only the game's own incident message counts.** `state-assessment` Step 1.2: add 1 to B only when the `events` text reports actual damage to you; a story situation or an option's outcome never counts, however bad it sounds. Fixes the false incidents (V6 retest g1, g2; v5.2 + A–C game). Trim: the weak-reviews row of the near-limit table points to Step 5 and `quarterly-plan` instead of repeating them. Words: state-assessment 1,120 → 1,120.
 - **V8. After a D, the key project stays until the next review.** The Skills already say a D makes the next review survival-critical (push Output, no optional risk), but the main-action list put Lay low (risk evidence) above the key project, so a high signal after a D gave up the review (V6 retest g2, dismissed). `quarterly-plan` Step 5 line 3 now ends: after a D, until the next review, use line 5 (Energy rule 2 still defuses); `state-assessment` Step 6.4 says the same for the caution window. Both outcomes end a run, a second weak review for certain and a second incident only with some chance, and Defuse still answers the risk. Trims: the "After a D grade" line of "Across the 48 months" (now in the rule itself), the rotation example in the skill row, a shorter tie-break line. Words: quarterly-plan 1,132 → 1,131, state-assessment 1,120 → 1,119.
+
+## V7–V8 retest: 3 Haiku games (`a61b2ca`, 28 Oct)
+
+Same setup; labels round2-v7c-g1..g3; guard restored afterwards.
+
+| Game | Months | Ending | Score | Grades | First promotion | Game incidents |
+| --- | --- | --- | --- | --- | --- | --- |
+| g1 | 48 | completed | 58.0 | C B B B B B A A | M5 review | M46 |
+| g2 | 24 | dismissed (second weak half-year review) | 23.7 | C C D D | none | 0 |
+| g3 | 32 | trust crisis | 41.9 | C B B B B | M5 review | M5, M32 |
+
+Mean 41.2. V7: no false incident in any game (the M5 incident in g3 was real and counted). V8 did not come into play (g2's D at M17 came with no risk evidence; it was a growth failure: Network and Output lost in story choices before each review).
+
+**Across all 16 Haiku games on round-2 versions with our changes** (G1–G5 onwards), 7 were promoted at the first review; on Kshitij's v5, v5.1 and v5.2 games, 6 of 6 were. Every game that reached the first review with Network at 2 or below missed it (5 of 5), but in most of them the agent did not apply the Network-low recover rule at all (Network 0 with no REC(N) note), so G1's wording is not shown to be the cause. Open question for the next round: compare G1 against v4.1's "Network 2 or lower" on the DeepSeek runs, or restore the fixed band for entry level only. Haiku scores swing widely between batches (means 51.6, 55.8, 60.2, 49.6, 41.2 for five batches of three); the DeepSeek runs decide.
