@@ -25,6 +25,7 @@ CODES = {"Network maintenance": "NM", "Prepare report materials": "PR", "Health 
 
 PRICE_IN, PRICE_OUT = 0.05e-6, 0.45e-6
 MAX_TOKENS_PER_MONTH = 2.0e6
+MAX_COST_USD = 5.0
 USAGE_RE = re.compile(r"'input_tokens': (\d+), 'output_tokens': (\d+)")
 
 
@@ -172,7 +173,7 @@ def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: lis
             proj_out = sum(outs) + left * sum(outs) / n
             if (proj_in + proj_out) / 48 > MAX_TOKENS_PER_MONTH:
                 return f"projected {(proj_in + proj_out) / 48 / 1e6:.2f}M tokens per month"
-            if proj_in * PRICE_IN + proj_out * PRICE_OUT > 5:
+            if proj_in * PRICE_IN + proj_out * PRICE_OUT > MAX_COST_USD:
                 return f"projected cost USD {proj_in * PRICE_IN + proj_out * PRICE_OUT:.2f} at list price"
     print(f"{time.strftime('%H:%M:%S')} M{b['month']} calls={n} last_in={ins[-1] if ins else 0} "
           f"total={sum(ins) + sum(outs):,} actions={b['actions']} errors={b['errors']}", flush=True)
@@ -197,11 +198,16 @@ def main() -> None:
     ap.add_argument("--reason-file", type=Path, required=True)
     ap.add_argument("--stall-minutes", type=float, default=10)
     ap.add_argument("--max-tokens-per-month", type=float, default=2.0e6, help="projection abort limit (v6 runs: 2.5e6)")
+    ap.add_argument("--max-cost-usd", type=float, default=None,
+                    help="projected list-price cost abort limit; default 6.50 when --max-tokens-per-month is 2.5e6 (v6 runs), else 5")
     ap.add_argument("--stop-after-review", action="store_true", help="short runs: stop once the events show the first review grade")
     ap.add_argument("--planner-check", default="", help="quarter-end months to check for scripts runs, e.g. 3,6,12")
     a = ap.parse_args()
-    global MAX_TOKENS_PER_MONTH
+    global MAX_TOKENS_PER_MONTH, MAX_COST_USD
     MAX_TOKENS_PER_MONTH = a.max_tokens_per_month
+    # the v6 default lives here too: the queue running since 12:23 on 28 Oct parsed its loop before
+    # --max-cost-usd existed, so its v6-C call passes only --max-tokens-per-month 2.5e6 (Kshitij, 28 Oct)
+    MAX_COST_USD = a.max_cost_usd if a.max_cost_usd is not None else (6.5 if a.max_tokens_per_month >= 2.5e6 else 5.0)
     strikes, last_calls, last_change = [0], -1, time.time()
     while alive(a.pid):
         time.sleep(60)

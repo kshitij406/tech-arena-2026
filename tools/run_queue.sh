@@ -29,7 +29,8 @@ NO_START_AFTER="2026-10-28T17:30:00Z"
 # report, so no runner cost; list-price upper bounds from the jiuwen logs, USD 0.52 and 0.37; v6-A2 0.35)
 OUTSIDE_SPEND="2026-10-26:0.86,2026-10-28:1.24"
 # run_id version commit [flags, comma-separated: planner = also check the planner call and the Energy bought
-# at M3, M6, M12; gate = start only if gate_open; tpm2.5 = token projection limit 2.5M per month, not 2.0M]
+# at M3, M6, M12; gate = start only if gate_open; tpm2.5 = token projection limit 2.5M per month, not 2.0M,
+# and projected cost limit USD 6.50 at list price, not 5 (v6 only, Kshitij 28 Oct)]
 QUEUE=(
   "v4.2-A v4.2 04d24c1"
   "v4.3-A v4.3 e334fa0"
@@ -151,7 +152,7 @@ for entry in "${QUEUE[@]}"; do
   if [[ ",$extra," == *,gate,* ]]; then
     gate_open || { log "$id: gate closed (needs v5.4-B ended before $GATE_BY); not started"; continue; }
   fi
-  tpm=2.0e6; [[ ",$extra," == *,tpm2.5,* ]] && tpm=2.5e6
+  tpm=2.0e6; cost=5; [[ ",$extra," == *,tpm2.5,* ]] && { tpm=2.5e6; cost=6.5; }
   if reason="$(over_budget)"; then
     skipped=""
     for e in "${QUEUE[@]}"; do read -r sid _ _ <<<"$e"; finished "$sid" || skipped="$skipped $sid"; done
@@ -190,7 +191,7 @@ for entry in "${QUEUE[@]}"; do
   "$REPO/tools/play_agent.sh" >"$plog" 2>&1 &
   play_pid=$!
   python3 "$REPO/tools/run_watchdog.py" --outputs "$OUTPUTS" --since "$since" --jiuwen-log "$jlog" \
-    --pid "$play_pid" --reason-file "$reason_file" --max-tokens-per-month "$tpm" \
+    --pid "$play_pid" --reason-file "$reason_file" --max-tokens-per-month "$tpm" --max-cost-usd "$cost" \
     $([[ ",$extra," == *,planner,* ]] && echo --planner-check 3,6,12) >>"$LOGDIR/$id-watchdog.log" 2>&1
   wait "$play_pid"
   stop_jiuwen
