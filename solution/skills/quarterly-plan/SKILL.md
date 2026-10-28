@@ -22,7 +22,7 @@ Take the result of `state-assessment`. The mode is REC if any is true: Health or
 The rules assume the published costs (2 or 1 of 3 Energy). If the observation shows other costs or another budget, keep the same priorities in the same order and buy what the shown Energy allows.
 
 1. **Health or Dignity in REC**: Health recovery and Mental recovery on whichever is lower, until both are above 5; any point left goes to Network maintenance.
-2. **Risk evidence** (signal `high` or `crit`, or an incident inside the caution window; `state-assessment` Step 1.5): Defuse legacy risk (2) plus Health recovery or Network maintenance (1), even in the deadline quarter.
+2. **Risk evidence** (signal `high` or `crit` now or at any point since the last quarter end, or an incident inside the caution window): Defuse legacy risk (2) plus Health recovery or Network maintenance (1), even in the deadline quarter.
 3. **Deadline quarter top-up** (the last quarter end before `nextRev`). Top up first:
    - Network maintenance if Network is still rising;
    - Prepare report materials if Output is still rising;
@@ -49,9 +49,7 @@ Hard rules:
 
 ## Step 4: buy the Energy actions
 
-1. Buy one action per `take_action`: observe, act, observe, act.
-2. Check the remaining Energy in each observation.
-3. Stop when Energy is 0 or you take the reserve option. The main action phase follows.
+1. Buy one action per `take_action` (observe, act), checking the remaining Energy each time, until it is 0 or you take the reserve option. The main action phase follows.
 
 ## Step 5: choose the main action (first matching line wins)
 
@@ -82,4 +80,4 @@ Notes on the main action:
 
 ## Reference
 
-Read `reference/public_rules.md` (the published tables) only if you have not seen the employee handbook in this game.
+Read `reference/public_rules.md` (the published tables) only if you have not seen the employee handbook.

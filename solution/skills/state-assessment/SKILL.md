@@ -23,6 +23,7 @@ Every number and time window here is **our own safety margin** on the published 
    - each quarterly option you take whose `status_updates` show a positive `HiddenRisk`: add 1; a negative one: subtract 1;
    - each story option you take that carries a risk cue (see `event-choice`): add 1.
 5. **Current risk evidence** means: risk signal `high` or `crit`, or an incident inside the caution window. A stale remark never counts. **Fallback:** if no remark about risk (not even a reassuring one) has arrived for a whole quarter, R at 2 or more also counts.
+6. **Warned this quarter**: any note since the last quarter end shows `high` or `crit`.
 
 ## Step 2: mode
 
@@ -52,7 +53,7 @@ Write which REC line fired in the reason, for example `REC(H4)` or `REC(risk)`.
 
 ## Step 4: wellbeing trend
 
-For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the last two quarter ends. A falling trend matters even when the value looks fine.
+For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the last two quarter ends.
 
 ## Step 5: review calendar
 
@@ -71,7 +72,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 
 1. Current risk evidence: Defuse legacy risk at the next quarter end and refuse every risk-cue option.
 2. Signal `crit`: also take only the safest story options.
-3. R at 2 or more (our margin) without current evidence: Defuse legacy risk at the next quarter end. Do not lay low for R alone (except under the Step 1.5 fallback).
+3. R at 2 or more (our margin), or warned this quarter, without current evidence: Defuse at the next quarter end, but do not lay low for these (except under the Step 1.5 fallback).
 4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion and up to month 12 the key project comes first).
 
 ## Step 7: near-limit checks
@@ -87,5 +88,5 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 
 ## After a promotion
 
-1. Expectations rise with the level. If visible stats drop around the promotion, take the new values as the baseline (not a mistake).
+1. If visible stats drop around a promotion, take the new values as the baseline.
 2. Rebuild Output and Network straight away (see `quarterly-plan`).
