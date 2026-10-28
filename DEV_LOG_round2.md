@@ -302,3 +302,8 @@ Rutvi's Mac has no competition key, and every paid run needs Kshitij's go-ahead,
   3. a quarter end after any `high`/`crit` month buys Defuse (V2);
   4. Network and Output going into the first review, and whether it promotes;
   5. tokens per month against v4.1's (about 1.5M) — V1–V3 left every Skill the same length or shorter.
+
+## v7 (Rutvi, 28 Oct, branch `rutvi/round2-v7` from `rutvi/round2-v6`)
+
+**Negative finding first (no Skill change):** can the risk-cue list be widened from data? Across all 54 local game records (bot and Haiku, 2,283 story choices with the game's monthly risk level), the rise in that level over the next two months was compared by the kind of option chosen (matched by plain-English keywords). Mean rise after any story choice +0.37; after shortcuts or cover-ups +0.53 (already a risk cue); after delaying a known problem +0.40, vague or rosy reporting +0.40, going along +0.37, staying silent +0.34, open or honest options +0.33. Apart from shortcuts and cover-ups, no type stands out from the average, so the cue list is unchanged. Hidden risk looks spread across many choices rather than tied to one option type the agent could learn to avoid.
+
