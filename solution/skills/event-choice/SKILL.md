@@ -14,7 +14,7 @@ Story events give a situation and two to four options. Effects are not shown bef
 3. **Health filter.** If Health is 5 or lower, strike out every option that may cost Health. If every option may cost Health, keep only the one that looks cheapest in Health.
 4. **Risk filter.** Strike out every option with a risk cue. If every remaining option has one, keep only the one that surfaces or fixes the problem openly.
 5. **Money filter.** If Wealth is 1 or lower, strike out options that cost money, unless that would strike out everything.
-6. **Growth filter (until your first promotion or month 12, whichever comes first, and in every pre-review window).** Strike out options that may cost Network or Output, unless that would strike out everything.
+6. **Growth filter (until your first promotion or month 12, whichever comes first, and in every pre-review window).** Strike out options that may cost Network or Output (refusing, declining or stepping away usually costs Network), unless that would strike out everything.
 7. **Mode rule.** From the options left, choose with the rule for your mode (below).
 8. **Tie-breakers**, if still tied (below).
 9. **Act** with a note in the run-loop schema. If the chosen option carries a risk cue, add 1 to R.
@@ -54,7 +54,7 @@ Also, in every mode:
 
 While the pre-review window is yes (`state-assessment` Step 5):
 1. The growth filter (step 6) ranks above the mode rule and the in-every-mode preferences: they never restore an option it struck. Steps 3 to 5 still rank above it.
-2. Take on no optional new commitment and start no formal escalation. Prefer a private or low-key option to it, even at an Output cost of 1, unless Output is at your highest seen at this level.
+2. Start no formal escalation and avoid flat refusals or stepping away. Prefer a partial yes, a smaller or later version of the request, or a private word.
 3. The last-year preference wins only when the safer option avoids a Health cost or crisis risk; otherwise the window wins.
 4. If every option costs, prefer losing Network over losing Output (our policy).
 
