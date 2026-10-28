@@ -263,3 +263,28 @@ Mean 51.6 (v5.2 + G + A–C single earlier game: 65.8).
 - **V1. Risk signal resets on reassurance** (problem 1). `state-assessment` Step 1.1: the signal is the latest remark on how things stand for you, warning **or reassuring**; each new one replaces the signal, and it is never copied from the last note. `career-run-loop` Turn protocol step 3: set the signal from the latest remark (a reassuring one resets it to `none`); never copy the mode or the signal from the last note. Trims: "Story effects are not shown in advance" (run loop), shorter salary note in the wealth row. Words: state-assessment 1,133 → 1,130, career-run-loop 995 → 993.
 - **V2. A warning during the quarter buys Defuse** (problem 2). New `state-assessment` Step 1.6 "warned this quarter": any note since the last quarter end shows `high` or `crit`. It triggers Defuse at the quarter end (Step 6.3, and `quarterly-plan` Energy rule 2, which ranks above the deadline top-up), but not Lay low: the main action still needs current evidence, so a passing warning costs 2 Energy, not the quarter's growth. Trims: the after-promotion line, the trend line's second sentence, the three Energy-buying lines merged into one, the Reference line. Words: state-assessment 1,130 → 1,129, quarterly-plan 1,138 → 1,136.
 - **V3. Keep the relationship before a review** (problem 3). `event-choice` pre-review window rule 2 no longer says "take on no optional new commitment" (which the agent read as "decline", costing Network); it now says: start no formal escalation, avoid flat refusals or stepping away, and prefer a partial yes, a smaller or later version of the request, or a private word. The growth filter (step 6) now names refusing, declining or stepping away as likely Network costs. This also removes the dev-sized "Output cost of 1" from the window rule (item 6 of the generality review). Words: event-choice 1,074 → 1,073.
+
+## v6 retest: 3 Haiku games on V1–V3 (`29edc5a`, 28 Oct)
+
+Same setup as the baseline (plain `skill-tester`, claude-haiku, **not official platform**, three games in parallel, guard pointed at this worktree and restored with `git checkout` afterwards). Labels round2-v6-g1..g3. Each game: one `new_game`, observe/take_action paired, 0 `check_latest_logs`.
+
+| Game | Months | Ending | Score | Grades | First promotion | Incidents |
+| --- | --- | --- | --- | --- | --- | --- |
+| g1 | 47 | trust crisis | 48.6 | C B B B B A A | M5 review | M39, M47 |
+| g2 | 48 | completed | 57.1 | C C C B B B B A | M11 review | 0 |
+| g3 | 48 | completed | 61.8 | C C C B B B A A | M11 review | 0 |
+
+| | Baseline (3 games) | v6 (3 games) |
+| --- | --- | --- |
+| Mean score | 51.6 | **55.8** |
+| Completed 48 months | 2 of 3 | 2 of 3 |
+| Earliest death | M24 | M47 |
+| Incidents | 3 | 2 |
+| Months with a stale signal (note `high`/`low` while the game's remark was reassuring for 3+ months running) | g3 M30–M48, g2 M21–M48 | g2 M38–M48 (`low` only) |
+| Notes with `high`/`crit` and a non-REC mode | 56 (g3) | 6 (g3, one quarter end, M39; Defuse and Lay low were still bought) |
+
+**V1 (signal resets):** works. The agent's signal now follows the game's remark (one month behind, because the remark is read at the next observation), and falls back to `none` after reassurance; no more runs of Lay low on a stale warning.
+**V2 (warning during the quarter buys Defuse):** fired at the quarter end after most warnings (g1 M12, M30, M39; g2 M21, M27, M30, M36; g3 M21, M39). Missed once (g2 M12: a `high` at M10, quarter end bought recovery and the key project).
+**V3 (partial yes before a review):** no visible effect on the first review. In all six games, the Network losses before the first review come mostly from **principled refusals of questionable requests** (refusing to campaign for someone, refusing to take files, insisting on accurate credit, raising an issue formally), where the alternative carried a risk cue. The risk filter ranks above the growth filter by design, so these are the cost of avoiding hidden risk. Early Health was 3 or 4 in most games (Health filter active), which also narrows the options. One formal escalation inside the window (g3 M4) broke window rule 2.
+
+**Not fixed, for the next round:** hidden risk from story choices still causes incidents (R stayed 0 in all six games: the agent never labels its own choice as a risk cue); first-review promotion with Haiku stays at 1 of 3. Haiku is not the competition model: v5.2-A on DeepSeek was promoted at the first review.
