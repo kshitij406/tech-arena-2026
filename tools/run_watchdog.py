@@ -24,6 +24,7 @@ CODES = {"Network maintenance": "NM", "Prepare report materials": "PR", "Health 
          "Mental recovery": "MR", "Skill learning": "SL", "Defuse legacy risk": "DF"}
 
 PRICE_IN, PRICE_OUT = 0.05e-6, 0.45e-6
+MAX_TOKENS_PER_MONTH = 2.0e6
 USAGE_RE = re.compile(r"'input_tokens': (\d+), 'output_tokens': (\d+)")
 
 
@@ -151,7 +152,9 @@ def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: lis
         return f"{n / b['actions']:.1f} model calls per decision"
     if n >= 21:
         w = ins[-21:]
-        slope = (w[-1] - w[0]) / 20
+        # highest of the first and last 5 calls (centres 16 calls apart): side calls with a shorter
+        # context (v6-A calls 84-87, 82k among 130k) no longer swing the slope (v6-A was cut at M12 by a false 4.47M)
+        slope = (max(w[-5:]) - max(w[:5])) / 16
         slope_strikes[0] = slope_strikes[0] + 1 if slope > 2000 else 0
         if slope_strikes[0] >= 3:
             return f"input growth {slope:.0f} tokens per call, sustained"
@@ -159,7 +162,7 @@ def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: lis
             left = max(int(n / month * (48 - month)), 0)
             proj_in = sum(ins) + left * ins[-1] + slope * left * (left + 1) / 2
             proj_out = sum(outs) + left * sum(outs) / n
-            if (proj_in + proj_out) / 48 > 2.0e6:
+            if (proj_in + proj_out) / 48 > MAX_TOKENS_PER_MONTH:
                 return f"projected {(proj_in + proj_out) / 48 / 1e6:.2f}M tokens per month"
             if proj_in * PRICE_IN + proj_out * PRICE_OUT > 5:
                 return f"projected cost USD {proj_in * PRICE_IN + proj_out * PRICE_OUT:.2f} at list price"
@@ -185,8 +188,11 @@ def main() -> None:
     ap.add_argument("--pid", type=int, required=True)
     ap.add_argument("--reason-file", type=Path, required=True)
     ap.add_argument("--stall-minutes", type=float, default=10)
+    ap.add_argument("--max-tokens-per-month", type=float, default=2.0e6, help="projection abort limit (v6 runs: 2.5e6)")
     ap.add_argument("--planner-check", default="", help="quarter-end months to check for scripts runs, e.g. 3,6,12")
     a = ap.parse_args()
+    global MAX_TOKENS_PER_MONTH
+    MAX_TOKENS_PER_MONTH = a.max_tokens_per_month
     strikes, last_calls, last_change = [0], -1, time.time()
     while alive(a.pid):
         time.sleep(60)
