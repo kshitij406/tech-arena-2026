@@ -335,3 +335,19 @@ Same setup (plain `skill-tester`, claude-haiku, **not official platform**, three
 
 Six-game samples on a different model and different event draws: the direction is consistent across the three steps, but the DeepSeek runs decide.
 - **V6. The quarter note says whether there was a warning.** Most V2 misses came when the signal had eased by the quarter end and the agent did not look back. `quarterly-plan` Step 1 now asks it to look back at its notes since the last quarter end and, if any shows `high` or `crit`, to write `warned` in this quarter's notes and apply Energy rule 2. Making a judgement visible in the note worked for the pre-review window arithmetic (v5.2) and for the risk-first mode (B). Trims: "taking no main action wastes the quarter", the rotation example, the schema reminder in Step 6, "each review is a deadline" (already in the build/deadline rules). Words: quarterly-plan 1,135 → 1,132.
+
+## V6 retest: 3 Haiku games (`e36fd8c`, 28 Oct)
+
+Same setup; labels round2-v7b-g1..g3; guard restored afterwards. Each game: one `new_game`, observe/take_action paired, 0 `check_latest_logs`.
+
+| Game | Months | Ending | Score | Grades | First promotion | Game incidents | Incident counted by the agent |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| g1 | 48 | completed | 54.9 | C B B B B B B A | M5 review | M21 | from M16 (false) |
+| g2 | 24 | dismissed (second weak half-year review) | 28.8 | C C D C | none | 0 | from M18 (false) |
+| g3 | 48 | completed | 65.1 | C C C B B B A A | M11 review | 0 | none |
+
+Mean 49.6 (v7 on V4–V5: 60.2). The drop is the g2 dismissal; three-game samples swing widely.
+
+- **V6 did not come into play:** in these games every quarter end after a warning still showed `high` at the quarter end, and Defuse was bought at 6 of 7 (the miss, g2 M15, put every point into Health recovery). The word `warned` was never written. V6 stays (no cost, no harm seen) but is unconfirmed.
+- **False incidents (new problem):** in g1 and g2 the agent raised its incident count from story text that described damage, with no incident in the game. Each opened a caution window: g1 laid low at five quarter ends in a row (M15–M24); in g2 the false incident came right after a D grade at M17, and the agent laid low at M18 instead of pushing for the next review, which was also weak (C), and the run was dismissed. The same false count appeared once in the v5.2 + A–C game.
+- **Policy conflict exposed by g2:** after a D the Skills say the next review is survival-critical (push Output, no optional risk), but the main-action list puts Lay low (risk evidence) above the key project, so a high signal after a D gives up the review.
