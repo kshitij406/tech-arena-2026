@@ -363,3 +363,24 @@ Session `7e519eb1…`, label `v6.2-haiku-g5`. It completed 48 months, scored 61.
 - **Broken:** nothing. No early death and no action errors. The notes were well formed apart from `lim+?` and a stray `R2?`.
 
 v6 is frozen at `v6.2-candidate` (a6a96b3). The paid runs approved for tonight were cancelled by Kshitij before anything was queued; the queue file in main is unchanged.
+
+## v6.2 paid runs (2026-10-28, a6a96b3, deepseek-v4-flash, queue in main)
+
+Approved by Kshitij on 28 Oct: today's session cap is USD 8, the total cap USD 30, and no new run starts at or after 17:30 GMT.
+
+### v6-A: false abort at M12 (watchdog bug, not a game result)
+- The watchdog stopped the run at M12 with a projected 4.47M tokens per month.
+- **Cause:** calls 84–87 were side calls with an 82k context, among main calls of about 130k. They fell at the start of the watchdog's 21-call slope window and tripled the slope. Without them the projection was 1.76M.
+- **Fix (main `388eb91`):** the slope now runs from the highest of the first 5 calls to the highest of the last 5.
+- **Before the abort:** grades C (M6) and C (M12); promoted to L2 at M12; 0 action errors.
+- **Spend:** 9.8M tokens, USD 0.52 at most (list price; there is no score report, so no runner cost).
+
+### v6-B: aborted at M12 (projected 2.19M tokens per month, limit 2.0M)
+- **Spend:** 7.1M tokens, USD 0.37 at most.
+- **With the slope fix:** the projection would have been 2.44M per month.
+
+### Watchdog limit raised to 2.5M tokens per month, for v6 runs only
+- v6's context grows about 1,045 input tokens per call, against 772 for v5.4-A over the same calls (+35%). The cause is the new note fields: `qe`, `trend`, `duty` and `lastDefuse` with its count, which are resent in history on every call.
+- So the 2.0M projection limit would cut every v6 run around M12. On the v5 runs the projection overstated the final figure: v5.4-A projected 1.54–1.75M after M12 and finished at 1.49M.
+- Kshitij approved 2.5M for v6 only (queue flag `tpm2.5`). The USD 5 cost limit is unchanged.
+- v6-A2 (rerun of v6-A) is queued with this limit. v5.4-B is now gated on v6-A2 reaching 48 months, with v6-A2 and v6-B both ended before 16:30 GMT.
