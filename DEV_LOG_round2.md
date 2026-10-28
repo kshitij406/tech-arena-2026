@@ -288,3 +288,17 @@ Same setup as the baseline (plain `skill-tester`, claude-haiku, **not official p
 **V3 (partial yes before a review):** no visible effect on the first review. In all six games, the Network losses before the first review come mostly from **principled refusals of questionable requests** (refusing to campaign for someone, refusing to take files, insisting on accurate credit, raising an issue formally), where the alternative carried a risk cue. The risk filter ranks above the growth filter by design, so these are the cost of avoiding hidden risk. Early Health was 3 or 4 in most games (Health filter active), which also narrows the options. One formal escalation inside the window (g3 M4) broke window rule 2.
 
 **Not fixed, for the next round:** hidden risk from story choices still causes incidents (R stayed 0 in all six games: the agent never labels its own choice as a risk cue); first-review promotion with Haiku stays at 1 of 3. Haiku is not the competition model: v5.2-A on DeepSeek was promoted at the first review.
+
+## Request for Kshitij: paid DeepSeek runs of v6 (not started)
+
+Rutvi's Mac has no competition key, and every paid run needs Kshitij's go-ahead, so nothing was run on DeepSeek. Proposal, after `rutvi/round2-v6` is pushed:
+
+- **Version:** v6 = v5.2 + G1–G5 + A–C + V1–V3. Skills are final at `29edc5a`; later commits change only logs and design docs, so pin the run to `29edc5a` (or the branch tip; the Skills are identical).
+- **Runs:** three, the minimum for the freeze rule (mean live score + 0.1 × token score), compared with v4.1 (four runs) and v5.2 (one run, 64.92).
+- **Queue line** for `tools/run_queue.sh`: `"v6-A v6 29edc5a"` (then `v6-B`, `v6-C`), with the usual spend guards and watchdog; the pre-play check passes on this branch.
+- **What to check in each run's notes** (these are what the Haiku games tested):
+  1. no note with signal `high`/`crit` and a mode other than REC;
+  2. the signal goes back to `none` after a reassuring remark (no stale `high` across quarters);
+  3. a quarter end after any `high`/`crit` month buys Defuse (V2);
+  4. Network and Output going into the first review, and whether it promotes;
+  5. tokens per month against v4.1's (about 1.5M) — V1–V3 left every Skill the same length or shorter.
