@@ -8,7 +8,7 @@ Two separately recorded parts, stitched in this order. **Part 1: Kshitij** (open
 - **Tone:** this is a conversation, not a reading. The lines are written the way we talk; it's fine to rephrase a sentence on the day as long as the facts stay the same.
 - **Must match the submission:** the video is judged together with `solution/design/`, so it describes the submitted version: Skills v5.4 (commit `15f8be2`, tag `round2-final`).
 - **Recording:** same framing and background for both parts if possible, landscape, 1080p, clear audio. Real people on camera; slides are optional.
-- [Stage notes in square brackets are not spoken.] **[SLIDE n]** means: show slide n from `docs/video/slides.pdf` before saying the passage that follows. `docs/video/RECORDING.md` has the full slide-to-line map and recording steps.
+- [Stage notes in square brackets are not spoken.] **[SLIDE n]** means: show slide n of the animated deck, `docs/video/deck/present.html` (`#sn` jumps to it; `slides.pdf` has the same slides as a static fallback), before saying the passage that follows; let its build finish first. `docs/video/RECORDING.md` has the full slide-to-line map and recording steps.
 
 ---
 

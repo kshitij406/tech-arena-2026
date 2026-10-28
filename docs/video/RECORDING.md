@@ -1,10 +1,12 @@
 # Recording the Round 2 video
 
-Everything needed to record is in this folder: `slides.pdf` (20 slides, page with the arrow keys), `slides/01.png` to `20.png`, and this guide. The words are in `VIDEO_SCRIPT.md`; each passage starts with a **[SLIDE n]** cue. The video describes Skills v5.4 (tag `round2-final`).
+Everything needed to record is in this folder. **Record from the animated deck, `deck/present.html`** (20 slides in a browser; the same deck is published privately at https://claude.ai/artifact/NiRGERfySSixWtXXLPetSF). `slides.pdf` and `slides/01.png` to `20.png` are the static fallback with the same 20 slides in the same order. The words are in `VIDEO_SCRIPT.md` (printable copy: `VIDEO_SCRIPT.pdf`); each passage starts with a **[SLIDE n]** cue. The video describes Skills v5.4 (tag `round2-final`).
 
-- **Part 1: Kshitij**, slides 1 to 11, about 4.7 minutes.
-- **Part 2: Rutvi**, slides 12 to 20, about 3.7 minutes.
-- **Stitched:** Part 1 then Part 2, about 8.4 minutes of speech; the limit is 10 minutes.
+- **Part 1: Kshitij**, slides 1 to 11, about 5.5 minutes including the 30 s replay clip.
+- **Part 2: Rutvi**, slides 12 to 20, about 3.9 minutes.
+- **Stitched:** Part 1 then Part 2, about 9.4 minutes; the limit is 10 minutes.
+
+**Deck controls:** → / Space / Page Down next, ← / Page Up back, Home and End; **F** full screen (the control bar hides itself; **H** toggles it by hand); **N** speaker note for the slide (the opening line and who speaks; keep it off while recording; it closes on entering full screen). Each slide has its own link, `present.html#s1` to `#s20`. Slides build in as they appear: wait about two seconds after advancing before you start the next passage, so the build finishes on camera.
 
 ## Slide-to-script map
 
@@ -40,17 +42,17 @@ OBS is installed (`obs-studio` from the Fedora repositories). On another machine
 1. **Video settings:** Settings → Video: Base (canvas) 1920x1080, Output (scaled) 1920x1080, Common FPS 30.
 2. **Output settings:** Settings → Output → Output Mode: Simple. Recording Format: **mkv** (survives a crash; remux to mp4 afterwards). Recording Quality: High Quality, Medium File Size. Encoder: hardware (VAAPI) if listed, otherwise Software (x264). Audio bitrate 160.
 3. **Audio:** Settings → Audio → Mic/Auxiliary Audio: your microphone. In the mixer, right-click the mic → Filters → add **Noise Suppression** (RNNoise). Speak normally and keep the meter in the yellow, never red.
-4. **Slides:** open the deck full screen. `evince --presentation docs/video/slides.pdf` (arrow keys or Page Down to advance, Esc to leave). Okular: open `slides.pdf`, then View → Presentation (Ctrl+Shift+P).
+4. **Slides:** open the deck in Chrome or Firefox: `xdg-open ~/TechArena-wt/round2-package/docs/video/deck/present.html` (or `google-chrome --app=file://$HOME/TechArena-wt/round2-package/docs/video/deck/present.html` for a window without tabs), then press **F** for full screen. Fonts load from Google Fonts, so be online once before recording. Fallback without a browser: `evince --presentation docs/video/slides.pdf`.
 5. **Screen source:** Sources → + → **Screen Capture (PipeWire)** (Fedora uses Wayland). Pick the monitor showing the slides. Right-click → Transform → Fit to screen.
 6. **Webcam source:** Sources → + → **Video Capture Device (V4L2)**, choose the camera, resolution 1280x720 or higher. Place it above the screen source in the list.
-7. **Webcam overlay, bottom-left:** right-click the webcam → Transform → Edit Transform. Position x **20**, y **820**; Bounding Box Type "Scale to inner bounds", Bounding Box Size **420 x 240**. The slides keep the area x 0 to 460, y 800 to 1080 empty for it. Optional: Filters → Crop/Pad to frame your face.
+7. **Webcam overlay, bottom-left:** right-click the webcam → Transform → Edit Transform. Position x **20**, y **820**; Bounding Box Type "Scale to inner bounds", Bounding Box Size **420 x 240**. The deck and the PDF slides keep the area x 0 to 460, y 800 to 1080 empty for it. Optional: Filters → Crop/Pad to frame your face.
 8. **Test:** record 15 seconds, play it back, and check that the slide text is sharp, the camera doesn't cover anything, and audio is clear and in sync.
 
 ## Recording
 
 1. Close notifications (Fedora: Do Not Disturb in the top bar) and other windows.
-2. Show slide 1 (Kshitij) or slide 12 (Rutvi) before pressing Start Recording, and wait two seconds before speaking.
-3. Read your part of `VIDEO_SCRIPT.md`; change slides at the cues above. A small pause before each new slide makes cutting easy.
+2. Show slide 1 (Kshitij, `present.html#s1`) or slide 12 (Rutvi, `present.html#s12`) in full screen before pressing Start Recording, and wait two seconds before speaking.
+3. Read your part of `VIDEO_SCRIPT.md`; change slides at the cues above. Let each slide's build finish (about two seconds) before the next passage; the pause also makes cutting easy. For the replay clip on slide 9, see `VIDEO_SCRIPT.md`.
 4. Wait two seconds after the last line, then Stop Recording.
 5. File → Remux Recordings → select the .mkv → Remux; this gives an .mp4 next to it.
 6. Name the files `part1.mp4` (Kshitij) and `part2.mp4` (Rutvi) and put both in one folder.
@@ -79,7 +81,14 @@ Then, in the Round 2 package worktree (`~/TechArena-wt/round2-package`, branch `
 
 ## Editing the slides
 
-The slide text is in `source/slides.py` and the layout in `source/build.py`. After an edit:
+**Animated deck:** edit `deck/index.html` (this is the file published as the artifact), then regenerate the local copy and scan:
+
+```bash
+cd ~/TechArena-wt/round2-package/docs/video/deck
+python3 -c "s=open('index.html').read(); open('present.html','w').write('<!doctype html>\n<!-- Generated from index.html for local recording; regenerate after editing index.html (see RECORDING.md). -->\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>\n'+s+'\n</body></html>\n')"
+```
+
+**Static PDF slides:** the slide text is in `source/slides.py` and the layout in `source/build.py`. After an edit:
 
 ```bash
 cd ~/TechArena
