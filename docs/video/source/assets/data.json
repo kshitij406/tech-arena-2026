@@ -1,5 +1,5 @@
 {
- "_source": "Our own run data (not game content). tokens: input tokens per model call in local paid run v5.4-A, every 4th call (results/logs/v5.4-A-jiuwen.log). runs: our local paid-run scores (results/run_queue.jsonl, DEV_LOG.md). note_words: mean words per agent note in v5.4-A and in a dropped variant that carried state-tracking fields. notes: real v5.4-A notes, stat values masked (▒), story-event reasons blanked.",
+ "_source": "Our own run data (not game content). tokens: input tokens per model call in local paid run v5.4-A, every 4th call (results/logs/v5.4-A-jiuwen.log). runs: our local paid-run scores, completed runs only (v5.4-C was stopped by our watchdog at month 34 and has no score) (results/run_queue.jsonl, DEV_LOG.md). note_words: mean words per agent note in v5.4-A and in a dropped variant that carried state-tracking fields. notes: real v5.4-A notes, stat values masked (▒), story-event reasons blanked.",
  "tokens": {
   "calls": 422,
   "every": 4,
@@ -123,8 +123,7 @@
   "v5.4": [
    65.66,
    76.88
-  ],
-  "v5.4_pending": "v5.4-C"
+  ]
  },
  "note_words": {
   "v5.4": 22.3,

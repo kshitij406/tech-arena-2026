@@ -12,7 +12,7 @@ Advance to the slide when you reach the words in the right-hand column.
 
 | Slide | Who | Shown from |
 | --- | --- | --- |
-| 1 Title | Kshitij | "Hi, I'm Kshitij, and together with Rutvi …" (local run scores; fill the placeholders first) |
+| 1 Title | Kshitij | "Hi, I'm Kshitij, and together with Rutvi …" (local run scores: 65.66 and 76.88, mean 71.27) |
 | 2 Q1 heading | Kshitij | "So, question one …" |
 | 3 Start from the scoring | Kshitij | "We started with how the game is scored …" |
 | 4 Four Skills | Kshitij | "Then we looked at what the agent actually has to decide …" |
@@ -87,4 +87,4 @@ python3 docs/video/source/build.py           # all slides, or e.g. "build.py 7 1
 python3 tools/devtext_scan.py docs/video     # must say clean
 ```
 
-`build.py` renders each slide with headless Chrome and checks it in the browser for overflow, clipped text, text below 28 px and anything inside the webcam area; it exits non-zero on a problem. Content rules: no event titles, story or option text, or quotes from game logs; no game-internal values (stat limits, effect sizes, thresholds, months of specific events). Our own aggregate results are allowed, labelled as development results. The real panels (Skill text, the git diff, agent notes, charts) are re-rendered from real files and logs; the chart data and its source are in `source/assets/data.json`, with agent notes masked (stat values ▒, story reasons ⋯). After v5.4-C, add its score to `runs` in that file and rebuild slides 1 and 11.
+`build.py` renders each slide with headless Chrome and checks it in the browser for overflow, clipped text, text below 28 px and anything inside the webcam area; it exits non-zero on a problem. Content rules: no event titles, story or option text, or quotes from game logs; no game-internal values (stat limits, effect sizes, thresholds, months of specific events). Our own aggregate results are allowed, labelled as development results. The real panels (Skill text, the git diff, agent notes, charts) are re-rendered from real files and logs; the chart data and its source are in `source/assets/data.json`, with agent notes masked (stat values ▒, story reasons ⋯).

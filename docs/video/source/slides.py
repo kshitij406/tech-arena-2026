@@ -78,8 +78,6 @@ def runs_chart():
             dx = (i - (len(vals) - 1) / 2) * 44
             out += f'<circle cx="{cx + dx:.0f}" cy="{y(v):.0f}" r="13" class="dot {c}"/>'
         out += f'<text x="{cx}" y="{h - 22}" class="ax" text-anchor="middle">{html.escape(name)}</text>'
-    out += (f'<circle cx="{w - 300}" cy="{y(88):.0f}" r="13" class="dot pend"/>'
-            f'<text x="{w - 276}" y="{y(88) + 10:.0f}" class="ax">{r["v5.4_pending"]} pending</text>')
     return f'<svg class="chart" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{out}</svg>'
 
 
@@ -131,7 +129,7 @@ SLIDES = [
   <div class="tile"><b>48</b><span>months, one agent</span></div>
   <div class="tile"><b>4</b><span>Skills</span></div>
   <div class="tile"><b>5</b><span>official game tools</span></div>
-  <div class="tile wide"><b>65.66 · 76.88 · V54C_SCORE</b><span>our local paid runs, mean V54_MEAN (not official) · Round 1 version: mean 65.4</span></div>
+  <div class="tile wide"><b>65.66 · 76.88 · mean 71.27</b><span>our local paid runs, not official scores · Round 1 version: mean 65.4</span></div>
 </div>
 """},
     # 2
@@ -233,7 +231,7 @@ SLIDES = [
 """ + runs_chart() + """
   <div class="stack narrow">
     <div class="card"><div class="tag">Rule</div>Keep a change only when the mean over several runs says it helped.</div>
-    <div class="card good"><div class="tag">Every run so far</div>completed all 48 months</div>
+    <div class="card good"><div class="tag">Every scored run</div>completed all 48 months</div>
   </div>
 </div>
 <p class="label">Our local paid runs on the development game, not official scores · bar = mean</p>
