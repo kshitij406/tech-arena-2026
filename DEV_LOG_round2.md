@@ -236,3 +236,24 @@ Branch from `rutvi/round2-v5-risk-fixes` (`b9073c8`); Skills unchanged. The desi
 - **`README.md`** (`a325009`): risk-first turn, event-choice line, evidence behind "no scripts", the new report sections. A second commit credits Rutvi Patel by full name in the team line.
 
 Checks: dev-text scan clean (1,455 dev texts, 167 titles: the 21 bot games and 2 Haiku games on Rutvi's Mac plus main's local records); pre-play check passes; every rule named in the docs found in the Skill it is attributed to. Words: skills_design 2,010 → 2,429, decision_report 1,918 → 3,107 (the design docs are not loaded by the agent, so no token cost). Open: the video script (`VIDEO_SCRIPT.md`, main) still describes v4.1.
+
+## v6 baseline: 3 Haiku games on the Skills at `9e0d952` (Rutvi, 28 Oct, branch `rutvi/round2-v6`)
+
+Skills = v5.2 + G1–G5 + A–C. Player: claude-haiku via plain `skill-tester`, **not official platform**; three games in parallel on one dev server; main's guard pointed temporarily at this worktree's Skills. Each game: one `new_game`, observe/take_action paired, 0 `check_latest_logs`. Labels round2-v6-base-g1..g3 (records on Rutvi's Mac). No paid run (no key on this machine; DeepSeek runs need Kshitij's go-ahead).
+
+| Game | Months | Ending | Score | Grades | First promotion | Incidents |
+| --- | --- | --- | --- | --- | --- | --- |
+| g1 | 24 | trust crisis | 31.1 | C B B B | M5 review | M20, M24 |
+| g2 | 48 | completed | 70.1 | C C C B B A A B | M11 review | 0 |
+| g3 | 48 | completed | 53.7 | C C B B B B B B | M11 review | M10 |
+
+Mean 51.6 (v5.2 + G + A–C single earlier game: 65.8).
+
+**Fix B held:** no note with `high`/`crit` and a non-REC mode in g1 and g2; quarter ends with a high signal took Defuse and Lay low (g1 M21; g2 M33; g3 M12–M42). Pre-promotion M6 in g2 took the key project with a high signal, as the rule allows.
+
+**Problems found:**
+1. **Stale signal (g3, g2).** The game's monthly risk remark was reassuring from M30 to M48 in g3 (once mildly worried, twice at the "piled up" level), but every note kept `high`. The agent laid low at 6 of the last 7 quarter ends (M30–M42 and M48) and was not promoted after M23. g2 kept `low` from M21 to M48 through reassuring remarks. Cause: the Skill says "the most recent remark **about risk**"; a reassuring remark was not read as one, so the old warning stayed "most recent", and the note's signal field was copied forward.
+2. **Warnings between quarter ends are lost (g1).** The signal was high at M16–M17 and M20, but low at the M18 quarter end, so Energy rule 2 (current evidence) did not fire; incidents followed at M20 and M24. Defuse is decided only on the signal at the quarter end.
+3. **Network lost just before the first review (g2, g3; g1 too).** Before the M5 review every game took story options that cost Network: declining, refusing, leaving a channel, keeping distance. In g2 two of them were justified in the note by the pre-review window itself ("no new commitment", "low-key exit"). The window's rule 2 ("take on no optional new commitment") pushes towards refusals, which usually cost Network. g2 and g3 missed the first-review promotion.
+4. R stayed 0 in all three games (no story option was counted as a risk cue); incidents still came from story choices. Not addressed this round.
+5. g1 bought Skill learning at the M6 opening quarter end (hard rule 1). Single slip, not addressed.
