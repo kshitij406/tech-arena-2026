@@ -132,3 +132,17 @@ In v5.3, fix 2 backfired. Every deadline-quarter month (3, 9, 15, 21) was marked
 - Trims inside Step 5, no rule removed: "actually", "our policy is to", "the next review is expected" → "the next is due", "until it has passed" → "until it passes".
 
 state-assessment is 1,100 words. No other Skill changed. The dev-text scan is clean and `validate_submission(require_presentation=False)` is OK, both on a scratch copy. Also: the `skill-tester-r2v53` description now names round2-v53, and `docs/RUN_v53_HAIKU.md` uses that agent with no environment variables.
+
+## v5.5 (2026-10-28, branch `round2-v55` from 15f8be2, bffe027): Network and Output kept at the level high in the pre-review window
+
+Why: in the M6 review table (every Haiku and DeepSeek game), every game with Network and Output both at the L1 highs was promoted, and every game with either below missed. In 9 of 9 missed v5.3+ games (Haiku and DeepSeek v6), a window-time story choice cost Network or Output. The causes were a refusal under window rule 2 ("no optional new commitment"), a private option at an Output cost (rule 2), or a Health-first option. Haiku went 6 of 6 on v5–v5.2 and 1 of 7 on v5.3+; the v5.3 wording itself only moved M4 into the window.
+
+- **Change:** `event-choice` only. A precedence line at the top of "Pre-review window": never choose an option that may cost Network or Output while that stat is at your highest seen at this level, if another option avoids that. It overrides window rules 2 and 4 and any Health preference, except a real Health danger (step 3) or crisis risk (step 4). If every option costs one of them, choose one costing a stat not at its high, then the smaller cost.
+- **Rule 2:** its own "unless Output is at your highest seen" clause was removed, since the precedence line covers it.
+- **Trims, no rule removed:** the description list of stats, the intro's trade-off example, "now or later", "(our policy)", the step-4 parenthetical, the measuring cost clause and the safety wording.
+- **Checks:** 1,098 words. Dev-text scan clean (in-repo temporary copy), validator OK on a scratch copy.
+
+### First-review A/B (Haiku, free): pending a Claude Code restart
+- **Setup:** pinned detached worktrees `~/TechArena-variants/v5.4-15f8be2` and `~/TechArena-variants/v5.5-bffe027`. Agents `skill-tester-p54` and `skill-tester-p55` (`~/.claude/agents`) stop right after the first review grade. New agents load only on restart.
+- **No seed matching:** `new_game`'s public schema takes no arguments, so the two versions play different event draws.
+- **Parallel with the paid queue:** the dev server and the runner use separate engine databases (checked from process environments only, no DB opened).
