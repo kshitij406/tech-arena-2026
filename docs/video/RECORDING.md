@@ -12,26 +12,26 @@ Advance to the slide when you reach the words in the right-hand column.
 
 | Slide | Who | Shown from |
 | --- | --- | --- |
-| 1 Title | Kshitij | "Hi, I'm Kshitij from team PHP Security …" (local run scores; fill the placeholders first) |
-| 2 Q1 heading | Kshitij | "First, how we designed the Skills." |
-| 3 Priority order | Kshitij | "We started from the scoring, not from the story …" |
-| 4 Four Skills | Kshitij | "Then we looked at what the agent actually decides …" (stays up for "That gave us the split into four Skills …") |
-| 5 Numbered procedure | Kshitij | "Each decision Skill is a short numbered procedure …" (stays up for the window and Boundary sentences) |
-| 6 Q2 heading | Kshitij | "Logs drove every change." |
-| 7 Decided late | Kshitij | "Our Round 1 logs showed where the first promotion is decided …" |
-| 8 Three tries | Kshitij | "Getting the agent to use it took three tries …" |
-| 9 Replay card | Kshitij | "Here is one of our v5.4 runs …", then the replay clip (`make replay`, v5.4-A, months 3 to 6, about 30 s, event and option text cropped or blurred) |
-| 10 Tried and dropped | Kshitij | "We also tried more, and dropped it …" |
-| 11 Window in the note | Kshitij | "So the window lives in the note …" (stays up for the hand-off line) |
-| 12 Q3 heading | Rutvi | "Hi, I'm Rutvi, also from team PHP Security …" |
-| 13 Reference file | Rutvi | "The agent's state is a handful of numbers …" |
-| 14 Script prototype | Rutvi | "We still built a script prototype …" (stays up for "We also kept effect numbers out of the Skills …") |
-| 15 Q4 heading | Rutvi | "Next, how general and robust the Skills are." |
-| 16 Options by kind | Rutvi | "Nothing in the Skills recognises a specific event …" (stays up for "Numbers come from the run itself …") |
-| 17 The note | Rutvi | "For robustness, the agent's note carries its whole state …" |
-| 18 Q5 heading | Rutvi | "Finally, what we learned about agents and Skills." |
-| 19 Add / fall short | Rutvi | "Skills gave the agent what it doesn't have by default …" (stays up to "… held up on the average.") |
-| 20 Close | Rutvi | "Thanks for watching …" |
+| 1 Title | Kshitij | "Hi, I'm Kshitij, and together with Rutvi …" (local run scores; fill the placeholders first) |
+| 2 Q1 heading | Kshitij | "So, question one …" |
+| 3 Start from the scoring | Kshitij | "We started with how the game is scored …" |
+| 4 Four Skills | Kshitij | "Then we looked at what the agent actually has to decide …" |
+| 5 Numbered procedure | Kshitij | "Each Skill is a short numbered procedure …" (real event-choice text; stays up for the window and Boundary sentences) |
+| 6 Q2 heading | Kshitij | "Question two …" |
+| 7 Decided late | Kshitij | "The big one came from our Round 1 runs …" |
+| 8 Three tries | Kshitij | "Getting the agent to actually use it took three tries …" (real git diff of 15f8be2) |
+| 9 Replay: watch the note | Kshitij | "Here are the real notes …", then the replay clip (`make replay`, v5.4-A, months 3 to 6, about 30 s, event and option text cropped or blurred) |
+| 10 Tried and dropped | Kshitij | "We tried more than we kept …" |
+| 11 Judged on the average | Kshitij | "We only kept a change when the average …" (stays up for the hand-off line) |
+| 12 Q3 heading | Rutvi | "Hi, I'm Rutvi, also from PHP Security …" |
+| 13 Every call carries the history | Rutvi | "One thing you notice quickly on this platform …" (real token chart) |
+| 14 A script fixes the wrong moment | Rutvi | "We did try a script …" |
+| 15 Q4 heading | Rutvi | "Question four …" |
+| 16 Options by kind | Rutvi | "Nothing in the Skills knows a specific event …" (real cue-table row) |
+| 17 Window from the run | Rutvi | "The window works the same way …" |
+| 18 Q5 heading | Rutvi | "And the last question …" |
+| 19 Followed and dropped | Rutvi | "The clearest lesson this round …" |
+| 20 Close | Rutvi | "That's our Round 2 agent …" |
 
 ## OBS setup (Fedora)
 
@@ -87,4 +87,4 @@ python3 docs/video/source/build.py           # all slides, or e.g. "build.py 7 1
 python3 tools/devtext_scan.py docs/video     # must say clean
 ```
 
-`build.py` renders each slide with headless Chrome and checks it in the browser for overflow, clipped text, text below 28 px and anything inside the webcam area; it exits non-zero on a problem. Content rules: no event titles, story or option text, or quotes from game logs; no game-internal values (stat limits, effect sizes, thresholds, months of specific events). Our own aggregate results are allowed, labelled as development results.
+`build.py` renders each slide with headless Chrome and checks it in the browser for overflow, clipped text, text below 28 px and anything inside the webcam area; it exits non-zero on a problem. Content rules: no event titles, story or option text, or quotes from game logs; no game-internal values (stat limits, effect sizes, thresholds, months of specific events). Our own aggregate results are allowed, labelled as development results. The real panels (Skill text, the git diff, agent notes, charts) are re-rendered from real files and logs; the chart data and its source are in `source/assets/data.json`, with agent notes masked (stat values ▒, story reasons ⋯). After v5.4-C, add its score to `runs` in that file and rebuild slides 1 and 11.
