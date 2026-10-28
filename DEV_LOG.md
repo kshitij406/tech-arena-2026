@@ -12,6 +12,7 @@ Every version change, the log evidence behind it, and the result. Input for the 
 | 2026-10-27 | v5.4-A (Round 2 candidate v5.4, `15f8be2`, branch round2-v53, queue run) | 71,443,471 | 0.81 (runner-reported; 3.63 at list price) | 16.23 |
 | 2026-10-28 | v6-A (v6.2, `a6a96b3`, queue run): false watchdog abort at M12, not a game result | 9,804,507 | 0.52 (list-price upper bound; no score report, so no runner cost) | 16.75 |
 | 2026-10-28 | v6-B (v6.2, `a6a96b3`, queue run): watchdog abort at M12, projected 2.19M tokens/month over the 2.0M limit | 7,115,801 | 0.37 (list-price upper bound, as above) | 17.12 |
+| 2026-10-28 | v6-A2 (v6.2, `a6a96b3`, queue run, 2.5M limit): watchdog abort at M12, projected cost USD 5.78 at list price | 6,666,887 | 0.35 (list-price upper bound) | 17.47 |
 
 Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
 
@@ -24,6 +25,7 @@ Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-fla
 | v5.4 (15f8be2) | 2026-10-27 | v5.4-A: first review due M6, numeric pre-review window (branch round2-v53) | 48 (completed) | 65.66 | level 15.0, wealth 6.2, health & dignity 15.0, skill 14.12, risk 8.0, network 7.33 | none | 1,488,406 (token score 60.5) | USD 0.81 |
 | v6.2 (a6a96b3) | 2026-10-28 | v6-A: Skill at the level limit, risk duty, trend and duty note fields (branch v6) | aborted at M12 (false: watchdog slope bug) | n/a | n/a | watchdog: projected 4.47M tokens/month from 4 side calls (82k among 130k) at the start of the slope window; 1.76M without them | 9.8M at M12 | USD 0.52 (upper bound) |
 | v6.2 (a6a96b3) | 2026-10-28 | v6-B: same build | aborted at M12 | n/a | n/a | watchdog: projected 2.19M tokens/month (limit 2.0M); 2.44M with the slope fix, as v6 context grows about 35% faster per call than v5.4 | 7.1M at M12 | USD 0.37 (upper bound) |
+| v6.2 (a6a96b3) | 2026-10-28 | v6-A2: rerun of v6-A, token limit 2.5M | aborted at M12; still L1 (M6 C, M12 C, no promotion) | n/a | n/a | watchdog: projected cost USD 5.78 (limit USD 5). The 21-call slope window held a one-off +22k step at call 91 (also +21k at call 68), so the slope read 1,849 per call against 734 over the whole run (USD 3.46 projected at that rate) | 6.7M at M12 | USD 0.35 (upper bound) |
 
 ## Versions
 
