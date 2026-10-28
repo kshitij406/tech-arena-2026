@@ -56,6 +56,15 @@ The Skills contain no event names, quoted situations, dataset outcomes, unpublis
 - The logs of the runs that missed the first promotion showed the same cause: one or two story choices in the months before the review cost the Network or Output point the review needed. This version adds the pre-review window: a numeric yes/no test from the review calendar, recorded in every note, during which the growth filter outranks every mode preference. It also states that month 0 is the start, so the first review is due at month 6, and adds a boundary cue (declining or putting off a request likely costs Network or Output). Both of its paid runs completed, with a higher mean live score than the previous submission, so it is the one submitted.
 - Built a run analyser and a game log that record every game the same way (agent, bot or manual): survival, stat trajectory per quarter, grades, promotions, warnings, the risk ledger, failure cause, tokens per month and cost. Each Skill change is recorded with the log evidence behind it.
 
+### Development findings (our observations)
+
+These are our own observations from development runs and test games, not game rules.
+
+- **Where the first promotion is decided.** The logs of the previous submission showed that the first promotion was won or lost between the last quarter end and the review. The quarterly plan had already brought Network and Output to where the review needed them; what followed was a run of story events, and one or two choices that cost Network or Output were enough to miss the promotion. This is why we added the pre-review window.
+- **Making the window work.** Our first version described the window in words, and the agent often marked it wrongly. So the rule became explicit arithmetic (months to review, from the review calendar), shown in every note. The model then counted the first review from month 1 instead of the start, so the window came one month late. Stating that month 0 is the start fixed this. An extra clause about the deadline quarter, placed beside the window rule, led the agent to mark that quarter as inside the window, so we removed it.
+- **What we tried and dropped.** We also tried rules that need the agent to carry state across quarters, such as trend marks for the growth stats and a count of periodic risk reduction, and a stronger precedence for the window over every other preference. The agent did not apply them reliably, and the extra note fields made every later call longer. None of them is in this submission.
+- **Lesson.** A Skill rule is followed reliably when the state it depends on is computed and written into the note on every turn. A rule that asks the model to remember or infer that state from earlier turns is not.
+
 ## 4. Principal risks and mitigations
 
 | Risk | Mitigation in the Skills |
