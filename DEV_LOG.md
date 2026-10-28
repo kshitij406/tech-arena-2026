@@ -15,6 +15,7 @@ Every version change, the log evidence behind it, and the result. Input for the 
 | 2026-10-28 | v6-A2 (v6.2, `a6a96b3`, queue run, 2.5M limit): watchdog abort at M12, projected cost USD 5.78 at list price | 6,666,887 | 0.35 (list-price upper bound) | 17.47 |
 | 2026-10-28 | v5.4-B (v5.4, `15f8be2`, queue run) | 74,978,611 | 2.23 (runner-reported; 3.82 at list price) | 19.70 |
 | 2026-10-28 | v6-C (v6.2, `a6a96b3`, queue run, 2.5M / USD 6.50 limits) | 67,857,218 | 2.01 (runner-reported; 3.46 at list price) | 21.71 |
+| 2026-10-28 | v5.4-C (v5.4, `15f8be2`, queue run): watchdog abort at M34, 3 consecutive observe calls | 43,053,466 | 2.21 (list-price upper bound; no score report, so no runner cost) | 23.92 |
 
 Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
 
@@ -30,6 +31,7 @@ Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-fla
 | v6.2 (a6a96b3) | 2026-10-28 | v6-A2: rerun of v6-A, token limit 2.5M | aborted at M12; still L1 (M6 C, M12 C, no promotion) | n/a | n/a | watchdog: projected cost USD 5.78 (limit USD 5). The 21-call slope window held a one-off +22k step at call 91 (also +21k at call 68), so the slope read 1,849 per call against 734 over the whole run (USD 3.46 projected at that rate) | 6.7M at M12 | USD 0.35 (upper bound) |
 | v5.4 (15f8be2) | 2026-10-28 | v5.4-B: second run of v5.4, no change | 48 (completed) | 76.88 | level 18.0, wealth 9.88, health & dignity 15.0, skill 15.0, risk 10.0, network 9.0 | none; final level L6 (promotions M6, M12, M18, M36, M48) | 1,562,054 (token score 57.5) | USD 2.23 |
 | v6.2 (a6a96b3) | 2026-10-28 | v6-C: first full v6 run | 48 (completed) | 59.48 | level 12.0, wealth 5.1, health & dignity 15.0, skill 11.37, risk 10.0, network 6.0 | none; missed M6 (S7: three window choices cost Skill) and M12 (O2, N lost to window refusals); L4 (M18, M24, M36) | 1,413,692 (token score 63.5) | USD 2.01 |
+| v5.4 (15f8be2) | 2026-10-28 | v5.4-C: third run of v5.4, no change | aborted at M34 (watchdog) | n/a | n/a | three `observe` calls in 22 s at M34 with no action between (the Skills allow none in a row); before that M6 C, M12 B, M18 B, M24 B, M30 B, promotions M6 L2, M12 L3, M24 L4; one rejected Energy buy at M30 (Defuse with 1 Energy left); at M33 REC(risk), signal high, one incident | 43.1M over 34 months (1.27M/month) | USD 2.21 (upper bound) |
 
 ## Versions
 
@@ -589,3 +591,11 @@ v4.1 is the Round 1 version; v4.2 cannot overtake it (v4.1 four runs, mean 65.41
 - **v5.5 parked:** the Haiku first-review A/B gave 3 of 5 against 3 of 5 (`DEV_LOG_round2.md` on round2-v55).
 - **Not merged:** branches round2-v55 and v6 are kept as they are.
 - **Spend:** USD 21.71 of 50 (session 28 Oct: USD 5.48 of 8). The queue is finished and nothing else is queued.
+
+### v5.4-C (28 Oct, 15:21 to 16:35 UTC): aborted at M34
+
+- **End:** the watchdog's RUN_PLAN rule "3 consecutive observe calls" tripped at M34. The agent observed at 16:35:21, made two actions, then observed three times (16:35:32, :37, :43) without acting. That pattern never occurred in v5.4-A or v5.4-B. Whether it would have recovered is unknown; the rule is meant to stop a loop before it costs more.
+- **Before the abort:** grades M6 C, M12 B, M18 B, M24 B, M30 B; promoted at M6 (L2), M12 (L3) and M24 (L4). At M33 it was in REC(risk) with a high risk signal and one incident, laying low.
+- **Tokens:** 43.1M over 286 calls, 1.27M per month to M34. **Cost:** no score report, so no runner cost; USD 2.21 at list price as the upper bound, added to `OUTSIDE_SPEND` in `tools/run_queue.sh`.
+- **v5.4 mean:** still two completed runs (65.66 and 76.88, mean 71.27); no 3-run mean. Spend USD 23.92 of 50 (session 28 Oct: USD 7.69 of 8).
+
