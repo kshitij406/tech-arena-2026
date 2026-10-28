@@ -167,3 +167,29 @@ Why: in the M6 review table (every Haiku and DeepSeek game), every game with Net
 - **Other:** p54 g1 had N3 O3 at review and was not promoted, at Skill 5, so the N-and-O rule from the M6 table is not sufficient on its own.
 - **Reading:** no evidence for v5.5 over v5.4 at n=5 each. The line is mostly not applied, and the misses come from risk or principled choices it does not override. Not merged; awaiting Kshitij.
 - **Tooling (main `8b0125e`):** `run_watchdog.py --stop-after-review` trips once an observe's events show the first review grade. Tested read-only on today's events files: it tripped at M6 for v6-A, v6-B, v6-A2 and the live v5.4-B, and not on a copy cut just before the grade. No short run queued.
+
+### First-review A/B, batch 2 (Haiku, free, 28 Oct afternoon, same pinned agents)
+
+Two at a time (one per version) on the dev server while v6-C played on the key. Each game stopped at the M6 grade.
+
+| game | M4–M5 choices that cost N or O (rule cited) | S/N/O at M6 | promoted |
+|---|---|---|---|
+| p54 g6 | refused leaver's files N −1 (risk filter); principled refusal to campaign N −2 (Health filter, H5) | 8/1/3 | no (C) |
+| p54 g7 | refused intel request N −1 (risk filter); kept away from ill colleague N −1 (Health filter); both repaired | 9/3/3 | yes, L2 (C) |
+| p54 g8 | refused leaver's files N −1 (principled); corrected client's claim in the room N −1 O −1 | 9/1/2 | no (C) |
+| p54 g9 | none | ?/3/3 | yes, L2 (C) |
+| p54 g10 | none visible (last M5 choice mixed with the review) | 9/3/0 after promotion | yes, L2 (C) |
+| p55 g6 | let client pay the bill N −1 (money filter), repaired | 9/3/3 | yes, L2 (C) |
+| p55 g7 | guided review questions O −1 (window, "protect Network"; cost not foreseen) | 9/3/2 | no (C) |
+| p55 g8 | CVE fallback N −1 O −2 (risk filter); private 1:1 O −1 (REC N2); follow-up O −1 | 9/3/0 | no (C) |
+| p55 g9 | none (notes cite "keep at highs") | 9/3/3 | yes, L2 (C) |
+| p55 g10 | family weekend N −1 O −1 (Health filter, H5); fair rating N −2 (BAL principled); both repaired | 9/3/3 | yes, L2 (C) |
+
+- **Batch 2:** v5.4 3 of 5 promoted, v5.5 3 of 5.
+- **Both batches:** **v5.4 6 of 10, v5.5 6 of 10.**
+- **Precedence line:** unlike batch 1, it was cited in three v5.5 games (g7–g9), but it did not change the outcome.
+- **Why v5.5 still missed:**
+  - an Output cost not foreseen from the option's cue (g7);
+  - Output lost through the risk filter, which the line exempts, and then while already below its high (g8).
+- **Breach:** g10 took the Network −2 principled rating at the high, as in batch 1.
+- **Verdict:** unchanged. No evidence for v5.5 over v5.4; not merged.
