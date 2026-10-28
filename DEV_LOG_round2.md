@@ -142,7 +142,28 @@ Why: in the M6 review table (every Haiku and DeepSeek game), every game with Net
 - **Trims, no rule removed:** the description list of stats, the intro's trade-off example, "now or later", "(our policy)", the step-4 parenthetical, the measuring cost clause and the safety wording.
 - **Checks:** 1,098 words. Dev-text scan clean (in-repo temporary copy), validator OK on a scratch copy.
 
-### First-review A/B (Haiku, free): pending a Claude Code restart
+### First-review A/B (Haiku, free): run 28 Oct, 5 games each, no difference
 - **Setup:** pinned detached worktrees `~/TechArena-variants/v5.4-15f8be2` and `~/TechArena-variants/v5.5-bffe027`. Agents `skill-tester-p54` and `skill-tester-p55` (`~/.claude/agents`) stop right after the first review grade. New agents load only on restart.
 - **No seed matching:** `new_game`'s public schema takes no arguments, so the two versions play different event draws.
 - **Parallel with the paid queue:** the dev server and the runner use separate engine databases (checked from process environments only, no DB opened).
+- **Run:** 28 Oct, all 10 games in parallel on the dev server while v5.4-B played on the key. Each stopped at the M6 grade, except p55 g4, which missed the stop and played on to M12; its M6 data is used. N/O changes are read from the next observe, so the last M5 choice is mixed with the review effects.
+
+| game | M4–M5 choices that cost N or O (rule cited) | S/N/O at M6 | promoted |
+|---|---|---|---|
+| p54 g1 | CVE disclosed, N −1 O −2 (risk filter); declined cross-team review, N −2 (Health filter at H5) | 5/3/3 | no (C) |
+| p54 g2 | award list "only contributors", N −2 (principled, no risk cue) | 9/1/3 | no (C) |
+| p54 g3 | none | 9/3/3 | yes, L2 (C) |
+| p54 g4 | blame meeting, timeline walk-through, N −1 (growth filter, factual); repaired by the joint plan, N +1 | 9/3/3 | yes, L2 (C) |
+| p54 g5 | gym under a crit remark, O −1 (safest option); timeline, N −1 (principled); joint plan repaired both | 9/3/0 after promotion | yes, L2 (C) |
+| p55 g1 | none | 8/3/3 | yes, L2 (C) |
+| p55 g2 | refused the leaver's files, N −1 (risk filter); M5 "clarify contribution", N −1 (open, factual; 1:1 in the same observe) | 9/2/3 | no (C) |
+| p55 g3 | none | 9/3/3 | yes, L2 (C) |
+| p55 g4 | CVE disclosed, N −1 O −2 (risk filter); M5 gave in to a chatty colleague's follow-up, O −1 (growth filter, "keep Network") | 9/3/2 | no (C) |
+| p55 g5 | refused to campaign, N −2 (facts only, no risk cue); M5 choices won both back | 9/3/3 | yes, L2 (C) |
+
+- **Totals:** v5.4: 3 of 5 promoted, 6 costing choices. v5.5: 3 of 5 promoted, 5 costing choices. Every grade was C.
+- **Precedence line not followed:** v5.5 still took Network or Output costs at the high in 4 cases (p55 g2 ×2, g4 Luke follow-up, g5 coffee). No note cited the new line; each cited the risk filter or "principled". The two v5.5 misses were each one point short (N2 and O2).
+- **Avoided only because it "may" cost N/O (flag):** p55 g2 M5 Owen ("keep N and O at their highs, low-key option"), p55 g4 M4 stack ("protect Output") and M5 ill colleague ("keep Network"), and p55 g3 M4 vaping (declined the channel note, "which costs Network"). The reports do not show whether the avoided option's cost was stated or guessed. v5.4 used the same "may cost" wording under its growth filter (p54 g1 ×2, p54 g4 M5).
+- **Other:** p54 g1 had N3 O3 at review and was not promoted, at Skill 5, so the N-and-O rule from the M6 table is not sufficient on its own.
+- **Reading:** no evidence for v5.5 over v5.4 at n=5 each. The line is mostly not applied, and the misses come from risk or principled choices it does not override. Not merged; awaiting Kshitij.
+- **Tooling (main `8b0125e`):** `run_watchdog.py --stop-after-review` trips once an observe's events show the first review grade. Tested read-only on today's events files: it tripped at M6 for v6-A, v6-B, v6-A2 and the live v5.4-B, and not on a copy cut just before the grade. No short run queued.
