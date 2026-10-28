@@ -30,7 +30,7 @@ A loaded Skill body stays in the conversation and is resent on every later model
 **Responsibilities.**
 - **Setup:** call the game tools directly (they are in the tool list), load the other three Skills once, read the handbook at most once, call `new_game` exactly once.
 - **Turn protocol**, five numbered steps: observe; read `events` and update the state; **mode check**; decide with the Skill for the phase; act.
-  - The mode check sets the risk signal first, then works the mode out afresh from `state-assessment`, and never copies it from the last note. A signal of high or crit means recover mode with `risk` as the reason.
+  - The mode check sets the risk signal first, from the latest remark whether it warns or reassures (a reassuring one resets it), then works the mode out afresh from `state-assessment`. Neither is copied from the last note. A signal of high or crit means recover mode with `risk` as the reason.
   - **Observe before every decision**, because `take_action` returns no state.
   - **Exactly one game tool call per turn**, because calls in the same turn may run concurrently and return a stale state. Never two observes in a row.
 - **Phase detection** from the observation's structure (game over, Energy phase, main action phase, story event, acknowledgement) and routing to the right Skill.
@@ -50,13 +50,13 @@ A loaded Skill body stays in the conversation and is resent on every later model
 
 | Output | How it is decided |
 | --- | --- |
-| Hidden-risk position | **Risk signal** (none, low, high, crit) from the **most recent** risk remark only; a remark more worrying than the last counts at least as high. **Incident count B.** A **caution window** until two quarter ends have passed after an incident. **Risk total R** counts risky choices, not their size: +1 per quarterly option taken whose shown HiddenRisk is positive (−1 if negative), +1 per story option taken with a risk cue. **Current risk evidence** = signal high or crit, or an incident inside the window. **Fallback:** if no remark about risk has arrived for a whole quarter, R at 2 or more also counts. |
+| Hidden-risk position | **Risk signal** (none, low, high, crit) from the **latest** remark on how things stand, warning or reassuring, so reassurance resets it; a remark more worrying than the last counts at least as high. **Warned this quarter:** any note since the last quarter end shows high or crit. **Incident count B.** A **caution window** until two quarter ends have passed after an incident. **Risk total R** counts risky choices, not their size: +1 per quarterly option taken whose shown HiddenRisk is positive (−1 if negative), +1 per story option taken with a risk cue. **Current risk evidence** = signal high or crit, or an incident inside the window. **Fallback:** if no remark about risk has arrived for a whole quarter, R at 2 or more also counts. |
 | Mode: REC, BAL or PUSH | **REC** if any of seven lines holds: Health or Dignity 4 or lower; either fallen at two quarter ends in a row; Wealth 0 or lower; **Network low** (0, fallen at two quarter ends in a row, or below half its highest value at the current level); risk signal high or crit, or an incident inside the caution window; a warning since the last quarter end; a C or D grade with the deadline quarter next. **PUSH** only when Health and Dignity are both 7 or higher and not falling, the signal is none or low with no incident, and the deadline quarter is next. **BAL** otherwise. |
 | Weakest growth stat | The one of Skill, Network and Output that grew least over the last two quarter ends, or the one feedback names; Output if two are close before a review. |
 | Wellbeing trend | Health and Dignity rising, flat or falling over the last two quarter ends. |
 | Review calendar | Quarter ends every 3 months and a review every 6 (published). The first review is expected six months after the start; each later `nextRev` is counted from the month a grade actually arrives. Each half-year has a **build quarter** (grow and recover) and a **deadline quarter** (the last quarter end before `nextRev`: push Output). The **pre-review window** is open when the review is 2 or fewer months away, or due and not yet graded. C is a warning (push harder next deadline quarter); after a D, our policy treats the next review as survival-critical. |
 
-It also holds the **risk response** (Defuse on current evidence or on R at 2 or more; only the safest story options at crit; Lay low inside the caution window, except that the key project comes first before the first promotion and up to month 12), the **near-limit response** for each published failure direction (health, dignity, weak reviews, network, wealth, skill) and the **post-promotion rule** (take the new values as the baseline, then rebuild Output and Network straight away).
+It also holds the **risk response** (Defuse on current evidence, on R at 2 or more, or after a warning during the quarter, but Lay low only on current evidence; only the safest story options at crit; Lay low inside the caution window, except that the key project comes first before the first promotion and up to month 12), the **near-limit response** for each published failure direction (health, dignity, weak reviews, network, wealth, skill) and the **post-promotion rule** (take the new values as the baseline, then rebuild Output and Network straight away).
 
 Every numeric band and time window is stated as our own safety margin on the published scales. Rules that come from the in-game handbook (repeated weak reviews and a second serious blow-up end the run) are attributed to it, and the agent confirms them with `show_employee_handbook`.
 
@@ -72,7 +72,7 @@ Every numeric band and time window is stated as our own safety margin on the pub
 3. **Health filter:** with Health 5 or lower, strike every option that may cost Health.
 4. **Risk filter:** strike every risk-cue option; if all have one, keep the one that surfaces or fixes the problem openly.
 5. **Money filter:** with Wealth 1 or lower, strike options that cost money.
-6. **Growth filter:** until the first promotion or month 12, whichever comes first, and in every pre-review window, strike options that may cost Network or Output while another option remains.
+6. **Growth filter:** until the first promotion or month 12, whichever comes first, and in every pre-review window, strike options that may cost Network or Output while another option remains; refusing, declining or stepping away is named as a likely Network cost.
 7. Mode rule (REC protects the stat behind REC; BAL advances the weakest growth stat without pushing wellbeing to 5 or lower; PUSH takes the strongest visible gain while wellbeing is 7 or higher).
 8. Tie-breakers: weaker wellbeing stat, then risk, then weakest growth stat (Output first close to a review), then relationships.
 9. Act; add 1 to R if the option taken carries a risk cue.
@@ -80,7 +80,7 @@ Every numeric band and time window is stated as our own safety margin on the pub
 
 **Cue table.** General option types in our own words, each with likely effects: principled, cooperative, developing ability, effortful or ambitious, open delivery, **boundary** (declining a request or protecting rest: helps wellbeing, likely costs Network or Output), passive, hostile, costs money, and the **risk cue** (a shortcut, cover-up, bending rules, blame-shifting, or accepting a known problem in the hope it never surfaces). The table is labelled as our estimates, to be corrected by measurement.
 
-**Pre-review window.** While it is open, the growth filter outranks the mode rule and every preference; the agent takes on no optional new commitment and starts no formal escalation, prefers a low-key option to a public one, and, if every option costs something, gives up Network before Output.
+**Pre-review window.** While it is open, the growth filter outranks the mode rule and every preference; the agent starts no formal escalation, avoids flat refusals and stepping away, prefers a partial yes, a smaller or later version of the request, or a private word, and, if every option costs something, gives up Network before Output.
 
 **Special cases.** Before the first quarter end (no recovery yet, so protect Health); low Network (cooperative options); after a D (Output and visible work); the last year (the safest option unless a stat is behind); follow-up steps (a new decision; prefer the open, repairing option).
 
@@ -92,7 +92,7 @@ Every numeric band and time window is stated as our own safety margin on the pub
 
 **Energy, first matching rule wins.** The rules assume the published costs; if the observation shows other costs or another budget, the same priorities apply in the same order.
 1. Health or Dignity in REC: recovery on the lower one until both are above 5.
-2. **Current risk evidence:** Defuse legacy risk plus Health recovery or Network maintenance, even in the deadline quarter.
+2. **Risk evidence:** a high or crit signal now or at any point since the last quarter end, or an incident inside the caution window: Defuse legacy risk plus Health recovery or Network maintenance, even in the deadline quarter.
 3. **Deadline quarter:** top up Network and Output while they are still rising (judged from the agent's own observations); leftover points to Defuse if R is 2 or more, otherwise recovery.
 4. Risk total 2 or more: as rule 2.
 5. Just promoted: Prepare report materials, Network maintenance, then Health recovery or another report.
