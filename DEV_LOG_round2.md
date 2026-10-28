@@ -391,3 +391,25 @@ Approved by Kshitij on 28 Oct: today's session cap is USD 8, the total cap USD 3
 - **Abort cause:** input jumped about +21k at call 68 and +22k at call 91, with 4 `skill_tool` calls in the run; v5.4-A had no jump over 15k. The 21-call window after the call-91 step read 1,849 per call, against 734 over the whole run. At the whole-run rate the projected cost is USD 3.46.
 - **Spend:** 6.7M tokens, USD 0.35 at most (list price).
 - **Across v6-A, v6-B and v6-A2:** v6-A and v6-A2 both missed the M6 promotion with Output 2 after M5 story choices.
+
+### v6-C paid run (2026-10-28, a6a96b3, deepseek-v4-flash; limits 2.5M tokens/month and USD 6.50)
+
+- **Result:** completed 48 months, score **59.48**. Final level L4.
+  - Dimensions: level 12.0, wealth 5.1, health & dignity 15.0, skill 11.37, risk 10.0, network 6.0.
+- **Grades:** C C C B B B A B. Promotions L2 at M18, L3 at M24, L4 at M36.
+- **First two reviews missed:**
+  - **M6:** N3 O3 but Skill 7. Three window choices in M4–M5 each took Skill −1 to protect Output ("keep output pre-review"). The engine risk signal was crit at M5.
+  - **M12:** O2. At M10–M11, window rule 2 choices cost Output and Network: a private 1:1 (O −1) twice, and "decline mentoring, no new commitment" (N −1).
+- **qe and trend at L3+ quarter ends:**
+  - Correct at M27, M30, M33 (Nlim, 21 = 21), M39 and M45 (Nlim, Olim).
+  - Wrong at M42 (O 26 = 26 marked `O+`) and M48 (N 36 = 36 marked `N+`).
+- **Skill learning:** none bought all run. Rule 6 never held on the true marks: at M45 both N and O were `lim` but Health fell 9 → 8, and at M42 and M48 only one stat was `lim`. So not applying it was correct.
+- **lastDefuse count:** correct at every quarter end except M3 (`none (QE+0)`, should be QE+1).
+- **Duties** (engine signal 2+ at M5 crit, M10, M18, M25, M46, M47; no engine incidents):
+  - **Paid:** M6 (for M5), M12 (for M10), M27 (for M25), M48 (for M46–47 and QE+4), and M24 (QE+4).
+  - **Missed:** the M18 high was owed at M21; the notes said `R0 none`, `duty none`.
+  - **Extra:** the agent counted a false incident (B1 from M27). It then paid caution-window Defuse at M30 and bought Defuse at M33 and M36 with `duty none`. That cost 8 Energy points over three quarters.
+- **Window:** 40 `win yes`, 0 false.
+- **Behaviour:** 0 action errors, 1 turn end. Notes averaged 41.4 words (max 45).
+- **Tokens:** 67,857,218, or 1,413,692 per month (token score 63.5). USD 2.01 runner-reported, 3.46 at list price.
+- **Automated estimate (live 0.8, tokens 0.1, doc quality left out):** 0.8 × 59.48 + 0.1 × 63.5 = **53.9**. v5.4-A 58.6, v5.4-B 67.3.
