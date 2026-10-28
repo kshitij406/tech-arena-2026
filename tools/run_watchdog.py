@@ -159,8 +159,12 @@ def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: lis
         if slope_strikes[0] >= 3:
             return f"input growth {slope:.0f} tokens per call, sustained"
         if month >= 12:  # earlier projections are inflated by setup calls and quarter-end bursts (v4.2-C was cut at M6 by a false 2.05M)
+            # growth over the whole run so far, not the 21-call window: one-off steps such as a Skill load
+            # (+22k, v6-A2 cut at M12 by a false USD 5.78) no longer read as the rate for the rest of the run
+            top = max(ins[-5:])  # the main context, not a shorter side call
+            run_slope = (top - ins[0]) / (n - 3)
             left = max(int(n / month * (48 - month)), 0)
-            proj_in = sum(ins) + left * ins[-1] + slope * left * (left + 1) / 2
+            proj_in = sum(ins) + left * top + run_slope * left * (left + 1) / 2
             proj_out = sum(outs) + left * sum(outs) / n
             if (proj_in + proj_out) / 48 > MAX_TOKENS_PER_MONTH:
                 return f"projected {(proj_in + proj_out) / 48 / 1e6:.2f}M tokens per month"
