@@ -309,3 +309,28 @@ Rutvi's Mac has no competition key, and every paid run needs Kshitij's go-ahead,
 
 - **V4. First review month stated as a number.** v5.2-A (DeepSeek) set `nextRev M7` at month 1, reading "6 months after the start" as month 1 + 6; Haiku used M6. `state-assessment` Step 5.2 now says: before any grade, `nextRev` is M6 (the published six-monthly calendar; never M7). Docs updated where they described the old wording. Words: state-assessment 1,129 → 1,120.
 - **V5. Opening quarters named where they are used.** In the v6 baseline, g1 bought Skill learning (2 points, costs Health) at the M6 quarter end, against hard rule 1. The growth default only said "the opening quarters are over", with the months defined further down in the hard rules. It now says "the opening quarters (months 3 and 6) are over"; hard rule 1 is shortened to match. Words: quarterly-plan 1,136 → 1,135.
+
+## v7 retest: 3 Haiku games on V4–V5 (`c590741`, 28 Oct)
+
+Same setup (plain `skill-tester`, claude-haiku, **not official platform**, three games in parallel, guard restored with `git checkout` afterwards). Labels round2-v7-g1..g3. Each game: one `new_game`, observe/take_action paired, 0 `check_latest_logs`.
+
+| Game | Months | Ending | Score | Grades | First promotion | Incidents |
+| --- | --- | --- | --- | --- | --- | --- |
+| g1 | 48 | completed | **71.0** | C B B B B A A B | M5 review | 0 |
+| g2 | 48 | completed | 55.1 | C C B B B B B B | M5 review | M20 |
+| g3 | 48 | completed | 54.4 | C C C B C B B B | M11 review | M24 |
+
+| | Baseline | v6 | v7 |
+| --- | --- | --- | --- |
+| Mean score (3 games each) | 51.6 | 55.8 | **60.2** |
+| Completed 48 months | 2 of 3 | 2 of 3 | **3 of 3** |
+| Promoted at the first review | 1 of 3 | 1 of 3 | 2 of 3 |
+| Incidents | 3 | 2 | 2 (none a second) |
+
+- **V4:** all three games wrote `nextRev M6` before the first grade.
+- **V5:** no 2-point Health-costing Energy at the opening quarter ends.
+- **High signal → REC:** 4 of 109 high/crit notes in the three games had a non-REC mode (g1 M40, three notes; g2 M6, one); the quarter-end actions were right in both.
+- **V2 adherence, measured across the six v6 and v7 games:** of 28 quarter ends with a `high`/`crit` note earlier in the quarter, 22 bought Defuse. Of the 6 misses, 1 was Health REC taking every point (rule 1, correct) and the rest came when the signal had eased by the quarter end (v7-g2 M9, M12, M33; v7-g1 M42; v6-g2 M12): the agent did not look back at its earlier notes.
+- A mild `low` signal was still carried through reassuring months in v7-g1 (M9–M37); it triggers nothing.
+
+Six-game samples on a different model and different event draws: the direction is consistent across the three steps, but the DeepSeek runs decide.
