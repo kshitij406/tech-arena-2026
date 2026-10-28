@@ -146,6 +146,71 @@ code { font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace; font-size:30px
 .seg { display:flex; flex-direction:column; align-items:center; gap:10px; }
 .seg code { background:#1E2329; color:#E8E6E1; border-radius:14px; padding:16px 22px; font-size:40px; }
 .seg span { font-size:28px; color:var(--muted); }
+
+/* Round 2 additions */
+.h-sub { font-size:44px; color:var(--muted); margin-top:30px; max-width:1500px; }
+.hero { padding-top:110px; }
+.t-line.first { margin-top:48px; color:var(--ink); }
+.tiles { display:flex; gap:28px; margin-top:70px; margin-left:340px; }
+.tile { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:22px 30px; display:flex; flex-direction:column; min-width:200px; }
+.tile b { font-size:54px; color:var(--accent); line-height:1.1; }
+.tile span { font-size:28px; color:var(--muted); }
+.tile.wide { flex:1; }
+.tile.wide b { font-size:40px; }
+.tiles.small { margin-top:56px; }
+.row2 { display:flex; gap:44px; align-items:flex-start; }
+.row2.tight { margin-top:30px; }
+.row2.tight .card { flex:1; font-size:32px; padding:26px 32px; }
+.stack { display:flex; flex-direction:column; gap:26px; flex:1; }
+.stack .card { font-size:32px; padding:26px 32px; }
+.stack .card b { font-size:36px; }
+.stack .card p { font-size:30px; }
+.stack.narrow { max-width:560px; }
+.win { background:#1E2329; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.18); flex:none; }
+.win.editor { background:#FBFAF7; border:2px solid var(--line); }
+.wbar { display:flex; align-items:center; gap:10px; padding:14px 20px; background:#2B3138; }
+.win.editor .wbar { background:#ECEAE4; }
+.wd { width:16px; height:16px; border-radius:50%; display:inline-block; }
+.wd.r { background:#E0645C; } .wd.y { background:#E5B94D; } .wd.g { background:#5DBB63; }
+.wtitle { font-size:28px; color:#C9D1D9; margin-left:14px; font-family:"Noto Sans Mono",monospace; }
+.win.editor .wtitle { color:var(--muted); }
+.win pre { font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace; font-size:28px; line-height:1.38; padding:20px 28px 24px 28px; color:#E8E6E1; white-space:pre; }
+.win.editor pre { color:var(--ink); }
+.win.wide pre { font-size:28px; }
+.dim { color:#8B949E; } .hunk { color:#79C0FF; } .del { color:#FF9A92; } .add { color:#8BE09B; }
+.hl { border-radius:8px; padding:0 6px; font-weight:700; }
+.hl.yes { background:#2E7D5B; color:#fff; } .hl.no { background:#4A5560; color:#fff; }
+.clear2 { margin-left:340px; margin-top:26px; }
+.steps4.short + .clear2 pre { font-size:28px; line-height:1.3; padding-top:14px; padding-bottom:16px; }
+.label.r { margin-left:340px; }
+.steps4.short .card { min-height:0; font-size:30px; padding:24px 28px; }
+.dims { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:40px; margin-left:340px; max-width:1340px; }
+.dims .chip { font-size:30px; padding:8px 24px; }
+.chip.new { border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700; }
+.cards.three { margin-top:46px; }
+.cards.three .card { flex:1; font-size:32px; padding:28px 32px; }
+.flow.calc .pill { font-size:32px; padding:14px 26px; }
+.flow.calc .sep { font-size:32px; }
+.pill.ok { background:var(--good-soft); border-color:var(--good); color:var(--good); font-weight:700; }
+.banner { margin-top:44px; margin-left:340px; background:var(--accent); color:#fff; border-radius:20px; padding:28px 40px; font-size:40px; font-weight:700; }
+.hbar { display:grid; grid-template-columns:230px 1fr 70px; align-items:center; gap:16px; margin-top:20px; }
+.hn { font-size:30px; } .hv { font-size:34px; font-weight:700; text-align:right; }
+.hb { display:block; height:40px; background:var(--accent); border-radius:10px; }
+.hb.bad { background:var(--bad); }
+.chart { flex:none; }
+.chart .gl { stroke:var(--line); stroke-width:2; }
+.chart .ax { font-size:28px; fill:var(--muted); font-family:"Noto Sans",sans-serif; }
+.chart .area { fill:var(--accent-soft); }
+.chart .ln1 { fill:none; stroke:var(--accent); stroke-width:5; stroke-linejoin:round; }
+.chart .bar.c1 { fill:#D5D2CA; } .chart .bar.c2 { fill:var(--accent-soft); }
+.chart .dot.c1 { fill:var(--muted); } .chart .dot.c2 { fill:var(--accent); }
+.chart .dot.pend { fill:none; stroke:var(--accent); stroke-width:4; stroke-dasharray:6 5; }
+.chart .band { fill:var(--good-soft); stroke:var(--good); stroke-width:2; rx:16; }
+.chart .bandt { font-size:30px; fill:var(--good); font-weight:700; font-family:"Noto Sans",sans-serif; }
+.chart .axis { stroke:var(--ink); stroke-width:4; }
+.chart .node { fill:var(--ink); } .chart .node.rev { fill:var(--accent); }
+.chart .ev { fill:var(--bad); }
+.chart .lab { font-size:30px; fill:var(--ink); font-family:"Noto Sans",sans-serif; }
 """
 
 CHECK_JS = """
@@ -161,7 +226,7 @@ window.addEventListener('load', () => {
     if (r.right > W - 40 || r.bottom > H - 30 || r.left < 0 || r.top < 0) problems.push('outside the page: ' + name);
     const cs = getComputedStyle(el);
     const draws = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
-      || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0 || ['PRE','CODE'].includes(el.tagName);
+      || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0 || ['PRE','CODE','IMG','svg'].includes(el.tagName);
     if (draws && !el.closest('.footer') && r.left < cam[2] && r.bottom > cam[1] && r.right > cam[0] && r.top < cam[3])
       problems.push('in the webcam area: ' + name);
     if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') problems.push('clipped: ' + name);
@@ -181,9 +246,11 @@ def page(i: int, s: dict) -> str:
         lines = "".join(f'<div class="t-line">{html.escape(t)}</div>' for t in s["lines"])
         inner = f'<div class="t-main">{html.escape(s["title"])}</div>{lines}'
     elif kind == "heading":
-        inner = f'<div class="q">{html.escape(s["q"])}</div><div class="h-main">{html.escape(s["title"])}</div>'
+        sub = f'<div class="h-sub">{html.escape(s["sub"])}</div>' if s.get("sub") else ""
+        inner = f'<div class="q">{html.escape(s["q"])}</div><div class="h-main">{html.escape(s["title"])}</div>{sub}'
     else:
-        inner = f'<h1>{html.escape(s["title"])}</h1><div class="content">{s["html"]}</div>'
+        h1 = f'<h1>{html.escape(s["title"])}</h1>' if s["title"] else ""
+        inner = f'{h1}<div class="content">{s["html"]}</div>'
     footer = f'<div class="footer">{html.escape(FOOTER)}<b>{i}/{len(SLIDES)}</b></div>'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{CSS}</style></head>'
             f'<body class="{kind}"><div class="slide">{inner}{footer}</div>'

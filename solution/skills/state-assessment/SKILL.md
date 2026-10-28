@@ -5,9 +5,9 @@ description: Works out the current play mode (REC, BAL or PUSH), the weakest gro
 
 # State assessment
 
-Work through the steps in order. Result: one short line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`. Then use `event-choice` or `quarterly-plan`.
+Work through the steps in order. Result: one line, for example `BAL weak=N H= D- nextRev M18 R1 low B0`, always ending with the required field `Pre-review window: yes/no (next review month N)` (Step 5).
 
-Every number and time window here is **our own safety margin** on the published scales, not a simulation threshold (those are not published).
+Every number and time window here is **our own safety margin** on the published scales, not a simulation threshold.
 
 ## Step 1: risk position (do this first; the mode depends on it)
 
@@ -57,13 +57,14 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 ## Step 5: review calendar
 
 1. Quarter ends are months 3, 6, 9 … 48. A review and promotion window follow every 6 months.
-2. Before any grade has arrived, expect the first review 6 months after the start (the published six-monthly review calendar). After that, note the month each grade actually arrives in `events`; the next review is expected 6 months later. Write it as `nextRev`.
+2. Before any grade has arrived: month 0 is the start, so the first review is due at month 6, not month 7. After that, note the month each grade arrives in `events`; the next is due 6 months later. Write it as `nextRev`.
 3. The **build quarter** is the first quarter end after a review: grow and recover.
 4. The **deadline quarter** is the last quarter end before `nextRev`: push Output.
+   **Pre-review window** (show the arithmetic): months to review = `nextRev` minus the current month. Window = yes only when months to review is 0, 1 or 2, or the current month is at or past `nextRev` and that review's grade has not arrived. At 3 or more months to review it is no.
 5. Grades:
    - S, A or B: keep the plan.
    - C: a warning. Push Output harder in the next deadline quarter.
-   - D: our policy is to treat the next review as survival-critical. Push Output and visibility and take no optional risk until it has passed.
+   - D: treat the next review as survival-critical. Push Output and visibility and take no optional risk until it passes.
 6. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`). Answer every weak grade at once.
 
 ## Step 6: risk response
@@ -71,7 +72,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 1. Current risk evidence: Defuse legacy risk at the next quarter end and refuse every risk-cue option.
 2. Signal `crit`: also take only the safest story options.
 3. R at 2 or more (our margin) without current evidence: Defuse legacy risk at the next quarter end. Do not lay low for R alone.
-4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion the key project still comes first; see `quarterly-plan`).
+4. Inside the caution window: refuse every risk-cue option and keep R at 0. Defuse at each quarter end in the window, and Lay low as the main action (before your first promotion the key project comes first).
 
 ## Step 7: near-limit checks
 
@@ -87,7 +88,7 @@ For Health and Dignity, mark rising (`+`), flat (`=`) or falling (`-`) from the 
 ## After a promotion
 
 1. Expectations rise with the level. If visible stats drop around the promotion, take the new values as the baseline (not a mistake).
-2. Rebuild Output and Network straight away (the post-promotion rule in `quarterly-plan`).
+2. Rebuild Output and Network straight away (see `quarterly-plan`).
 
 ## Opening phase (the first two quarter ends)
 

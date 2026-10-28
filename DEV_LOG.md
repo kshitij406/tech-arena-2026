@@ -610,3 +610,9 @@ v4.1 is the Round 1 version; v4.2 cannot overtake it (v4.1 four runs, mean 65.41
 - **Cost:** USD 1.04 runner-reported, USD 2.27 at list price. Spend USD 24.96 of 50; 28 Oct session USD 8.73, over the USD 8 session cap (manual run, Kshitij's decision). Not yet in `OUTSIDE_SPEND` in `tools/run_queue.sh`, which counts only queue lines plus that list.
 - **v5.4, three completed runs:** 65.66, 76.88, 72.96, **mean 71.83** (Round 1 version: 65.41 over four). v5.4-C (watchdog abort at M34) has no score.
 
+
+### Round 2 freeze: v5.4 on main, tag `round2` (Kshitij, 28 Oct, evening)
+
+- **Frozen:** `solution/` and `docs/video/` on main are now the Round 2 package (branch `round2-package` at `663a8ba`): Skills v5.4, identical to `round2-final` (`15f8be2`); design docs and README for v5.4; the Round 2 video script and slides (the Round 1 root `VIDEO_SCRIPT.md` moved to `docs/video/`). Brought in as files, not merged, because the package branch forks from older history.
+- **Checks:** dev-text scan clean on `solution` and `docs/video`; `validate_submission(require_presentation=False)` OK. Only `presentation.mp4` is missing (the empty, ignored placeholder stays).
+- **Results behind it:** three completed local paid runs, 65.66, 76.88 and 72.96, mean 71.83 (Round 1 version: 65.41). Still to do: record the video, put it in `solution/`, zip, unzip-check, full validate, upload.

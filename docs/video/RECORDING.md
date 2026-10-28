@@ -1,6 +1,6 @@
-# Recording the Round 1 video
+# Recording the Round 2 video
 
-Everything needed to record is in this folder: `slides.pdf` (20 slides, page with the arrow keys), `slides/01.png` to `20.png`, and this guide. The words are in `../../VIDEO_SCRIPT.md`; each passage starts with a **[SLIDE n]** cue. The video describes Skills v4.1 (tag `round1`).
+Everything needed to record is in this folder: `slides.pdf` (20 slides, page with the arrow keys), `slides/01.png` to `20.png`, and this guide. The words are in `VIDEO_SCRIPT.md`; each passage starts with a **[SLIDE n]** cue. The video describes Skills v5.4 (tag `round2-final`).
 
 - **Part 1: Kshitij**, slides 1 to 11, about 4.7 minutes.
 - **Part 2: Rutvi**, slides 12 to 20, about 3.7 minutes.
@@ -12,26 +12,26 @@ Advance to the slide when you reach the words in the right-hand column.
 
 | Slide | Who | Shown from |
 | --- | --- | --- |
-| 1 Title | Kshitij | "Hi, I'm Kshitij from team PHP Security …" |
-| 2 Q1 heading | Kshitij | "First, how we designed the Skills." |
-| 3 Priority order | Kshitij | "We started from the scoring, not from the story …" |
-| 4 Four Skills | Kshitij | "Then we looked at what the agent actually decides …" (stays up for "That gave us the split into four Skills …") |
-| 5 Numbered procedure | Kshitij | "Each decision Skill is a short numbered procedure …" |
-| 6 Q2 heading | Kshitij | "Logs drove every change." |
-| 7 Before and after | Kshitij | "Before spending credit, a rule-based bot …" (stays up for the cheaper-model paragraph and "The paid runs taught us four more things.") |
-| 8 Mid-run stop | Kshitij | "First, the agent sometimes stopped …" |
-| 9 First promotion | Kshitij | "Second, the same Skills scored very differently …" |
-| 10 Tested theories | Kshitij | "Third, we suspected our own rules …" |
-| 11 Tokens | Kshitij | "Fourth, tokens …" (stays up for the hand-off line) |
-| 12 Q3 heading | Rutvi | "Hi, I'm Rutvi, also from team PHP Security …" |
-| 13 Reference file | Rutvi | "The agent's state is a handful of numbers …" |
-| 14 Script prototype | Rutvi | "We still built a script prototype …" (stays up for "We also kept effect numbers out of the Skills …") |
-| 15 Q4 heading | Rutvi | "Next, how general and robust the Skills are." |
-| 16 Options by kind | Rutvi | "Nothing in the Skills recognises a specific event …" (stays up for "Numbers come from the run itself …") |
-| 17 The note | Rutvi | "For robustness, the agent's note carries its whole state …" |
-| 18 Q5 heading | Rutvi | "Finally, what we learned about agents and Skills." |
-| 19 Add / fall short | Rutvi | "Skills gave the agent what it doesn't have by default …" (stays up to "… held up on the average.") |
-| 20 Close | Rutvi | "Thanks for watching …" |
+| 1 Title | Kshitij | "Hi, I'm Kshitij, and together with Rutvi …" (local run scores: 65.66, 76.88 and 72.96, mean 71.83) |
+| 2 Q1 heading | Kshitij | "So, question one …" |
+| 3 Start from the scoring | Kshitij | "We started with how the game is scored …" |
+| 4 Four Skills | Kshitij | "Then we looked at what the agent actually has to decide …" |
+| 5 Numbered procedure | Kshitij | "Each Skill is a short numbered procedure …" (real event-choice text; stays up for the window and Boundary sentences) |
+| 6 Q2 heading | Kshitij | "Question two …" |
+| 7 Decided late | Kshitij | "The big one came from our Round 1 runs …" |
+| 8 Three tries | Kshitij | "Getting the agent to actually use it took three tries …" (real git diff of 15f8be2) |
+| 9 Replay: watch the note | Kshitij | "Here are the real notes …", then the replay clip (`make replay`, v5.4-A, months 3 to 6, about 30 s, event and option text cropped or blurred) |
+| 10 Tried and dropped | Kshitij | "We tried more than we kept …" |
+| 11 Judged on the average | Kshitij | "We only kept a change when the average …" (stays up for the hand-off line) |
+| 12 Q3 heading | Rutvi | "Hi, I'm Rutvi, also from PHP Security …" |
+| 13 Every call carries the history | Rutvi | "One thing you notice quickly on this platform …" (real token chart) |
+| 14 A script fixes the wrong moment | Rutvi | "We did try a script …" |
+| 15 Q4 heading | Rutvi | "Question four …" |
+| 16 Options by kind | Rutvi | "Nothing in the Skills knows a specific event …" (real cue-table row) |
+| 17 Window from the run | Rutvi | "The window works the same way …" |
+| 18 Q5 heading | Rutvi | "And the last question …" |
+| 19 Followed and dropped | Rutvi | "The clearest lesson this round …" |
+| 20 Close | Rutvi | "That's our Round 2 agent …" |
 
 ## OBS setup (Fedora)
 
@@ -70,12 +70,12 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 presentation.mp4
 
 Watch the result once from start to end: both parts present, Part 1 first, audio clear, slides readable, no camera over any text.
 
-Then follow the Round 1 checklist in `MORNING.md`:
+Then, in the Round 2 package worktree (`~/TechArena-wt/round2-package`, branch `round2-package`):
 
-1. Copy it into the submission: `cp presentation.mp4 ~/TechArena/solution/presentation.mp4`.
-2. Check that nothing else changed: `cd ~/TechArena && git diff --stat round1 -- solution` must print nothing.
-3. Validate: `cd ~/TechArena/vendor/techarena-career-sim && uv run python -m career_sim_runner validate --submission /home/kxitiz/TechArena/solution` must print `overall_ok=True`.
-4. Zip, unzip-check, and upload by 22:00, as in `MORNING.md`.
+1. Copy it into the submission: `cp presentation.mp4 ~/TechArena-wt/round2-package/solution/presentation.mp4`.
+2. Check that the Skills are unchanged: `cd ~/TechArena-wt/round2-package && git diff --stat round2-final -- solution/skills` must print nothing.
+3. Validate: `cd ~/TechArena/vendor/techarena-career-sim && uv run python -m career_sim_runner validate --submission /home/kxitiz/TechArena-wt/round2-package/solution` must print `overall_ok=True`.
+4. Zip, unzip-check, and upload before the Round 2 deadline.
 
 ## Editing the slides
 
@@ -87,4 +87,4 @@ python3 docs/video/source/build.py           # all slides, or e.g. "build.py 7 1
 python3 tools/devtext_scan.py docs/video     # must say clean
 ```
 
-`build.py` renders each slide with headless Chrome and checks it in the browser for overflow, clipped text, text below 28 px and anything inside the webcam area; it exits non-zero on a problem. Content rules: no event titles, story or option text, or quotes from game logs; no game-internal values (stat limits, effect sizes, thresholds, months of specific events). Our own aggregate results are allowed, labelled as development results.
+`build.py` renders each slide with headless Chrome and checks it in the browser for overflow, clipped text, text below 28 px and anything inside the webcam area; it exits non-zero on a problem. Content rules: no event titles, story or option text, or quotes from game logs; no game-internal values (stat limits, effect sizes, thresholds, months of specific events). Our own aggregate results are allowed, labelled as development results. The real panels (Skill text, the git diff, agent notes, charts) are re-rendered from real files and logs; the chart data and its source are in `source/assets/data.json`, with agent notes masked (stat values ▒, story reasons ⋯).
