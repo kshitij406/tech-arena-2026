@@ -226,3 +226,13 @@ Other quarter ends with signal `none`/`low` took the normal plans (for example M
 - 22 notes dropped the `L<level>` field (schema slip, as in earlier games).
 
 One Haiku game with different event draws; the score is in the range of the v5.2 Haiku games (63.8 and above). It shows fix B working on this model; whether DeepSeek needs it is open until a paid run's notes are checked the same way.
+
+## Documentation pass (Rutvi, 28 Oct, branch `rutvi/round2-docs`)
+
+Branch from `rutvi/round2-v5-risk-fixes` (`b9073c8`); Skills unchanged. The design docs had not been updated for v5.1/v5.2 (pre-review window, boundary cue, `win` note field), so they no longer matched the Skills; the expert review reads them together with the Skills and credits consistency.
+
+- **`skills_design.md`** (`3339c72`): rewritten to match the Skills rule for rule: risk-first mode check, Network low, pre-review window, boundary cue, note window field with its arithmetic, Energy order with risk evidence above the deadline top-up, month-12 limits; new "two design choices" section (numbered steps; conditions written where used); worked example rechecked against the current rules, plus the high-signal variant.
+- **`decision_report.md`** (`7aae403`): new section 3 "What the logs taught us" (table: what the logs showed → what we changed, from the Round 1 test games to fixes A–C); "Why there are no scripts" with the planner-script test as evidence (video question 3); section 5 adds G1–G5 as generality points (question 4); new section 6 "what Skills add and where they fall short" with our test-game examples (question 5). The Round 1 sentence "this version completed every run" is not carried over (it described v4.1). No dev numbers, event text or month schedules beyond the published calendar and the month-12 limit.
+- **`README.md`** (`a325009`): risk-first turn, event-choice line, evidence behind "no scripts", the new report sections. A second commit credits Rutvi Patel by full name in the team line.
+
+Checks: dev-text scan clean (1,455 dev texts, 167 titles: the 21 bot games and 2 Haiku games on Rutvi's Mac plus main's local records); pre-play check passes; every rule named in the docs found in the Skill it is attributed to. Words: skills_design 2,010 → 2,429, decision_report 1,918 → 3,107 (the design docs are not loaded by the agent, so no token cost). Open: the video script (`VIDEO_SCRIPT.md`, main) still describes v4.1.
