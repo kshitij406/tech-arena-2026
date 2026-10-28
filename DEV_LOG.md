@@ -14,6 +14,7 @@ Every version change, the log evidence behind it, and the result. Input for the 
 | 2026-10-28 | v6-B (v6.2, `a6a96b3`, queue run): watchdog abort at M12, projected 2.19M tokens/month over the 2.0M limit | 7,115,801 | 0.37 (list-price upper bound, as above) | 17.12 |
 | 2026-10-28 | v6-A2 (v6.2, `a6a96b3`, queue run, 2.5M limit): watchdog abort at M12, projected cost USD 5.78 at list price | 6,666,887 | 0.35 (list-price upper bound) | 17.47 |
 | 2026-10-28 | v5.4-B (v5.4, `15f8be2`, queue run) | 74,978,611 | 2.23 (runner-reported; 3.82 at list price) | 19.70 |
+| 2026-10-28 | v6-C (v6.2, `a6a96b3`, queue run, 2.5M / USD 6.50 limits) | 67,857,218 | 2.01 (runner-reported; 3.46 at list price) | 21.71 |
 
 Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-flash USD 0.05/M input, 0.45/M output. Estimate before measuring: about USD 2 to 3 per full run.
 
@@ -28,6 +29,7 @@ Budget: USD 50 total. Price basis (OpenRouter list, 2026-10-26): deepseek-v4-fla
 | v6.2 (a6a96b3) | 2026-10-28 | v6-B: same build | aborted at M12 | n/a | n/a | watchdog: projected 2.19M tokens/month (limit 2.0M); 2.44M with the slope fix, as v6 context grows about 35% faster per call than v5.4 | 7.1M at M12 | USD 0.37 (upper bound) |
 | v6.2 (a6a96b3) | 2026-10-28 | v6-A2: rerun of v6-A, token limit 2.5M | aborted at M12; still L1 (M6 C, M12 C, no promotion) | n/a | n/a | watchdog: projected cost USD 5.78 (limit USD 5). The 21-call slope window held a one-off +22k step at call 91 (also +21k at call 68), so the slope read 1,849 per call against 734 over the whole run (USD 3.46 projected at that rate) | 6.7M at M12 | USD 0.35 (upper bound) |
 | v5.4 (15f8be2) | 2026-10-28 | v5.4-B: second run of v5.4, no change | 48 (completed) | 76.88 | level 18.0, wealth 9.88, health & dignity 15.0, skill 15.0, risk 10.0, network 9.0 | none; final level L6 (promotions M6, M12, M18, M36, M48) | 1,562,054 (token score 57.5) | USD 2.23 |
+| v6.2 (a6a96b3) | 2026-10-28 | v6-C: first full v6 run | 48 (completed) | 59.48 | level 12.0, wealth 5.1, health & dignity 15.0, skill 11.37, risk 10.0, network 6.0 | none; missed M6 (S7: three window choices cost Skill) and M12 (O2, N lost to window refusals); L4 (M18, M24, M36) | 1,413,692 (token score 63.5) | USD 2.01 |
 
 ## Versions
 
