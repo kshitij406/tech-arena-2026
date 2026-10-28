@@ -15,6 +15,7 @@ import signal
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,6 +27,9 @@ CODES = {"Network maintenance": "NM", "Prepare report materials": "PR", "Health 
 PRICE_IN, PRICE_OUT = 0.05e-6, 0.45e-6
 MAX_TOKENS_PER_MONTH = 2.0e6
 MAX_COST_USD = 5.0
+# loop rules (Kshitij, 28 Oct): v5.4-C was cut at M34 by 3 observes in 22 s; only real loops count now
+MAX_OBS_RUN = 8
+NO_ACTION_MINUTES = 10
 USAGE_RE = re.compile(r"'input_tokens': (\d+), 'output_tokens': (\d+)")
 
 
@@ -55,7 +59,7 @@ def usage(log: Path) -> tuple[list[int], list[int]]:
 
 def behaviour(folder: Path) -> dict:
     s = {"month": 0, "new_game": 0, "actions": 0, "errors": 0, "err_run": 0, "max_err_run": 0,
-         "obs_run": 0, "max_obs_run": 0, "turn_ends_before_12": 0, "grades": [],
+         "obs_run": 0, "max_obs_run": 0, "turn_ends_before_12": 0, "grades": [], "first_ts": None, "last_action_ts": None,
          "quarters": {}}  # month -> planner calls, printed ENERGY codes, Energy bought, main action taken
     prev, last_obs, pending = None, None, {}
     for path in folder.glob("events-*.jsonl"):
@@ -64,6 +68,9 @@ def behaviour(folder: Path) -> dict:
             if "delta_kind" in (rec.get("payload") or {}):
                 continue
             kind = rec.get("kind")
+            ts = datetime.fromisoformat(rec["ts"]).timestamp() if rec.get("ts") else None
+            if s["first_ts"] is None:
+                s["first_ts"] = ts
             if kind == "frame_final" and prev != "frame_final" and s["month"] < 12:
                 s["turn_ends_before_12"] += 1
             prev = kind
@@ -74,6 +81,7 @@ def behaviour(folder: Path) -> dict:
                     s["new_game"] += 1
                 if name.endswith("take_action"):
                     s["actions"] += 1
+                    s["last_action_ts"] = ts or s["last_action_ts"]
                     if last_obs is not None and phase_of(last_obs) in ("energy", "main"):
                         q = s["quarters"].setdefault(last_obs["current_state"]["time"]["current_month"],
                                                      {"planner": 0, "printed": None, "bought": [], "main": False})
@@ -133,7 +141,7 @@ def planner_problem(b: dict, months: list[int]) -> str | None:
 
 
 def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: list[int] | None = None,
-          stop_after_review: bool = False) -> str | None:
+          stop_after_review: bool = False, now: float | None = None) -> str | None:
     b = behaviour(folder)
     if stop_after_review and b["grades"]:
         return f"stop after review: first grade {b['grades'][0][1]} at M{b['grades'][0][0]}"
@@ -149,8 +157,11 @@ def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: lis
         return "5 take_action errors in a row"
     if b["actions"] >= 20 and b["errors"] > 0.1 * b["actions"]:
         return f"take_action errors {b['errors']} of {b['actions']}"
-    if b["max_obs_run"] >= 3:
+    if b["max_obs_run"] >= MAX_OBS_RUN:
         return f"{b['max_obs_run']} consecutive observe calls"
+    since = b["last_action_ts"] or b["first_ts"]
+    if since is not None and (now if now is not None else time.time()) - since > NO_ACTION_MINUTES * 60:
+        return f"no action for {NO_ACTION_MINUTES} minutes"
     if b["turn_ends_before_12"] > 3:
         return f"{b['turn_ends_before_12']} turn ends before month 12"
     if b["actions"] >= 20 and n / b["actions"] > 3:
