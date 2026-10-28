@@ -53,6 +53,7 @@ QUEUE=(
   "v6-A2 v6 a6a96b3 tpm2.5"   # v6-A rerun; v6 context grows ~35% faster per call (note fields), limit 2.5M for v6 only
   "v5.4-B v5.4 15f8be2"   # Kshitij 28 Oct: no gate
   "v6-C v6 a6a96b3 tpm2.5,gate"   # only if v5.4-B ended before GATE_BY
+  "v5.4-C v5.4 15f8be2"   # Kshitij 28 Oct ~15:20: third v5.4 run (Round 2 final, tag round2-final); default limits 2.0M, USD 5
 )
 GATE_BY="2026-10-28T15:30:00Z"
 mkdir -p "$LOGDIR"
