@@ -9,7 +9,7 @@ At each quarter end you get 3 Energy (unused Energy is lost), then one optional 
 
 ## Step 1: mode check
 
-Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; risk signal `high` or `crit`, or an incident inside the caution window; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
+Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network low; risk signal `high` or `crit`, or an incident inside the caution window; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, promotions so far, and **warned**: look back at your notes since the last quarter end; if any shows `high` or `crit`, write `warned` in this quarter's notes and apply Energy rule 2.
 
 ## Step 2: read the options
 
@@ -61,20 +61,19 @@ Hard rules:
 
 Notes on the main action:
 - A key project adds to all three growth stats, and promotion weighs all three. Do the Output push with the 1-point Energy actions, not by swapping the main action.
-- Use another main action only when its shown effects clearly fix the stat behind REC better (for example Apply for rotation when Skill has fallen far behind).
+- Use another main action only when its shown effects clearly fix the stat behind REC better.
 - Check every main action's shown effects for HiddenRisk before taking it.
-- Taking no main action wastes the quarter.
 
 ## Step 6: record
 
-1. Every quarterly note uses the run-loop schema. Put the quarter plan in its reason field, for example `… | E:PR,NM,HR main:KeyProj`.
+1. Put the quarter plan in the note's reason field, for example `… | E:PR,NM,HR main:KeyProj`.
 2. At the next quarter end, compare stats with that note. If an action did not do what it showed, add ` | L: <action> <effect>`.
 
 ## Across the 48 months
 
 1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, and aim to be promoted early.
 2. **After a D grade**: treat the next review as survival-critical (our policy; `state-assessment` Step 5).
-3. **Middle years**: each review is a deadline. Grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
+3. **Middle years**: grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
 4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
 5. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
 
