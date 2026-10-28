@@ -1,6 +1,6 @@
 # php-career-survival
 
-Team **PHP Security** (Kshitij Jha, Rutvi). Huawei TechArena UK 2026, Career Survival Agent track. JiuwenSwarm `0.2.4b3`, single-agent mode (`"mode": "agent"`), designated model `deepseek-v4-flash`.
+Team **PHP Security** (Kshitij Jha, Rutvi Patel). Huawei TechArena UK 2026, Career Survival Agent track. JiuwenSwarm `0.2.4b3`, single-agent mode (`"mode": "agent"`), designated model `deepseek-v4-flash`.
 
 ## Approach
 
