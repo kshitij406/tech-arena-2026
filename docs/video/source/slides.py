@@ -129,7 +129,7 @@ SLIDES = [
   <div class="tile"><b>48</b><span>months, one agent</span></div>
   <div class="tile"><b>4</b><span>Skills</span></div>
   <div class="tile"><b>5</b><span>official game tools</span></div>
-  <div class="tile wide"><b>65.66 · 76.88 · mean 71.27</b><span>our local paid runs, not official scores · Round 1 version: mean 65.4</span></div>
+  <div class="tile wide"><b>65.66 · 76.88 · 72.96 · mean 71.83</b><span>our local paid runs, not official scores · Round 1 version: mean 65.4</span></div>
 </div>
 """},
     # 2

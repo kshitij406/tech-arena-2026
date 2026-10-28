@@ -16,7 +16,7 @@ Two separately recorded parts, stitched in this order. **Part 1: Kshitij** (open
 
 ### Opening (about 40 s)
 
-[SLIDE 1] Hi, I'm Kshitij, and together with Rutvi I make up team PHP Security. We built a JiuwenSwarm agent, in single-agent mode, that plays the whole 48-month career game using four Skills. This is our Round 2 version, v5.4. On our own local paid runs, so not official scores, it's scored 65.66 and 76.88, a mean of 71.27. Our Round 1 version averaged 65.4 on the same setup. I'll take you through how we designed it and what changed this round, and then Rutvi takes over.
+[SLIDE 1] Hi, I'm Kshitij, and together with Rutvi I make up team PHP Security. We built a JiuwenSwarm agent, in single-agent mode, that plays the whole 48-month career game using four Skills. This is our Round 2 version, v5.4. On our own local paid runs, so not official scores, it's scored 65.66, 76.88 and 72.96, a mean of 71.83. Our Round 1 version averaged 65.4 on the same setup. I'll take you through how we designed it and what changed this round, and then Rutvi takes over.
 
 ### Question 1: How we thought about designing the Skills (about 105 s)
 
@@ -81,7 +81,7 @@ Two separately recorded parts, stitched in this order. **Part 1: Kshitij** (open
 ## Before recording
 
 1. Every claim was checked against the v5.4 Skills (`15f8be2`) and `solution/design/` on 28 October; re-check only if the Skills change.
-2. The numbers are final: two completed v5.4 runs, 65.66 and 76.88, mean 71.27, said as our local paid runs, not official scores. (A third run, v5.4-C, was stopped by our own watchdog at month 34 and has no score.)
+2. The numbers are final: three completed v5.4 runs, 65.66, 76.88 and 72.96, mean 71.83, said as our local paid runs, not official scores. (Another run, v5.4-C, was stopped by our own watchdog at month 34 and has no score.)
 3. Record the replay clip with `make replay` on run v5.4-A, months 3 to 6, cropped so no event or option text shows.
 4. Read each part aloud with a timer: Part 1 at most about 5 minutes 40 including the clip, Part 2 at most about 4 minutes 5 (9 minutes 45 together; 10 minutes is the hard limit). If over, trim the effects sentences on slide 16 first, then the scoring paragraph on slide 3.
 5. Stitch Part 1 then Part 2, check the total is under 10 minutes, export as `presentation.mp4`, and put it in `solution/`.

@@ -12,7 +12,7 @@ Advance to the slide when you reach the words in the right-hand column.
 
 | Slide | Who | Shown from |
 | --- | --- | --- |
-| 1 Title | Kshitij | "Hi, I'm Kshitij, and together with Rutvi …" (local run scores: 65.66 and 76.88, mean 71.27) |
+| 1 Title | Kshitij | "Hi, I'm Kshitij, and together with Rutvi …" (local run scores: 65.66, 76.88 and 72.96, mean 71.83) |
 | 2 Q1 heading | Kshitij | "So, question one …" |
 | 3 Start from the scoring | Kshitij | "We started with how the game is scored …" |
 | 4 Four Skills | Kshitij | "Then we looked at what the agent actually has to decide …" |
