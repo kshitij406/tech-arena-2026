@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze_run import node_of, phase_of, result_json  # noqa: E402
+from analyze_run import GRADE_RE, node_of, phase_of, result_json  # noqa: E402
 
 CODES = {"Network maintenance": "NM", "Prepare report materials": "PR", "Health recovery": "HR",
          "Mental recovery": "MR", "Skill learning": "SL", "Defuse legacy risk": "DF"}
@@ -54,7 +54,7 @@ def usage(log: Path) -> tuple[list[int], list[int]]:
 
 def behaviour(folder: Path) -> dict:
     s = {"month": 0, "new_game": 0, "actions": 0, "errors": 0, "err_run": 0, "max_err_run": 0,
-         "obs_run": 0, "max_obs_run": 0, "turn_ends_before_12": 0,
+         "obs_run": 0, "max_obs_run": 0, "turn_ends_before_12": 0, "grades": [],
          "quarters": {}}  # month -> planner calls, printed ENERGY codes, Energy bought, main action taken
     prev, last_obs, pending = None, None, {}
     for path in folder.glob("events-*.jsonl"):
@@ -104,6 +104,7 @@ def behaviour(folder: Path) -> dict:
                     s["max_obs_run"] = max(s["max_obs_run"], s["obs_run"])
                     if data:
                         s["month"] = ((data.get("current_state") or {}).get("time") or {}).get("current_month") or s["month"]
+                        s["grades"] += [(s["month"], g) for g in GRADE_RE.findall(str(data.get("events") or ""))]
                 elif name.endswith("take_action"):
                     s["obs_run"] = 0
                     if data and data.get("success") is False and not str(data.get("error", "")).startswith("GAME OVER"):
@@ -130,8 +131,11 @@ def planner_problem(b: dict, months: list[int]) -> str | None:
     return None
 
 
-def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: list[int] | None = None) -> str | None:
+def check(folder: Path, log: Path, slope_strikes: list[int], planner_months: list[int] | None = None,
+          stop_after_review: bool = False) -> str | None:
     b = behaviour(folder)
+    if stop_after_review and b["grades"]:
+        return f"stop after review: first grade {b['grades'][0][1]} at M{b['grades'][0][0]}"
     if planner_months:
         problem = planner_problem(b, planner_months)
         if problem:
@@ -193,6 +197,7 @@ def main() -> None:
     ap.add_argument("--reason-file", type=Path, required=True)
     ap.add_argument("--stall-minutes", type=float, default=10)
     ap.add_argument("--max-tokens-per-month", type=float, default=2.0e6, help="projection abort limit (v6 runs: 2.5e6)")
+    ap.add_argument("--stop-after-review", action="store_true", help="short runs: stop once the events show the first review grade")
     ap.add_argument("--planner-check", default="", help="quarter-end months to check for scripts runs, e.g. 3,6,12")
     a = ap.parse_args()
     global MAX_TOKENS_PER_MONTH
@@ -206,7 +211,8 @@ def main() -> None:
         calls = len(usage(a.jiuwen_log)[0])
         if calls != last_calls:
             last_calls, last_change = calls, time.time()
-        reason = check(folder, a.jiuwen_log, strikes, [int(x) for x in a.planner_check.split(",") if x])
+        reason = check(folder, a.jiuwen_log, strikes, [int(x) for x in a.planner_check.split(",") if x],
+                       a.stop_after_review)
         if reason is None and time.time() - last_change > a.stall_minutes * 60:
             reason = f"no model call for {a.stall_minutes:.0f} minutes"
         if reason:
