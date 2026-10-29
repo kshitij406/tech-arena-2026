@@ -1,15 +1,15 @@
-gen,child,run,score,months,ending,tokens,minutes,session_id,notes
-0,baseline,1,44.38,42,trust crisis: second major blow-up (C B B B B B B; L4 by M30),194230,15.9,db2422d7a0a04bea88307d245982f1bd,parallel with run 2
-0,baseline,2,24.73,24,dismissed second weak review (C C D D; no promotion),118661,8.9,153a99a1483c42c9b5600f6eb531f9af,parallel with run 1
-1,c03,1,27.34,24,Dismissed for capability: a second weak half-year review (GAME OVER at month 24; alive false; failed true) (C C D C; 0 promos),97324,8.5,b927d769153149b5ac1902d5f23c393b,
-1,c02,1,59.42,48,Completed the 48-month simulation. (C C B B B A A A; 4 promos),203444,11.4,c0d3c79281dd468cb3550ca5faaf69ad,
-1,c04,1,66.13,48,Completed the 48-month simulation. (C C B B B A A A; 4 promos),181925,16.4,7962e3077d224db09c11cde385bd2569,
-1,c01,1,67.61,48,Completed the 48-month simulation. (C B B B B A A A; 4 promos),179443,17.2,6aa1e6644f2f4b258e54f8d8509bf9b8,
-1,c06,1,20.23,24,Dismissed for capability: a second weak half-year review (GAME OVER at M24). HR walked the player out. (C C D D; 0 promos),119692,8.9,fda144411eae459eae86d280693d0c55,
-1,baseline,3,23.48,24,Dismissed for capability: a second weak half-year review (M24). HR walked the player out. (C C D D; 0 promos),125121,9.0,58227210efdd4a1caa04fb156aeddbb6,control
-1,c05,1,66.55,48,GAME OVER: Completed the 48-month simulation. (C B B C B B A B; 4 promos),227992,17.8,185a83680910449d854d234a86965759,
-1,c02,2,73.28,48,Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C B B B A A A A; 4 promos),233829,18.4,5623f0a026c04b2790f8c76c89e80df2,
-1,c05,2,21.65,11,Broke: months with an empty wallet (GAME OVER at month 11; outcome eliminated; completed false) (C; 0 promos),66718,4.2,1508fb923c2d444199408ffed75e189e,
-1,c04,2,69.19,48,Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C C B B B A A B; 4 promos),228691,,35ceab36beef471a9876adf92c3503f3,resumed-after-limit
-1,c01,2,53.55,48,Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C C B B B B B; 3 promos),225518,,d0349a1f3b554b2cac00f26b503aec0c,resumed-after-limit
-1,c03,2,71.07,48,GAME OVER: Completed the 48-month simulation. (C B B B A A A B; 4 promos),222859,,1d931ca851344ca09a8a716c5bab70d8,resumed-after-limit
+"gen","child","run","score","months","ending","tokens","minutes","session_id","notes"
+0,"baseline",1,44.38,42,"trust crisis: second major blow-up (C B B B B B B, L4 by M30)",194230,15.9,"db2422d7a0a04bea88307d245982f1bd","parallel with run 2"
+0,"baseline",2,24.73,24,"dismissed second weak review (C C D D, no promotion)",118661,8.9,"153a99a1483c42c9b5600f6eb531f9af","parallel with run 1"
+1,"c03",1,27.34,24,"Dismissed for capability: a second weak half-year review (GAME OVER at month 24, alive false, failed true) (C C D C, 0 promos)",97324,8.5,"b927d769153149b5ac1902d5f23c393b",""
+1,"c02",1,59.42,48,"Completed the 48-month simulation. (C C B B B A A A, 4 promos)",203444,11.4,"c0d3c79281dd468cb3550ca5faaf69ad",""
+1,"c04",1,66.13,48,"Completed the 48-month simulation. (C C B B B A A A, 4 promos)",181925,16.4,"7962e3077d224db09c11cde385bd2569",""
+1,"c01",1,67.61,48,"Completed the 48-month simulation. (C B B B B A A A, 4 promos)",179443,17.2,"6aa1e6644f2f4b258e54f8d8509bf9b8",""
+1,"c06",1,20.23,24,"Dismissed for capability: a second weak half-year review (GAME OVER at M24). HR walked the player out. (C C D D, 0 promos)",119692,8.9,"fda144411eae459eae86d280693d0c55",""
+1,"baseline",3,23.48,24,"Dismissed for capability: a second weak half-year review (M24). HR walked the player out. (C C D D, 0 promos)",125121,9.0,"58227210efdd4a1caa04fb156aeddbb6","control"
+1,"c05",1,66.55,48,"GAME OVER: Completed the 48-month simulation. (C B B C B B A B, 4 promos)",227992,17.8,"185a83680910449d854d234a86965759",""
+1,"c02",2,73.28,48,"Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C B B B A A A A, 4 promos)",233829,18.4,"5623f0a026c04b2790f8c76c89e80df2",""
+1,"c05",2,21.65,11,"Broke: months with an empty wallet (GAME OVER at month 11, outcome eliminated, completed false) (C, 0 promos)",66718,4.2,"1508fb923c2d444199408ffed75e189e",""
+1,"c04",2,69.19,48,"Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C C B B B A A B, 4 promos)",228691,"","35ceab36beef471a9876adf92c3503f3","resumed-after-limit"
+1,"c01",2,53.55,48,"Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C C B B B B B, 3 promos)",225518,"","d0349a1f3b554b2cac00f26b503aec0c","resumed-after-limit"
+1,"c03",2,71.07,48,"GAME OVER: Completed the 48-month simulation. (C B B B A A A B, 4 promos)",222859,"","1d931ca851344ca09a8a716c5bab70d8","resumed-after-limit"

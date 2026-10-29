@@ -25,9 +25,9 @@ for line in Path(path).read_text().splitlines():
 if res is None:
     sys.exit("no result JSON found")
 grades = " ".join(g.split()[-1] for g in res.get("grades") or [])
-ending = f'{res.get("ending_reason", "")} ({grades}; {len(res.get("promotions") or [])} promos)'.replace(",", ";")
-row = [gen, child, run, res.get("quantitative_score"), res.get("months_survived"), ending,
-       tokens, minutes, res.get("session_id"), notes]
-with open(Path(__file__).resolve().parents[2] / "evolution/results.csv", "a", newline="") as f:
-    csv.writer(f).writerow(row)
+ending = f'{res.get("ending_reason", "")} ({grades}; {len(res.get("promotions") or [])} promos)'
+row = [int(gen), child, int(run), res.get("quantitative_score"), res.get("months_survived"), ending,
+       int(tokens) if tokens else "", float(minutes) if minutes else "", res.get("session_id"), notes]
+with open(Path(__file__).resolve().parents[2] / "evolution/results.csv", "a", newline="") as f:  # LF only, quoted text
+    csv.writer(f, lineterminator="\n", quoting=csv.QUOTE_NONNUMERIC).writerow(row)
 print(row)
