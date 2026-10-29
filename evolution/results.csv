@@ -7,3 +7,4 @@ gen,child,run,score,months,ending,tokens,minutes,session_id,notes
 1,c01,1,67.61,48,Completed the 48-month simulation. (C B B B B A A A; 4 promos),179443,17.2,6aa1e6644f2f4b258e54f8d8509bf9b8,
 1,c06,1,20.23,24,Dismissed for capability: a second weak half-year review (GAME OVER at M24). HR walked the player out. (C C D D; 0 promos),119692,8.9,fda144411eae459eae86d280693d0c55,
 1,baseline,3,23.48,24,Dismissed for capability: a second weak half-year review (M24). HR walked the player out. (C C D D; 0 promos),125121,9.0,58227210efdd4a1caa04fb156aeddbb6,control
+1,c05,1,66.55,48,GAME OVER: Completed the 48-month simulation. (C B B C B B A B; 4 promos),227992,17.8,185a83680910449d854d234a86965759,
