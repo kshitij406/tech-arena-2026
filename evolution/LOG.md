@@ -17,3 +17,13 @@ Fitness = mean `quantitative_score`.
 - `.mcp.json` replaced its machine-specific path with `tools/mcp_server.sh` (repo-relative,
   bootstraps vendor/ if missing). Stdio probe lists the five tools.
 - MCP servers and agent types load at session start: session restart needed before baseline.
+
+## 2026-10-29 gen00 baseline (v4.1, 2 parallel full games, one context each)
+| run | score | months | ending | grades | promos | subagent tokens | min | tool calls |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 44.38 | 42 | second major blow-up | C B B B B B B | M6, M12, M30 (L4) | 194k | 15.9 | 345 |
+| 2 | 24.73 | 24 | dismissed, second weak review | C C D D | none | 119k | 8.9 | 198 |
+Mean 34.6, std 13.9. Both games ran in parallel without interference (distinct session ids).
+`quantitative_score` is in the game-end payload the player reads (ending_score).
+Failure modes: (1) hidden risk piling up after promotions, signal high/crit ignored long enough
+for a second blow-up; (2) never promoted at entry level, Output/Network stuck low.
