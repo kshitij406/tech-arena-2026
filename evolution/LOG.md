@@ -37,3 +37,4 @@ Read to that folder (the real JiuwenSwarm agent also reads its Skill files). Tag
 - The guard hook denies SubagentHandback for career-player, so players cannot hand back;
   `tools/evolution/result.py` reads the result JSON from the player's own transcript instead
   (editing the hook was refused as self-modification). Launch prompts tell players not to retry it.
+- 13:20 UTC: 5-hour plan limit hit with c01/c03/c04 run 2 in progress (infra, not scored); resumed the same agents after the 15:20 reset. c05 run 2 ended genuinely (broke at M11).
