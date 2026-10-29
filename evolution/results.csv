@@ -3,3 +3,4 @@ gen,child,run,score,months,ending,tokens,minutes,session_id,notes
 0,baseline,2,24.73,24,dismissed second weak review (C C D D; no promotion),118661,8.9,153a99a1483c42c9b5600f6eb531f9af,parallel with run 1
 1,c03,1,27.34,24,Dismissed for capability: a second weak half-year review (GAME OVER at month 24; alive false; failed true) (C C D C; 0 promos),97324,8.5,b927d769153149b5ac1902d5f23c393b,
 1,c02,1,59.42,48,Completed the 48-month simulation. (C C B B B A A A; 4 promos),203444,11.4,c0d3c79281dd468cb3550ca5faaf69ad,
+1,c04,1,66.13,48,Completed the 48-month simulation. (C C B B B A A A; 4 promos),181925,16.4,7962e3077d224db09c11cde385bd2569,
