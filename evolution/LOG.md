@@ -62,3 +62,4 @@ Proceeding with gen03 (Rutvi's go-ahead).
 - Method: gen03 c01 and c04 redrafted before any run to target the end state of completed games
   (final-year plan; permissive high-intensity work). Ranking adds a secondary metric, mean over
   48-month runs only, which is closer to DeepSeek (whose runs complete); fitness stays the overall mean.
+- gen03-c02 dropped after 2 runs (29.0, 31.3; both blow-ups at M24): far below both elites, run 3 reallocated.
