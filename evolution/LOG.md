@@ -53,3 +53,9 @@ Checkpoint g02-best = g01-c04 (checkpoints/g02-best). Paused for Rutvi's DeepSee
 gen03 children (4, built on g01-c04; see gen03/c0N/NOTES.md) were committed together with the
 checkpoint commit a64288a by mistake; not yet run.
 Local tags (proxy refuses tag pushes): gen-00 adf9f2d, gen-01 8342634, gen-02 a2c0afb, checkpoint-g02 a64288a.
+
+## Checkpoint g02 DeepSeek check (Rutvi)
+g01-c04 on deepseek-v4-flash / JiuwenSwarm 0.2.4b3: 71 (1 run). v5.4 on DeepSeek: 71.8 (mean of 3, DEV_LOG).
+Haiku: 68.3 vs 30.9. Divergence > 10 points for the baseline: Haiku's M24-dismissal failure mode does not
+appear on DeepSeek, so Haiku gains on that mode do not transfer. Goal from here: beat 71 on DeepSeek.
+Proceeding with gen03 (Rutvi's go-ahead).
