@@ -8,3 +8,4 @@ gen,child,run,score,months,ending,tokens,minutes,session_id,notes
 1,c06,1,20.23,24,Dismissed for capability: a second weak half-year review (GAME OVER at M24). HR walked the player out. (C C D D; 0 promos),119692,8.9,fda144411eae459eae86d280693d0c55,
 1,baseline,3,23.48,24,Dismissed for capability: a second weak half-year review (M24). HR walked the player out. (C C D D; 0 promos),125121,9.0,58227210efdd4a1caa04fb156aeddbb6,control
 1,c05,1,66.55,48,GAME OVER: Completed the 48-month simulation. (C B B C B B A B; 4 promos),227992,17.8,185a83680910449d854d234a86965759,
+1,c02,2,73.28,48,Completed the 48-month simulation (GAME OVER: Completed the 48-month simulation.) (C B B B A A A A; 4 promos),233829,18.4,5623f0a026c04b2790f8c76c89e80df2,
