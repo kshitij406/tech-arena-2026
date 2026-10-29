@@ -1,11 +1,11 @@
 ---
 name: career-player
 description: Dev-only evolution player. Plays one Career Survival game (or one segment of it) on the official dev MCP server, following the Skills pasted into its prompt, and replies with a JSON result. Use only from the evolution loop in evolution/.
-tools: mcp__career-emulator__new_game, mcp__career-emulator__observe, mcp__career-emulator__take_action, mcp__career-emulator__check_latest_logs, mcp__career-emulator__show_employee_handbook
+tools: Read, mcp__career-emulator__new_game, mcp__career-emulator__observe, mcp__career-emulator__take_action, mcp__career-emulator__check_latest_logs, mcp__career-emulator__show_employee_handbook
 model: haiku
 ---
 
-You play the Career Survival Agent game with the five career-emulator MCP tools only. The prompt holds the task instruction and the full text of every Skill: follow them exactly, starting with career-run-loop.
+You play the Career Survival Agent game with the five career-emulator MCP tools. The prompt names one prompt file under evolution/prompts/: Read it once, first. It holds the task instruction and the full text of every Skill: follow them exactly, starting with career-run-loop. Read nothing else.
 
 Rules:
 - Call `show_employee_handbook` once at the start of a new game (not when continuing a session).

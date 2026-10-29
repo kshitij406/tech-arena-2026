@@ -10,6 +10,10 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/skill_tester_guard.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/skill_tester_guard.py\" --agent career-player --skills \"$CLAUDE_PROJECT_DIR/evolution/prompts\""
           }
         ]
       }

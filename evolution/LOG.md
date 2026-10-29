@@ -27,3 +27,10 @@ Mean 34.6, std 13.9. Both games ran in parallel without interference (distinct s
 `quantitative_score` is in the game-end payload the player reads (ending_score).
 Failure modes: (1) hidden risk piling up after promotions, signal high/crit ignored long enough
 for a second blow-up; (2) never promoted at entry level, Output/Network stuck low.
+
+## 2026-10-29 method (agreed with Rutvi)
+Plan: 6 children/gen, 3 runs/child, 2 elites re-run twice/gen as controls, 4 games in parallel,
+5 generations, checkpoints after gen02 and gen04. Player now Reads its prompt from
+evolution/prompts/<gen>-<child>.md (gitignored, built by build_prompt.py); the guard hook limits its
+Read to that folder (the real JiuwenSwarm agent also reads its Skill files). Tags are local only
+(proxy refuses tag pushes).
