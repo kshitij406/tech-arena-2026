@@ -46,3 +46,10 @@ each generation is 4 new children x 3 runs + 2 elites x 2 control runs (16 games
 - ~17:40 UTC: plan limit hit again (resets 20:30 UTC) with gen02 c01 r3, c02 r3, c03 r2, c04 r2 in progress; to be resumed, not re-scored.
 - Note (20:45 UTC, Rutvi asked to use v5.4): every run already uses v5.4. solution/skills is the v5.4
   freeze and v5.4's quarterly-plan is byte-identical to v4.1, so "baseline v4.1" = v5.4 as submitted.
+
+## 2026-10-29 gen02 done, checkpoint g02 (21:30 UTC)
+Parents g01-c04 (68.3, n=5) and g01-c01 (64.1, n=6); every gen02 crossover scored lower (best 54.5). Summary: gen02/SUMMARY.md.
+Checkpoint g02-best = g01-c04 (checkpoints/g02-best). Paused for Rutvi's DeepSeek check.
+gen03 children (4, built on g01-c04; see gen03/c0N/NOTES.md) were committed together with the
+checkpoint commit a64288a by mistake; not yet run.
+Local tags (proxy refuses tag pushes): gen-00 adf9f2d, gen-01 8342634, gen-02 a2c0afb, checkpoint-g02 a64288a.
