@@ -38,3 +38,8 @@ Read to that folder (the real JiuwenSwarm agent also reads its Skill files). Tag
   `tools/evolution/result.py` reads the result JSON from the player's own transcript instead
   (editing the hook was refused as self-modification). Launch prompts tell players not to retry it.
 - 13:20 UTC: 5-hour plan limit hit with c01/c03/c04 run 2 in progress (infra, not scored); resumed the same agents after the 15:20 reset. c05 run 2 ended genuinely (broke at M11).
+
+## 2026-10-29 gen01 done (16:30 UTC)
+Parents c04 (68.7, n=3) and c01 (65.4, n=4); v4.1 control 30.9 (n=3). Summary: gen01/SUMMARY.md. Tag gen-01 (local).
+Method change: the plan limit cut the first window after ~13 games (~2.5M Haiku tokens), so from gen02
+each generation is 4 new children x 3 runs + 2 elites x 2 control runs (16 games) instead of 22.
