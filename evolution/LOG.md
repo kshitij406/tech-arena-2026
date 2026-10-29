@@ -63,3 +63,4 @@ Proceeding with gen03 (Rutvi's go-ahead).
   (final-year plan; permissive high-intensity work). Ranking adds a secondary metric, mean over
   48-month runs only, which is closer to DeepSeek (whose runs complete); fitness stays the overall mean.
 - gen03-c02 dropped after 2 runs (29.0, 31.3; both blow-ups at M24): far below both elites, run 3 reallocated.
+- gen03-c03 dropped after 2 runs (50.0, 22.7): even its completed run is far below g01-c04; run 3 reallocated to c04.
