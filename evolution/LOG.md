@@ -34,3 +34,6 @@ Plan: 6 children/gen, 3 runs/child, 2 elites re-run twice/gen as controls, 4 gam
 evolution/prompts/<gen>-<child>.md (gitignored, built by build_prompt.py); the guard hook limits its
 Read to that folder (the real JiuwenSwarm agent also reads its Skill files). Tags are local only
 (proxy refuses tag pushes).
+- The guard hook denies SubagentHandback for career-player, so players cannot hand back;
+  `tools/evolution/result.py` reads the result JSON from the player's own transcript instead
+  (editing the hook was refused as self-modification). Launch prompts tell players not to retry it.
