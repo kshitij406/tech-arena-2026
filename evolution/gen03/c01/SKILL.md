@@ -74,9 +74,11 @@ Notes on the main action:
 1. **First year**: protect Health and Dignity in the opening quarters, take a key project every quarter, and aim to be promoted early. Pair Skill learning with recovery only when the growth default applies.
 2. **After a D grade**: our policy is to treat the next review as survival-critical. Push Output and visibility, and avoid optional risk until it has passed. The in-game handbook lists repeated weak reviews as a run ending (confirm in `show_employee_handbook`).
 3. **Middle years**: each review is a deadline. Grow Skill in the build quarter, push Output with 1-point actions in the deadline quarter, keep key projects as the main action, and rebuild after each promotion.
-4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk. Use Defuse legacy risk, recovery and relationship repair so health, dignity, network and risk control finish strong.
-5. **Not yet promoted after a weak grade**: until the first promotion, treat every review as a deadline: in the deadline quarter spend the 1-point actions on Prepare report materials and Network maintenance only (recovery only if Health or Dignity is the REC reason), and keep the key project as the main action.
-6. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
+4. **Last year (the quarter ends up to month 48)**: once the last review that can still change the level is near, stop adding risk and plan for the end state, since the ending is scored on it:
+   - Energy: raise the lowest of Health, Dignity and Network first (Health recovery, Mental recovery, Network maintenance); Defuse legacy risk whenever R is above 0 or the latest risk remark is not reassuring;
+   - main action: Repair a key relationship while Network is the weakest growth stat, otherwise Apply for a key project;
+   - at the last quarter end, spend every point on whichever of these is lowest.
+5. **Stuck**: if a promotion window passes with no promotion and `duration_in_level` keeps growing, put the next two quarters into the weakest growth stat.
 
 ## Reference
 

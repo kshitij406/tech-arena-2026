@@ -9,7 +9,7 @@ At each quarter end you get 3 Energy (unused Energy is lost), then one optional 
 
 ## Step 1: mode check
 
-Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a health, dignity, money or risk warning since the last quarter end. A performance warning or a C or D grade is not a REC reason here: it makes the next deadline quarter an Output push (Energy rule 2 and "After a D grade"). Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
+Take the result of `state-assessment`. The mode is REC if any is true: Health or Dignity 4 or lower; Health or Dignity fallen at two quarter ends in a row; Wealth 0 or lower; Network 2 or lower; current risk evidence; a warning since the last quarter end; a C or D grade with the deadline quarter next. Also note: weakest growth stat, `nextRev`, R, risk signal, caution window, and your promotions so far.
 
 ## Step 2: read the options
 
@@ -40,7 +40,7 @@ Take the result of `state-assessment`. The mode is REC if any is true: Health or
 
 Hard rules:
 1. Opening quarters (the first two quarter ends, months 3 and 6): no 2-point action that costs Health or Dignity.
-2. High-intensity work only in PUSH, after leaving the entry level, with R at 0 and no incident yet, never two quarters running, and never if its shown effects add HiddenRisk.
+2. High-intensity work in PUSH after leaving the entry level, at most once per review cycle, never in the last year, never with current risk evidence, and never if its shown effects add HiddenRisk. Pair it with Health recovery.
 3. Buy at least one Network maintenance every quarter unless rule 1 took every point.
 4. The reserve option only when every remaining action would hurt you.
 

@@ -1,7 +1,9 @@
 # gen03 c01
 
-Parents: g01-c04 (+ g02-c04 part)
+Parents: g01-c04
 
-Axes: g01-c04 + the pre-promotion rescue rule alone (without c01's Risk-first rule)
+Axes: g01-c04 + final-year end-state plan (fresh axis: final-year wind-down focus)
 
-Hypothesis: g02-c04's rescue rule was tested only on top of Risk first, which competes with the deadline top-up. On g01-c04 alone it should cut the remaining M24 dismissal risk without starving Output.
+Hypothesis: DeepSeek runs reach month 48, so the score is decided by the end state. A concrete last-year plan that lifts the lowest of Health, Dignity and Network and clears risk should raise completed-run scores.
+
+(Replaced before any run, after the DeepSeek check: the first draft targeted the Haiku-only M24 dismissal.)

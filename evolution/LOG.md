@@ -59,3 +59,6 @@ g01-c04 on deepseek-v4-flash / JiuwenSwarm 0.2.4b3: 71 (1 run). v5.4 on DeepSeek
 Haiku: 68.3 vs 30.9. Divergence > 10 points for the baseline: Haiku's M24-dismissal failure mode does not
 appear on DeepSeek, so Haiku gains on that mode do not transfer. Goal from here: beat 71 on DeepSeek.
 Proceeding with gen03 (Rutvi's go-ahead).
+- Method: gen03 c01 and c04 redrafted before any run to target the end state of completed games
+  (final-year plan; permissive high-intensity work). Ranking adds a secondary metric, mean over
+  48-month runs only, which is closer to DeepSeek (whose runs complete); fitness stays the overall mean.
