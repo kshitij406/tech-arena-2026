@@ -43,3 +43,4 @@ Read to that folder (the real JiuwenSwarm agent also reads its Skill files). Tag
 Parents c04 (68.7, n=3) and c01 (65.4, n=4); v4.1 control 30.9 (n=3). Summary: gen01/SUMMARY.md. Tag gen-01 (local).
 Method change: the plan limit cut the first window after ~13 games (~2.5M Haiku tokens), so from gen02
 each generation is 4 new children x 3 runs + 2 elites x 2 control runs (16 games) instead of 22.
+- ~17:40 UTC: plan limit hit again (resets 20:30 UTC) with gen02 c01 r3, c02 r3, c03 r2, c04 r2 in progress; to be resumed, not re-scored.
