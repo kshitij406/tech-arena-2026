@@ -2,3 +2,4 @@ gen,child,run,score,months,ending,tokens,minutes,session_id,notes
 0,baseline,1,44.38,42,trust crisis: second major blow-up (C B B B B B B; L4 by M30),194230,15.9,db2422d7a0a04bea88307d245982f1bd,parallel with run 2
 0,baseline,2,24.73,24,dismissed second weak review (C C D D; no promotion),118661,8.9,153a99a1483c42c9b5600f6eb531f9af,parallel with run 1
 1,c03,1,27.34,24,Dismissed for capability: a second weak half-year review (GAME OVER at month 24; alive false; failed true) (C C D C; 0 promos),97324,8.5,b927d769153149b5ac1902d5f23c393b,
+1,c02,1,59.42,48,Completed the 48-month simulation. (C C B B B A A A; 4 promos),203444,11.4,c0d3c79281dd468cb3550ca5faaf69ad,
