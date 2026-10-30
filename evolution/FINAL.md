@@ -1,16 +1,15 @@
-# Final result of the quarterly-plan evolution (stopped 30 Oct 2026 16:35 UTC)
+# Final result of the quarterly-plan evolution (updated 30 Oct 2026 23:50 UTC, after gen05)
 
-72 Haiku games, 4 generations plus controls, about 14M subagent tokens, about 16 hours of game time
-(run 4 at a time). Players: Claude Haiku via Claude Code on the official engine MCP server (dev split).
+88 Haiku games, 5 generations plus controls, about 17M subagent tokens, run 4 at a time. Players: Claude Haiku via Claude Code on the official engine MCP server (dev split).
 Fitness: mean quantitative_score. `solution/` is untouched (still v5.4).
 
 ## Final best variant
-`evolution/checkpoints/g04-best/SKILL.md` = g01-c04, v5.4's quarterly-plan with two line changes:
+`evolution/checkpoints/g05-best/SKILL.md` (same file as g04-best and g02-best) = g01-c04, v5.4's quarterly-plan with two line changes:
 1. Buy at least one Network maintenance every quarter (v5.4: only never two quarters in a row without it).
 2. After the first promotion, also Repair a key relationship when Network has been the weakest growth stat
    at two quarter ends in a row.
 
-Haiku: 62.5 mean over 9 games (66.6 over the 8 that finished), v5.4 30.9 over 3. DeepSeek: 71 (1 run) vs 71.8
+Haiku: 60.8 mean over 11 games (63.9 over the 10 that finished), v5.4 30.9 over 3. Gen05 crossovers (best g05-c02, 59.6 over 5) did not beat it. DeepSeek: 71 (1 run) vs 71.8
 for v5.4. Adopting it into solution/ is NOT supported by the DeepSeek evidence yet; it needs repeated DeepSeek runs.
 
 ## What helped, what did not (Haiku)
