@@ -69,3 +69,4 @@ Proceeding with gen03 (Rutvi's go-ahead).
 ## 2026-10-30 16:35 UTC: search stopped
 72 games. gen03 and gen04 produced no variant above g01-c04 (Haiku 62.5, n=9). Final: evolution/FINAL.md,
 checkpoints/g04-best. solution/ unchanged. Tags (local only): gen-03, gen-04, checkpoint-g04 to be created by Rutvi if wanted.
+- gen05 (last, Rutvi asked for one more generation, target above 85): 4 crossovers of the top variants' non-competing sections, 12 games max before 18:00 UTC; the two elites are not re-run (time).
