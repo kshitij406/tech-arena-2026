@@ -64,3 +64,4 @@ Proceeding with gen03 (Rutvi's go-ahead).
   48-month runs only, which is closer to DeepSeek (whose runs complete); fitness stays the overall mean.
 - gen03-c02 dropped after 2 runs (29.0, 31.3; both blow-ups at M24): far below both elites, run 3 reallocated.
 - gen03-c03 dropped after 2 runs (50.0, 22.7): even its completed run is far below g01-c04; run 3 reallocated to c04.
+- 30 Oct 14:44 UTC: limit hit again 22:xx (reset 01:40) with c01 r3, c04 r3, g01-c01 control paused; c04 r2 had finished (63.0). ~3h15m left to the 18:00 deadline: gen03 closes with these runs, final selection follows.
