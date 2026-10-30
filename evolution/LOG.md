@@ -65,3 +65,7 @@ Proceeding with gen03 (Rutvi's go-ahead).
 - gen03-c02 dropped after 2 runs (29.0, 31.3; both blow-ups at M24): far below both elites, run 3 reallocated.
 - gen03-c03 dropped after 2 runs (50.0, 22.7): even its completed run is far below g01-c04; run 3 reallocated to c04.
 - 30 Oct 14:44 UTC: limit hit again 22:xx (reset 01:40) with c01 r3, c04 r3, g01-c01 control paused; c04 r2 had finished (63.0). ~3h15m left to the 18:00 deadline: gen03 closes with these runs, final selection follows.
+
+## 2026-10-30 16:35 UTC: search stopped
+72 games. gen03 and gen04 produced no variant above g01-c04 (Haiku 62.5, n=9). Final: evolution/FINAL.md,
+checkpoints/g04-best. solution/ unchanged. Tags (local only): gen-03, gen-04, checkpoint-g04 to be created by Rutvi if wanted.
