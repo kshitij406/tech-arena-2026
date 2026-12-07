@@ -16,18 +16,18 @@ OUTPUTS="$VENDOR/.career_sim_runner/career_emu/outputs"
 WT="$(dirname "$REPO")/TechArena-variants"
 RESULTS="$REPO/results/run_queue.jsonl"
 LOGDIR="$REPO/results/logs"
-# Spend guards (runner-reported cost; Kshitij, 28 Oct):
+# Spend guards (runner-reported cost; Kshitij, 28 Oct; raised for v7-wild 29 Oct: USD 15 per day, USD 46 total):
 # - session cap: all spend dated 28 Oct stays within USD 8;
 # - reserve: total spend ever stays within USD 30 (reserve released for Round 2 and final runs; at least USD 5 of the key stays unspent);
 # - time: no new run starts at or after 17:30 UK (GMT) on 28 Oct.
 # Run 1 (26 Oct, USD 0.86) ran outside the queue.
-SESSION_DAYS="2026-10-28"
-SESSION_CAP_USD=8
-TOTAL_CAP_USD=30
-NO_START_AFTER="2026-10-28T17:30:00Z"
+SESSION_DAYS="today"   # v7-wild (Kshitij 29 Oct): daily cap on the current UTC day
+SESSION_CAP_USD=16   # Kshitij 30 Oct evening: autonomous weekend; the total cap is the real limit
+TOTAL_CAP_USD=49.5   # Kshitij 1 Nov: last day of the key, spend the rest on test runs
+NO_START_AFTER="2026-11-01T21:00:00Z"   # final ZIP due 24:00 GMT 1 Nov; leave time to package
 # spend the queue's own lines record as 0: run 1 (outside the queue) and the aborted v6-A, v6-B (no score
 # report, so no runner cost; list-price upper bounds from the jiuwen logs, USD 0.52 and 0.37; v6-A2 0.35)
-OUTSIDE_SPEND="2026-10-26:0.86,2026-10-28:4.49"   # 28 Oct: v6-A, v6-B, v6-A2 (1.24) + v5.4-C aborted at M34 (2.21), list-price upper bounds; + v5.4-D manual run (1.04, runner-reported)
+OUTSIDE_SPEND="2026-10-26:0.86,2026-10-28:4.49,2026-11-01:0.25"   # 28 Oct: v6-A, v6-B, v6-A2 (1.24) + v5.4-C aborted at M34 (2.21), list-price upper bounds; + v5.4-D manual run (1.04, runner-reported); 1 Nov: v41one-A aborted at M11 (5.8M tokens, upper bound 0.25)
 # run_id version commit [flags, comma-separated: planner = also check the planner call and the Energy bought
 # at M3, M6, M12; gate = start only if gate_open; tpm2.5 = token projection limit 2.5M per month, not 2.0M,
 # and projected cost limit USD 6.50 at list price, not 5 (v6 only, Kshitij 28 Oct)]
@@ -54,6 +54,26 @@ QUEUE=(
   "v5.4-B v5.4 15f8be2"   # Kshitij 28 Oct: no gate
   "v6-C v6 a6a96b3 tpm2.5,gate"   # only if v5.4-B ended before GATE_BY
   "v5.4-C v5.4 15f8be2"   # Kshitij 28 Oct ~15:20: third v5.4 run (Round 2 final, tag round2-final); default limits 2.0M, USD 5
+  "v7-A v7-wild 74bbc51"   # Kshitij 29 Oct: v7-wild free shot, paid run 1 of 2 (branch v7-wild)
+  "v7-B v7-wild 3f72cf8"   # paid run 2 of 2: v7.4 (Network cue restored)
+  "rutvi-c04-A rutvi-c04 acd73e4"   # Kshitij 29 Oct: verify Rutvi's work first; v4.1 + her gen01-c04 quarterly-plan
+  "rutvi-c02-A rutvi-c02 b1f0fb3"   # v4.1 + her gen01-c02 quarterly-plan
+  "v8-A v8 3bbfa7f"   # Kshitij 30 Oct: v5.4 + money filter at Wealth 2 + Output guard before the first review + final-quarter ending spend
+  "v8-B v8 3bbfa7f"   # second run, back to back
+  "r54-c04-A r54-c04 b5c7e5c"   # Kshitij 30 Oct: v5.4 + Rutvi's gen01-c04 quarterly-plan (her real composition)
+  "v8-B2 v8 3bbfa7f"   # v8 second run (v8-B deferred to interleave)
+  "r54-c04-B r54-c04 b5c7e5c"   # Rutvi c04 second run
+  "lean-A v5.4-lean 0b3e823"   # Kshitij 30 Oct evening: v5.4-lean, 3 runs back to back (Skills as 529ce33)
+  "lean-B v5.4-lean 0b3e823"
+  "lean-C v5.4-lean 0b3e823"
+  "c1-A loop-c1 7bc5972"   # loop 30 Oct: c1 Skill-ahead, paid run 1
+  "c1-B loop-c1 7bc5972"   # c1 paid run 2 (c1-A: M48, 72.68, M6 promotion)
+  "c2-A loop-c2 8b8a749"   # loop: c2 deadline-keep, paid run 1
+  "c3-A loop-c3 43e9121"   # loop: c3 deadline flag, paid run 1
+  "c4-A loop-c4 61ebd8e"   # loop: c4 end-of-game risk clean-up, paid run 1
+  "v41one-A v41-one dbebe2b"   # Kshitij 1 Nov: v4.1 rules in one 999-word Skill, one paid run
+  "fv41-A final-v41 3b41220"   # Kshitij 1 Nov: spend the rest of the key; the final package (v4.1 rules, 3 descriptions extended)
+  "v41c1-A v41-c1 a3b4da3"   # final-v41 + c1 Skill-ahead rule (c1 on v5.4: 72.68, 66.04)
 )
 GATE_BY="2026-10-28T15:30:00Z"
 mkdir -p "$LOGDIR"
@@ -66,7 +86,7 @@ over_budget() {  # prints the reason and returns true if the next run must not s
   python3 - "$RESULTS" "$SESSION_DAYS" "$SESSION_CAP_USD" "$TOTAL_CAP_USD" "$NO_START_AFTER" "$OUTSIDE_SPEND" <<'EOF'
 import json, sys, time
 results, days, session_cap, total_cap, no_start_after, outside = sys.argv[1:7]
-days = days.split(",")
+days = [time.strftime("%Y-%m-%d", time.gmtime())] if days == "today" else days.split(",")
 try:
     lines = [json.loads(l) for l in open(results) if l.strip()]
 except OSError:
@@ -84,7 +104,7 @@ if now >= no_start_after:
 if session + est > float(session_cap):
     print(f"session cap: USD {session:.2f} + {est:.2f} would pass USD {float(session_cap):.2f}"); sys.exit(0)
 if total + est > float(total_cap):
-    print(f"reserve: USD {total:.2f} + {est:.2f} would pass USD {float(total_cap):.2f} (USD 28 kept)"); sys.exit(0)
+    print(f"reserve: USD {total:.2f} + {est:.2f} would pass USD {float(total_cap):.2f} (USD 4 kept)"); sys.exit(0)
 sys.exit(1)
 EOF
 }

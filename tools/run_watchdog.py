@@ -29,7 +29,7 @@ MAX_TOKENS_PER_MONTH = 2.0e6
 MAX_COST_USD = 5.0
 # loop rules (Kshitij, 28 Oct): v5.4-C was cut at M34 by 3 observes in 22 s; only real loops count now
 MAX_OBS_RUN = 8
-NO_ACTION_MINUTES = 10
+NO_ACTION_MINUTES = 20  # Kshitij 30 Oct: v8-A was cut by one hung model call (12 min); 20 lets a slow call recover
 USAGE_RE = re.compile(r"'input_tokens': (\d+), 'output_tokens': (\d+)")
 
 
