@@ -47,7 +47,7 @@ SCORE_RE = re.compile(r"Quantitative score: ([\d.]+)")
 SURVIVED_RE = re.compile(r"survived (\d+) months")
 EVENT_ID_RE = re.compile(r"\s*\((?:sc_)?evt_[^)]*\)")
 
-# Remarks that track hidden risk, mapped to a 0-3 level (dev observation, see MECHANICS.md).
+# Remarks that track hidden risk, mapped to a 0-3 level (dev observation, see docs/mechanics.md).
 RISK_REMARKS = (("doing all right", 0), ("some risk lately", 1), ("piled up", 2), ("on your own", 2),
                 ("about to go off", 3))
 INCIDENT_MARKERS = ("landmines", "goes up in smoke", "go up in smoke")

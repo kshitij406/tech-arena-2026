@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One agent run with the competition setup (PAID: uses the API key), then log and analyse it.
-# Needs `make start-jiuwen` running in another terminal. See RUN_PLAN.md.
+# Needs `make start-jiuwen` running in another terminal. Each run is paid: it uses the competition API key.
 #
 #   tools/play_agent.sh                    # paid run
 #   tools/play_agent.sh --dry-run FOLDER   # no model: log and analyse an existing run folder
@@ -23,7 +23,7 @@ else
 fi
 [[ -f "$OUT/score_report.json" ]] || echo "warning: no score_report.json in $OUT (run cut short?)" >&2
 # Skill evolution can only write to the instance copy (make play reinstalls it from solution/ each run;
-# DISCOVERY.md section 3). Report any difference so run analysis sees it; solution/ itself is never touched.
+# docs/discovery.md section 3). Report any difference so run analysis sees it; solution/ itself is never touched.
 INST_SKILLS="$HOME/.jiuwenswarm-instances/career_emu/agent/workspace/skills"
 # The runner plays ./solution, a symlink to the Skills under test (the repo solution/ or a variant worktree).
 SOL="$(readlink -f solution)"

@@ -1,71 +1,65 @@
-# Tech Arena UK 2026: Career Survival Agent
+# Career Survival Agent: Skills for JiuwenSwarm
 
-Skills for the JiuwenSwarm agent (openJiuwen) in Huawei Tech Arena UK 2026. Team **PHP Security**: Kshitij, Rutvi. MIT licensed.
+Our entry for the **Career Survival Agent** track of Huawei Tech Arena UK 2026, by team **PHP Security** (Kshitij, Rutvi).
 
-## Start here
+An LLM agent (JiuwenSwarm 0.2.4b3, single-agent mode) plays a 48-month workplace simulation through five MCP tools. The agent has to stay alive, get promoted and finish safe. This repo holds the four **Skills** (plain Markdown instructions) that steer it, the tools we used to develop them, and the evidence behind every rule.
 
-| File | What it is |
+**Result:** Skills v5.4 survived all 48 months in every completed local paid run. Their mean score over three runs was **71.83** (65.66, 76.88, 72.96), against 65.41 for our Round 1 version. Token use was 0.9M to 1.6M tokens per month survived.
+
+## How it works
+
+Each turn the agent observes the game. It classifies its position as *recover*, *balanced* or *push*, using its visible stats, their trends, the review calendar and a hidden-risk estimate it keeps itself. It then decides with the Skill for that kind of decision. It never assumes numbers: it reads effects from the observation and measures them from the game log when unsure. A short fixed-format note on every action carries its state forward, so a lost context does not lose the plan.
+
+| Skill | Role |
 | --- | --- |
-| `MORNING.md` | Latest status summary and open decisions |
-| `solution/` | The final submission working copy (Skills, design docs, manifest). `presentation.mp4` is not in git |
-| `preliminary/` | The preliminary package sent for the API key |
-| `DISCOVERY.md` | Interface formats, runner and JiuwenSwarm 0.2.4b3 behaviour, model and budget |
-| `MECHANICS.md` | What the dev game does, from bot games (development notes only, never copied into Skills) |
-| `DEV_LOG.md` | Every change, the evidence behind it, every run and its cost |
-| `RUN_PLAN.md` | Commands, measurements and abort rules for paid runs; weekly budget |
-| `VIDEO_SCRIPT.md` | Script for `presentation.mp4` |
-| `docs/brief/` | Official documentation (reStructuredText sources) |
+| [`career-run-loop`](solution/skills/career-run-loop/SKILL.md) | Entry point: turn protocol, phase routing, note format, error handling, end detection |
+| [`state-assessment`](solution/skills/state-assessment/SKILL.md) | Mode, weakest stat, review calendar, hidden-risk tracking, responses near every failure limit |
+| [`event-choice`](solution/skills/event-choice/SKILL.md) | Picks a story option from text cues, with filters for health, risk, money and growth |
+| [`quarterly-plan`](solution/skills/quarterly-plan/SKILL.md) | Spends quarterly Energy and picks the main action from an ordered rule list |
 
-**Credit is scarce and scored.** The competition key holds USD 50 for the week, and token efficiency (tokens per month survived) is 10% of the automated score. Paid runs need Kshitij's go-ahead; experiment on the bot or the `skill-tester` subagent. See `RUN_PLAN.md`.
+Design and rationale: [`solution/design/`](solution/design/). Start with `skills_design.md`, then `decision_report.md`; `paid_runs.md` has every paid run from v4.1 to v8.
 
-## Submission vs development
+## Repository layout
 
-| Folders | Role |
+```
+solution/       the submission: Skills, manifest.json, design docs
+preliminary/    the preliminary package (Round 1), as submitted
+tools/          bot player, game logger, run analyser, dev-text scanner, play wrappers
+docs/           development notes: discovery, game mechanics, full dev log
+```
+
+| Document | What it covers |
 | --- | --- |
-| `solution/` | **Submission.** The only folder that is packaged and uploaded (Skills, `manifest.json`, `design/`, `presentation.mp4`). Must contain no development-dataset text: check with `python3 tools/devtext_scan.py solution`. |
-| `preliminary/` | Submission record: the preliminary package already sent. Not changed. |
-| `tools/`, `docs/` and the root notes (`DEV_LOG.md`, `MECHANICS.md`, ...) | **Development only.** Bot experiments, logging, analysis, notes and drafts. Never copied into `solution/`. |
-| `gamelogs/`, `tools/bot/runs/`, `vendor/`, `dist/` | Local only (gitignored): dev game text, raw run output, the official repo, built archives, secrets. |
+| [`docs/discovery.md`](docs/discovery.md) | Interface formats, runner and JiuwenSwarm behaviour, model and token budget |
+| [`docs/mechanics.md`](docs/mechanics.md) | What the development game rewards, from thousands of rule-based bot games |
+| [`docs/dev-log.md`](docs/dev-log.md) | Every version, the evidence behind each change, every run and its cost |
 
-## Competition setup (official repo)
+## Running it
 
-**The API key goes only in `vendor/techarena-career-sim/.env`.** There is no `.env` at the repo root; never put the key anywhere else or print it.
+You need access to the official participation repository and a competition API key, both from the organisers.
 
 ```bash
+git clone https://github.com/kshitij406/tech-arena-2026.git && cd tech-arena-2026
 git clone https://github.com/RAI-Internal/techarena-career-sim.git vendor/techarena-career-sim
-cd vendor/techarena-career-sim && make sync && cp .env.example .env   # key values: see RUN_PLAN.md
+cd vendor/techarena-career-sim
+make sync && cp .env.example .env        # put your API key in this .env only
 ln -sfn ../../solution solution
 uv run python -m career_sim_runner validate --submission solution
+make play                                # one full paid game
 ```
 
-## Tools (development only, never in a submission)
+The tools in `tools/` need no API key unless noted:
 
-- `tools/bot/bot.py`: rule-based player for the dev game through the official MCP server (no model). `summarize.py` and `mechanics.py` read its results.
-- `tools/gamelog/`: one record per game played by the agent, the bot or by hand. See `tools/gamelog/README.md`.
-- `tools/play_manual.sh`: play by hand in the official CLI; the game is logged on exit.
-- `tools/play_agent.sh`: one paid agent run, then log and analyse it.
-- `tools/analyze_run.py`: months, stats per quarter, grades, promotions, warnings, risk, tokens and cost for one agent run.
+- `tools/bot/bot.py`: a rule-based player (no model) for testing quarterly policies in bulk through the official MCP server. `experiments.py` runs policy batches and `summarize.py` and `mechanics.py` analyse them.
+- `tools/gamelog/`: turns any played game into one structured record. See its [README](tools/gamelog/README.md).
+- `tools/analyze_run.py` and `tools/run_metrics.py`: months, stats per quarter, grades, promotions, risk, tokens and cost for one agent run.
+- `tools/devtext_scan.py`: fails if `solution/` contains text from the development dataset. Run it after every Skill change.
+- `tools/play_manual.sh` lets you play by hand. `tools/play_agent.sh` runs one agent game (paid) and analyses it.
 
-Fair-play rule for all tools: interact with the simulation only through the CLI and the five MCP tools; never read the engine or data packages, `.data` files or the simulation database.
+## Fair play
 
-## JiuwenSwarm notes (0.2.4b3)
+Every tool talks to the simulation only through its CLI and the five MCP tools. Nothing reads the engine or dataset packages, `.data` files or the simulation database. The Skills contain general strategy only, with no development-dataset text, numbers or schedules, because the official evaluation uses different data. `devtext_scan.py` checks this.
 
-- The game's MCP tools are directly visible as `mcp_career-emulator-engine_<tool>`; 0.2.4b3 has no deferred tools or `tool_search` (verified, `DISCOVERY.md` §3).
-- JiuwenSwarm loads its instance `.env` (written by `make setup` from `vendor/techarena-career-sim/.env`) with `override=True`, so its values beat shell variables of the same name.
-- Final checks before a submission run with JiuwenSwarm's default config as written by `make setup`, never a trimmed profile.
-- All JiuwenSwarm facts we rely on, with file and line in the 0.2.4b3 install: `DISCOVERY.md` §3. Never run or read any other JiuwenSwarm version.
+## License
 
-## GitHub
-
-Private repo: https://github.com/kshitij406/tech-arena-2026 (collaborators: kshitij406, RutviPatel-ckp).
-
-## Layout
-
-```
-solution/       submission working copy (Skills, manifest, design docs)
-preliminary/    preliminary package as sent
-tools/          bot, game logging, run analyser, dev-text scan, play wrappers (dev only)
-docs/           brief (official docs copy) and notes (dev only)
-vendor/         official participation repo (gitignored)
-gamelogs/       per-game records with dev text (gitignored)
-```
+[MIT](LICENSE). The organisers' documentation and the simulation itself are not part of this repo and are not covered by this licence.

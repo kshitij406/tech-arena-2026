@@ -9,7 +9,7 @@ reports, for every text file under the target folder:
 - info: 4-word sequences shared with dev text, and two-word bot keywords (usually
   ordinary English; read them).
 
-Sequences that also occur in the public docs (docs/brief, e.g. action names) are allowed.
+Sequences that also occur in the official docs (vendor/techarena-career-sim/docs, e.g. action names) are allowed.
 
     python3 tools/devtext_scan.py [solution]      # exit 1 on any FAIL
 """
@@ -70,7 +70,7 @@ def main() -> int:
         w = WORD.findall(t)
         dev4 |= ngrams(w, 4)
         dev5 |= ngrams(w, 5)
-    public = WORD.findall(" ".join(f.read_text().lower() for f in (REPO / "docs" / "brief").glob("*.rst")))
+    public = WORD.findall(" ".join(f.read_text().lower() for f in (REPO / "vendor" / "techarena-career-sim" / "docs").glob("*.rst")))
     dev4 -= ngrams(public, 4)
     dev5 -= ngrams(public, 5)
     kws = bot_keywords()

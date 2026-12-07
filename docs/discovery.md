@@ -1,6 +1,6 @@
 # Discovery (Phase 0)
 
-Date: 2026-10-26. Sources: official docs (`docs/brief/`), the participation repo `RAI-Internal/techarena-career-sim` @ `00b084a` (cloned to `vendor/techarena-career-sim`, gitignored), JiuwenSwarm `0.2.4b3` source as installed by `make sync`, and one manual dev game driven through the official MCP server (`career-emulator-engine-mcp`, engine 1.0.6, data 1.0.8) with a plain MCP client.
+Date: 2026-10-26. Sources: official docs (`docs/` in the participation repo), the participation repo `RAI-Internal/techarena-career-sim` @ `00b084a` (cloned to `vendor/techarena-career-sim`, gitignored), JiuwenSwarm `0.2.4b3` source as installed by `make sync`, and one manual dev game driven through the official MCP server (`career-emulator-engine-mcp`, engine 1.0.6, data 1.0.8) with a plain MCP client.
 
 Rule kept: no engine or dataset package internals were read. Everything below about the game comes from the five MCP tools, the `logs://` resource, CLI `--help`, and the runner (`career_sim_runner`, which is the organisers' harness, not the simulation).
 

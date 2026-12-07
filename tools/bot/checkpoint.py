@@ -198,12 +198,11 @@ cd ~/TechArena && tools/bot/resume.sh          # kills orphans, resumes games, r
 
 It skips every game already in `tools/bot/runs/exp1/results.jsonl`; at most the games in progress at the crash are replayed.
 
-## For a new Claude session
+## Next steps
 
-1. Read `MORNING.md` if it exists; otherwise this file, then `DEV_LOG.md` (overnight section) and `tools/bot/results/mechanics_draft.md`.
-2. When all games are recorded, curate `MECHANICS.md` from `tools/bot/results/mechanics_draft.md` (keep confidence and game counts per conclusion; separate event-caused from quarterly-caused endings).
-3. Compare policies on "Score excl. event-caused" and completion. If a policy beats `skillv1` (our Skill rules) clearly, adjust `solution/skills/quarterly-plan/SKILL.md` as general strategy only (no dev numbers or text), keep `solution/design/*` consistent, validate, and log the change in `DEV_LOG.md`.
-4. Write `MORNING.md` (summary, Skill changes, what is ready, decisions needed).
+1. Read this file and `tools/bot/results/mechanics_draft.md`.
+2. When all games are recorded, curate `docs/mechanics.md` from `tools/bot/results/mechanics_draft.md` (keep confidence and game counts per conclusion; separate event-caused from quarterly-caused endings).
+3. Compare policies on "Score excl. event-caused" and completion. If a policy beats `skillv1` (our Skill rules) clearly, adjust `solution/skills/quarterly-plan/SKILL.md` as general strategy only (no dev numbers or text), keep `solution/design/*` consistent, validate, and log the change in `docs/dev-log.md`.
 Rules: never read package internals, `.data` files or any sqlite file; never use the competition API key.
 """)
 

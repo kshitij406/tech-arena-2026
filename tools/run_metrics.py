@@ -1,4 +1,4 @@
-"""Per-run metrics for the DEV_LOG runs table (comparison runs of Skill versions).
+"""Per-run metrics for the runs table in docs/dev-log.md (comparison runs of Skill versions).
 
 Reads only our own run outputs (``events-*.jsonl``, ``score_report.json``) in a run folder.
 

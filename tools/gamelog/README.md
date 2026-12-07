@@ -71,7 +71,7 @@ print(len(early_d), sum(r["completed"] for r in early_d))
 
 ## What to look for when improving Skills
 
-1. **Why runs end**: `failure` and `problems`. Map each to a failure direction in `docs/brief/failure-and-ending.rst` and ask which Skill rule should have prevented it.
+1. **Why runs end**: `failure` and `problems`. Map each to a failure direction in the official docs (`failure-and-ending.rst`) and ask which Skill rule should have prevented it.
 2. **Agent-only problems**: `agent.action_errors`, repeated observes, many turn ends, notes over 40 words, `tokens_per_month` above 500,000.
 3. **Decision quality**: in `show`, compare `status_before` and `deltas` with the mode the note claims. A note saying REC next to a Health-costing choice is a Skill-following bug.
 4. **Agent vs bot**: the bot policies are baselines. An agent run below the `exp1-adaptive` bot on the same dimension points at a weak rule.

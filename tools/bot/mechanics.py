@@ -1,4 +1,4 @@
-"""Qualitative mechanics from bot games (dev only; feeds MECHANICS.md, never a Skill).
+"""Qualitative mechanics from bot games (dev only; feeds docs/mechanics.md, never a Skill).
 
     python3 tools/bot/mechanics.py tools/bot/runs/*/games.jsonl
 """

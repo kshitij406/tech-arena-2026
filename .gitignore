@@ -40,5 +40,34 @@ solution/presentation.mp4
 # Game logs contain dev dataset text: local only
 gamelogs/
 
-# Paid-run queue logs (large); results/run_queue.jsonl is tracked
-results/logs/
+# Paid-run queue and its logs (local record of spend)
+results/
+
+# Presentation material (local only)
+docs/video/
+docs/presentation-handover/
+*.pptx
+PRESENTATION_PREP.*
+VIDEO_SCRIPT.*
+PROJECT_DOSSIER.md
+*.zip
+
+# Team working notes and local tooling (local only)
+HANDOVER.md
+MORNING.md
+RUN_PLAN.md
+CLAUDE.md
+.claude/
+.mcp.json
+docs/LOG.md
+docs/loop/
+tools/commit.sh
+tools/hooks/
+tools/run_queue.sh
+tools/compare_versions.py
+tools/bot/search.py
+tools/bot/search_results/
+tools/bot/v54.py
+
+# Copy of the organisers' docs; the official repo (vendor/techarena-career-sim/docs) is the source
+docs/brief/

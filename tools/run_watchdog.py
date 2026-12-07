@@ -1,4 +1,4 @@
-"""Enforce the RUN_PLAN §3 abort rules on a live paid run. Used by tools/run_queue.sh.
+"""Abort a live paid run that breaks the token, cost or loop limits (see docs/dev-log.md).
 
     python3 tools/run_watchdog.py --outputs DIR --since EPOCH --jiuwen-log FILE --pid PLAY_PID --reason-file FILE
 
