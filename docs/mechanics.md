@@ -63,7 +63,7 @@ Implication for the Skills (general strategy, no values): before the first promo
 - **HiddenRisk is never shown in the stats.** It is visible only as an effect on quarterly options (High-intensity work raises it; Defuse legacy risk and Lay low and reduce risk lower it) and in the ending score's risk-control dimension. (high)
 - **Story choices are the main source.** Policies that never add risk through quarterly actions still have many trust crises. (high)
 - **The first serious incident resets the risk barometer; the second ends the run** (trust crisis). (high)
-- **The barometer warns, but not always in time**: before a first incident, the previous two monthly remarks were often at the "piled up" level, but in a large share of cases they were reassuring right up to the incident. (medium: about 600 incidents)
+- **The barometer warns, but not always in time**: before a first incident, the previous two monthly remarks were often at the most severe level, but in a large share of cases they were reassuring right up to the incident. (medium: about 600 incidents)
 - Lay low and reduce risk as the main action reduces trust crises at little cost; Defuse legacy risk helps less per Energy point. Taking it on moderate risk evidence (risk total 2+, a high signal, or an incident in the last 6 months) is the best trade: taking it on any risk at all costs too much growth (more dismissals), and taking it only at high risk is too late when story choices are risky. (medium-high: experiments 1 and 2)
 
 ## Which quarterly choices pay off over 48 months (from policy comparison)

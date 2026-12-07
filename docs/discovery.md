@@ -68,7 +68,7 @@ The full session log as text. It grows without bound (6.4 KB after 3 months, so 
 ### `show_employee_handbook()`
 
 About 6.6 KB of Markdown (~1.7k tokens). Same tables as the docs, plus two things the docs do not state as clearly. These are published through the official tool, so the agent may rely on them:
-- named run endings: blackout (body gives out), breakdown (months with no dignity), trust crisis ("after a second blow-up"), dismissed for capability ("two weak half-year reviews"), isolated, broke ("months with an empty wallet"), obsolete;
+- named run endings: blackout (body gives out), breakdown (months with no dignity), trust crisis ("after a second blow-up"), dismissed for capability ("two weak half-year reviews"), isolated, broke (months without money), obsolete;
 - a half-year 1:1 with the manager every six months, no decision needed.
 
 ### Mechanics observed (format level, not magnitudes)

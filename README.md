@@ -4,7 +4,7 @@ Our entry for the **Career Survival Agent** track of Huawei Tech Arena UK 2026, 
 
 An LLM agent (JiuwenSwarm 0.2.4b3, single-agent mode) plays a 48-month workplace simulation through five MCP tools. The agent has to stay alive, get promoted and finish safe. This repo holds the four **Skills** (plain Markdown instructions) that steer it, the tools we used to develop them, and the evidence behind every rule.
 
-**Result:** Skills v5.4 survived all 48 months in every completed local paid run. Their mean score over three runs was **71.83** (65.66, 76.88, 72.96), against 65.41 for our Round 1 version. Token use was 0.9M to 1.6M tokens per month survived.
+**Results:** the official automated scores were **71.72** for our Round 1 Skills (v4.1) and 57.92 for our Round 2 Skills (v5.4). In local paid runs, v5.4 completed all 48 months three times with a mean of 71.83, using 0.9M to 1.6M tokens per month. The final upload used the v4.1 rules (branch `final-v41`). `solution/` holds v5.4. [`docs/dev-log.md`](docs/dev-log.md) explains the switch.
 
 ## How it works
 
